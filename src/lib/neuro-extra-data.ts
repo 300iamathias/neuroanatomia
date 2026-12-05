@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-//  NeuroAtlas · Temas del EXAMEN PRÁCTICO (Unidades 1 y 2)
+//  NeuroAtlas · Temas de la parte práctica (Unidades 1 y 2)
 //  División del SN · Meninges · Planos · Áreas funcionales
 //  Ventrículos y LCR · Tallo cerebral
-//  Fuente: guía de estudio "Examen Componente Práctico 1" (neuroanatomía general)
+//  Fuente: guía de estudio de la parte práctica (neuroanatomía general)
 // ─────────────────────────────────────────────────────────────
 
 export type ExtraTopicId =
@@ -24,12 +24,12 @@ export interface ExtraStructure {
   short: string;
   /** función principal (párrafo) */
   func: string;
-  /** límites / relaciones anatómicas (criterio 2 de la rúbrica) */
+  /** límites / relaciones anatómicas (lo que hay que saber describir) */
   limits: string;
   /** lista de características */
   characteristics: string[];
-  /** dato clave para el examen */
-  examTip: string;
+  /** dato clave para la práctica */
+  keyFact: string;
   /** regla mnemotécnica opcional */
   mnemonic?: string;
   /** sinónimos aceptados en el simulador práctico */
@@ -79,7 +79,7 @@ const division: ExtraStructure[] = [
       "La mielinización la hacen los oligodendrocitos (en el SNP lo hace la célula de Schwann).",
       "Sus células: neuronas + glía (astrocitos, oligodendrocitos, microglía, ependimarias).",
     ],
-    examTip:
+    keyFact:
       "Pregunta clásica: '¿qué forma el SNC?' → ENCÉFALO + MÉDULA ESPINAL. Los nervios y ganglios son SNP, nunca SNC.",
     mnemonic: "SNC = Seguro y Central: guardado en hueso, manda sobre todo.",
     alt: ["sistema nervioso central", "snc", "central"],
@@ -100,8 +100,8 @@ const division: ExtraStructure[] = [
       "Sus 3 envolturas: meninges (duramadre, aracnoides, piamadre).",
       "Se alimenta casi exclusivamente de glucosa.",
     ],
-    examTip:
-      "El límite clásico: el encéfalo TERMINA en el foramen magno; desde ahí hacia abajo todo es médula espinal. Ese dato de 'límites' suma en la rúbrica.",
+    keyFact:
+      "El límite clásico: el encéfalo TERMINA en el foramen magno; desde ahí hacia abajo todo es médula espinal. Ese dato de 'límites' es clave para describirla bien.",
     alt: ["cerebro", "encefalo"],
   },
   {
@@ -120,7 +120,7 @@ const division: ExtraStructure[] = [
       "Termina en L1-L2: por eso la punción lumbar se hace en L3-L4 / L4-L5, para no lastimarla.",
       "La cauda equina ('cola de caballo') son las raíces que cuelgan bajo el cono medular.",
     ],
-    examTip:
+    keyFact:
       "Cuernos ANTERIORES = motor; POSTERIORES = sensorial. Y la médula termina en L1-L2, no a la altura de la cintura como se suele creer.",
     mnemonic: "Anterior-Actúa (motor) · Posterior-Percibe (sensorial).",
     alt: ["medula espinal", "medula"],
@@ -141,7 +141,7 @@ const division: ExtraStructure[] = [
       "La mielina la produce la célula de Schwann.",
       "Los ganglios = cúmulos de cuerpos neuronales fuera del SNC.",
     ],
-    examTip:
+    keyFact:
       "Si la pregunta dice 'nervios y ganglios' → SNP. Si dice 'encéfalo y médula espinal' → SNC. Distinción que cae todos los años.",
     mnemonic: "SNP = la red de caminos: Sensible Nace, Periférico Pasa.",
     alt: ["sistema nervioso periférico", "sistema nervioso periferico", "snp", "periférico", "periferico"],
@@ -162,8 +162,8 @@ const division: ExtraStructure[] = [
       "Neurotransmisor en la placa motora: acetilcolina.",
       "Controla actos voluntarios y también reflejos espinales.",
     ],
-    examTip:
-      "Comparación de rúbrica: somático = 1 neurona, sin ganglio, músculo esquelético. Autónomo = 2 neuronas con ganglio, músculo liso/cardíaco y glándulas.",
+    keyFact:
+      "Comparación clave: somático = 1 neurona, sin ganglio, músculo esquelético. Autónomo = 2 neuronas con ganglio, músculo liso/cardíaco y glándulas.",
     alt: ["sistema somático", "sistema somatico", "sistema nervioso somático", "somatico", "somático"],
   },
   {
@@ -182,7 +182,7 @@ const division: ExtraStructure[] = [
       "Inerva músculo liso, cardíaco y glándulas.",
       "El hipotálamo es su jefe supremo (conexión límbico-visceral).",
     ],
-    examTip: "SNA = 2 neuronas + ganglio. Somático = 1 neurona sin ganglio. ¡Pregunta favorita!",
+    keyFact: "SNA = 2 neuronas + ganglio. Somático = 1 neurona sin ganglio. ¡Pregunta favorita!",
     mnemonic: "Autónomo = Autopilot: corazón, tripas y glándulas funcionan solos.",
     alt: ["sistema autónomo", "sistema autonomo", "sistema nervioso autónomo", "sna", "autonomo", "autónomo"],
   },
@@ -202,7 +202,7 @@ const division: ExtraStructure[] = [
       "Respuesta difusa y global: activa todo el cuerpo a la vez.",
       "Efectos: taquicardia, midriasis, broncodilatación, vasoconstricción cutánea.",
     ],
-    examTip:
+    keyFact:
       "Simpático = TORACOLUMBAR (T1-L2). Si el caso muestra taquicardia + midriasis + sudoración → simpático activado.",
     mnemonic: "Sim-PÁTICO se PÁNICA: lucha o huida.",
     alt: ["sistema simpático", "sistema simpatico", "simpatico", "simpático"],
@@ -223,8 +223,8 @@ const division: ExtraStructure[] = [
       "El vago (X) lleva la mayor parte de sus fibras.",
       "Efectos: miosis, bradicardia, salivación, peristaltismo, contracción de la vejiga.",
     ],
-    examTip:
-      "Comparación estrella: Parasimpático = CRANEOSACRO (III, VII, IX, X + S2-S4) · Simpático = TORACOLUMBAR (T1-L2). Escribe los dos juntos en el examen.",
+    keyFact:
+      "Comparación estrella: Parasimpático = CRANEOSACRO (III, VII, IX, X + S2-S4) · Simpático = TORACOLUMBAR (T1-L2). Escríbelos los dos juntos al practicar.",
     mnemonic: "P de Paella y Paz: parasimpático = digestión y tranquilidad.",
     alt: ["sistema parasimpático", "sistema parasimpatico", "parasimpatico", "parasimpático"],
   },
@@ -248,7 +248,7 @@ const meninges: ExtraStructure[] = [
       "En su espesor corren los senos venosos (sagital superior, transversos, sigmoideos).",
       "Muy sensible al dolor: origen del dolor en meningitis y migraña.",
     ],
-    examTip:
+    keyFact:
       "Los senos venosos corren EN la duramadre y por ellos el LCR vuelve a la sangre (vía granulaciones aracnoideas). Hematoma EPIDURAL = sangre entre hueso y duramadre (arteria meníngea media rota).",
     mnemonic: "Dura = DURA de romper: la coraza externa.",
     alt: ["dura mater", "dura", "duramadre"],
@@ -269,7 +269,7 @@ const meninges: ExtraStructure[] = [
       "El 'espacio subdural' es solo un plano potencial: el hematoma subdural nace de venas puente desgarradas.",
       "Forma cisternas donde el espacio subaracnoideo se ensancha (cisterna magna).",
     ],
-    examTip:
+    keyFact:
       "Hematoma SUBDURAL = sangrado bajo la duramadre por ruptura de venas puente (típico tras traumatismo en ancianos/alcohólicos). La aracnoides es avascular.",
     mnemonic: "ARAC-NOIDES = telaraña (arachne) sobre el río de LCR.",
     alt: ["aracnoidea", "aracnoid", "aracnoides"],
@@ -290,7 +290,7 @@ const meninges: ExtraStructure[] = [
       "Con la ependima forma la tela coroidea de los plexos.",
       "Continúa por la médula como línea terminal y filum terminale.",
     ],
-    examTip:
+    keyFact:
       "Orden de afuera hacia adentro (cae seguro): Duramadre → Aracnoides → Piamadre (DAP). Y la piamadre es la única que entra en los surcos.",
     mnemonic: "DAP: De Afuera Pa'dentro.",
     alt: ["pia mater", "pia", "piamadre"],
@@ -311,7 +311,7 @@ const meninges: ExtraStructure[] = [
       "Las cisternas son ensanchamientos clave en el corte sagital.",
       "Aquí se toma el LCR en la punción lumbar (L3-L4 / L4-L5).",
     ],
-    examTip:
+    keyFact:
       "Hemorragia SUBARACNOIDEA = sangre en este espacio (cefalea súbita 'en trueno'). Es el espacio que recibe el LCR que sale del IV ventrículo.",
     mnemonic: "Sub-ARACNOIDEO: debajo de la aracnoides, lógico.",
     alt: ["espacio subaracnoideo", "subaracnoideo"],
@@ -332,7 +332,7 @@ const meninges: ExtraStructure[] = [
       "Si se obstruyen (tras meningitis o hemorragia subaracnoidea) → hidrocefalia COMUNICANTE.",
       "El LCR entra a la sangre porque la presión del LCR es mayor que la del seno.",
     ],
-    examTip:
+    keyFact:
       "Ruta completa del LCR (preguntísima): plexos coroides → ventrículos → espacio subaracnoideo → granulaciones aracnoideas → seno sagital superior → sangre.",
     mnemonic: "Pacchioni = las 'pacas' que sacan el LCR usado.",
     alt: ["granulaciones aracnoideas", "granulación aracnoidea", "granulacion aracnoidea", "granulaciones de pacchioni", "pacchioni", "granulaciones"],
@@ -357,7 +357,7 @@ const planos: ExtraStructure[] = [
       "Es EL corte para estudiar sistema límbico y tronco encefálico.",
       "En RM sagital se aprecian bien silla turca, hipófisis y cuerpo calloso.",
     ],
-    examTip:
+    keyFact:
       "Si en la imagen proyectada ves el cuerpo calloso completo, el tronco de perfil y el cerebelo → declara 'corte sagital medio' y suma vocabulario técnico.",
     mnemonic: "Sagitta = flecha: la flecha que atraviesa de frente a nuca.",
     alt: ["plano sagital", "sagital", "sagital medio"],
@@ -378,7 +378,7 @@ const planos: ExtraStructure[] = [
       "Clásico para ínsula, ganglios basales y ventrículos.",
       "En neuroimagen: 'reconstrucción coronal'.",
     ],
-    examTip:
+    keyFact:
       "Coronal = 'corona': la diadema que rodea la cabeza de oreja a oreja. Divide ANTES / DESPUÉS (anterior-posterior).",
     alt: ["plano coronal", "coronal", "plano frontal", "frontal"],
   },
@@ -398,8 +398,8 @@ const planos: ExtraStructure[] = [
       "Los cortes se ordenan 'de cabeza a pies' para recorrer el encéfalo.",
       "Ideal para localizar hemorragias y lesiones focales.",
     ],
-    examTip:
-      "Los 3 planos en una frase: SAGITAL derecha/izquierda · CORONAL anterior/posterior · HORIZONTAL superior/inferior. Dilo completo en el examen.",
+    keyFact:
+      "Los 3 planos en una frase: SAGITAL derecha/izquierda · CORONAL anterior/posterior · HORIZONTAL superior/inferior. Dilo completo al practicar.",
     mnemonic: "Horizontal = 'por la cintura': arriba y abajo.",
     alt: ["plano horizontal", "horizontal", "axial", "plano axial", "transversal", "plano transversal"],
   },
@@ -407,10 +407,10 @@ const planos: ExtraStructure[] = [
     id: "terminos",
     name: "Términos de Orientación",
     latin: "Termini directionales",
-    category: "Vocabulario oficial",
+    category: "Vocabulario técnico",
     color: C.amber,
     short: "Anterior/posterior, medial/lateral, rostral/caudal, dorsal/ventral.",
-    func: "El vocabulario para describir POSICIONES y RELACIONES. Sin ellos no puedes cumplir el criterio 2 de la rúbrica ('identificación de límites o relaciones anatómicas').",
+    func: "El vocabulario para describir POSICIONES y RELACIONES. Sin ellos no puedes describir bien los límites y las relaciones anatómicas.",
     limits:
       "Rostral = hacia la nariz; caudal = hacia la cola; dorsal = hacia la espalda; ventral = hacia el pecho. En el humano bípedo: rostral ≈ anterior, dorsal ≈ superior, ventral ≈ inferior, caudal ≈ posterior.",
     characteristics: [
@@ -420,8 +420,8 @@ const planos: ExtraStructure[] = [
       "Ipsilateral (mismo lado) ↔ Contralateral (lado opuesto).",
       "Superficial ↔ Profundo; proximal ↔ distal (en miembros).",
     ],
-    examTip:
-      "Describe SIEMPRE con pares: 'medial al… y lateral al…', 'anterior al cerebelo y posterior al tálamo'. Así demuestras dominar el vocabulario oficial de la rúbrica.",
+    keyFact:
+      "Describe SIEMPRE con pares: 'medial al… y lateral al…', 'anterior al cerebelo y posterior al tálamo'. Así demuestras dominar el vocabulario técnico.",
     mnemonic: "RDC: Rostral-Nariz · Dorsal-Espalda · Caudal-Cola.",
     alt: ["términos de orientación", "terminos de orientacion", "términos direccionales", "terminos direccionales", "términos", "vocabulario"],
   },
@@ -434,14 +434,14 @@ const planos: ExtraStructure[] = [
     short: "Cómo se ve el cerebro vivo: resonancia y tomografía.",
     func: "La TAC usa rayos X: rápida, ideal en urgencias (fracturas, sangrado agudo que se ve blanco). La RM usa campos magnéticos: máximo detalle de tejido blando (tumor, médula, tallo, esclerosis).",
     limits:
-      "El examen dice literalmente: 'describir la anatomía… empleando métodos de imagen de utilidad clínica' → las imágenes proyectadas serán cortes tipo TAC/RM en algún plano.",
+      "En la práctica te pueden pedir: 'describir la anatomía… empleando métodos de imagen de utilidad clínica' → las imágenes proyectadas serán cortes tipo TAC/RM en algún plano.",
     characteristics: [
       "TAC: hueso blanco brillante; sangrado agudo = hiperdenso (blanco).",
       "RM T1: LCR oscuro · RM T2: LCR blanco brillante.",
       "RM gana en fosa posterior, médula y tallo; TAC gana en hueso y urgencia.",
       "La angiografía (TAC o RM) visualiza vasos y aneurismas.",
     ],
-    examTip:
+    keyFact:
       "Trucos de lectura rápida: TAC = Trauma y hueso (rápida). Sangrado agudo en TAC se ve BLANCO. En RM T2 el LCR brilla blanco.",
     mnemonic: "TAC = Trauma, Accidente, Cráneo. RM = Riqueza de detalle.",
     alt: ["rm", "tac", "resonancia", "resonancia magnética", "tomografía", "tomografia", "métodos de imagen", "metodos de imagen", "imagen"],
@@ -466,8 +466,8 @@ const areas: ExtraStructure[] = [
       "Sus fibras forman el tracto corticoespinal que cruza en el bulbo (decusación de pirámides).",
       "Lesión → parálisis/paresia del lado CONTRALATERAL.",
     ],
-    examTip:
-      "Lesión del giro precentral → PARESIA ESPÁSTICA CONTRALATERAL (dato clásico de examen). En el homúnculo, el cuerpo se dibuja invertido.",
+    keyFact:
+      "Lesión del giro precentral → PARESIA ESPÁSTICA CONTRALATERAL (dato clásico). En el homúnculo, el cuerpo se dibuja invertido.",
     mnemonic: "PREcentral = PREpara y mueve.",
     alt: ["corteza motora primaria", "cortex motora primaria", "área motora primaria", "area motora primaria", "giro precentral", "m1", "área 4", "area 4", "precentral"],
   },
@@ -487,7 +487,7 @@ const areas: ExtraStructure[] = [
       "Somatotopía según sensibilidad: manos y labios enormes.",
       "Lesión → hipoestesia contralateral y astereognosis (no reconoce objetos al tacto).",
     ],
-    examTip: "Regla de Rolando: PRE-mueve, POST-siente. La banda justo detrás del surco central es S1.",
+    keyFact: "Regla de Rolando: PRE-mueve, POST-siente. La banda justo detrás del surco central es S1.",
     mnemonic: "POSTcentral = POSTerior a Rolando y POSTera las sensaciones.",
     alt: ["corteza somatosensorial primaria", "somatosensorial", "giro postcentral", "s1", "áreas 3 1 2", "postcentral"],
   },
@@ -507,7 +507,7 @@ const areas: ExtraStructure[] = [
       "Lesión → AFASIA DE BROCA (motora/expresiva): entiende, pero habla con esfuerzo, telegráfico, sin gramática.",
       "El paciente ES consciente del error y se frustra.",
     ],
-    examTip:
+    keyFact:
       "Comparación estrella: Broca = 'entiende pero no puede hablar' (telegráfico). Wernicke = 'habla mucho pero sin sentido'. Aprende las dos juntas.",
     mnemonic: "Broca = boca rota (Broca-Boca).",
     alt: ["área de broca", "area de broca", "broca", "área broca"],
@@ -528,7 +528,7 @@ const areas: ExtraStructure[] = [
       "Lesión → AFASIA DE WERNICKE (sensorial): habla fluida, rápida, sin sentido ('ensalada de palabras', neologismos).",
       "El paciente NO es consciente del error.",
     ],
-    examTip:
+    keyFact:
       "Si el paciente habla fluido pero sin sentido y no se da cuenta → WERNICKE. Si entiende pero no puede hablar → BROCA.",
     mnemonic: "Wernicke = el diccionario; Broca = el micrófono.",
     alt: ["área de wernicke", "area de wernicke", "wernicke", "área wernicke"],
@@ -549,8 +549,8 @@ const areas: ExtraStructure[] = [
       "La mácula (visión central fina) ocupa una zona desproporcionada.",
       "Lesión unilateral → HEMIANOPSIA contralateral homónima (pierde la mitad del campo visual opuesto).",
     ],
-    examTip:
-      "Lesión del surco calcarino → hemianopsia contralateral (dato clásico de examen). En el corte sagital medio se ve claramente el calcarino.",
+    keyFact:
+      "Lesión del surco calcarino → hemianopsia contralateral (dato clásico). En el corte sagital medio se ve claramente el calcarino.",
     mnemonic: "Calcarino = la 'cámara' del cerebro.",
     alt: ["corteza visual primaria", "cortex visual primaria", "visual primaria", "v1", "área 17", "area 17", "surco calcarino", "calcarino"],
   },
@@ -570,7 +570,7 @@ const areas: ExtraStructure[] = [
       "Lesión UNILATERAL → apenas dificultad para localizar sonidos (NO sordera).",
       "Lesión BILATERAL → sordera cortical: el oído funciona, el córtex no percibe.",
     ],
-    examTip:
+    keyFact:
       "Trampa clásica: lesión UNILATERAL de la corteza auditiva NO causa sordera (las vías van a ambos lados). Sordera cortical solo si la lesión es bilateral.",
     mnemonic: "41-42: dos altavoces escondidos en el surco de Silvio.",
     alt: ["corteza auditiva primaria", "auditiva primaria", "a1", "áreas 41 y 42", "area 41", "giros de heschl", "heschl"],
@@ -591,7 +591,7 @@ const areas: ExtraStructure[] = [
       "Base de la memoria de trabajo y la toma de decisiones.",
       "Regula las emociones que le llegan del sistema límbico.",
     ],
-    examTip:
+    keyFact:
       "Caso Phineas Gage (barra de hierro a través de la prefrontal): sobrevivió pero cambió de personalidad. Si la pregunta dice 'personalidad e impulsividad' → corteza prefrontal.",
     mnemonic: "Prefrontal = el gerente: planifica, decide y modera.",
     alt: ["corteza prefrontal", "cortex prefrontal", "prefrontal", "córtex prefrontal"],
@@ -616,7 +616,7 @@ const ventriculos: ExtraStructure[] = [
       "Plexo coroide en su techo (cuerpo y corno temporal).",
       "En el corte axial se ven como la 'cabeza de gato/mariposa'.",
     ],
-    examTip:
+    keyFact:
       "Comunican con el III ventrículo por los agujeros de MONRO. Si se obstruyen → hidrocefalia obstructiva con dilatación de los laterales.",
     mnemonic: "Laterales = el par de cuernos (cornos) del cerebro.",
     alt: ["ventrículos laterales", "ventriculos laterales", "ventrículo lateral", "ventriculo lateral", "ventriculos 1 y 2", "primer y segundo ventrículo"],
@@ -637,8 +637,8 @@ const ventriculos: ExtraStructure[] = [
       "Comunica arriba con los laterales (Monro) y abajo con el IV (acueducto).",
       "Su plexo coroide continúa con el de los laterales.",
     ],
-    examTip:
-      "El III ventrículo está ENTRE los tálamos. Cadena para el examen: laterales → Monro → III → Silvio → IV.",
+    keyFact:
+      "El III ventrículo está ENTRE los tálamos. Cadena para recordar: laterales → Monro → III → Silvio → IV.",
     mnemonic: "Tercero = el pasillo central entre los dos tálamos.",
     alt: ["tercer ventrículo", "tercer ventriculo", "ventrículo tercero", "ventriculo tercero", "ventrículo 3", "ventriculo 3", "3er ventrículo"],
   },
@@ -658,8 +658,8 @@ const ventriculos: ExtraStructure[] = [
       "La sustancia gris periacueductal (que lo rodea) modula el dolor.",
       "Su obstrucción (estenosis, tumores) → hidrocefalia obstructiva.",
     ],
-    examTip:
-      "Estenosis del acueducto de Silvio = causa clásica de hidrocefalia OBSTRUCTIVA: se dilatan los ventrículos de ARRIBA (laterales y III) y el IV queda normal. Diferencial de examen.",
+    keyFact:
+      "Estenosis del acueducto de Silvio = causa clásica de hidrocefalia OBSTRUCTIVA: se dilatan los ventrículos de ARRIBA (laterales y III) y el IV queda normal. Diferencial clásico.",
     mnemonic: "Silvio = el caño más finito: si se tapa, inunda todo arriba.",
     alt: ["acueducto de silvio", "acueducto", "acueducto mesencefálico", "acueducto mesencefalico", "acueducto cerebral", "acueducto de sylvius"],
   },
@@ -679,7 +679,7 @@ const ventriculos: ExtraStructure[] = [
       "En su suelo están los núcleos de los pares craneales V-XII.",
       "El área postrema (suelo) dispara el vómito.",
     ],
-    examTip:
+    keyFact:
       "Salidas del LCR: LUSCHKA-Lados (2) + MAGENDIE-Medio (1). Si se tapan → hidrocefalia obstructiva. 'Límites': cerebelo atrás, protuberancia/bulbo adelante.",
     mnemonic: "L-M: Luschka-Lados · Magendie-Medio.",
     alt: ["cuarto ventrículo", "cuarto ventriculo", "ventrículo cuarto", "ventriculo cuarto", "ventrículo 4", "ventriculo 4", "4to ventrículo"],
@@ -700,7 +700,7 @@ const ventriculos: ExtraStructure[] = [
       "El LCR es claro: pocas proteínas y pocas células ( plasma filtrado).",
       "Producción constante: si no se reabsorbe, la presión sube → hidrocefalia.",
     ],
-    examTip:
+    keyFact:
       "Datos que caen: producción ~500 ml/día, volumen ~150 ml, renovación x3 al día. La punción lumbar toma LCR del espacio subaracnoideo en L3-L4.",
     mnemonic: "Coroide = 'corriente' de líquido nueva cada día.",
     alt: ["plexo coroide", "plexos coroideos", "plexo coroides", "coroides"],
@@ -721,7 +721,7 @@ const ventriculos: ExtraStructure[] = [
       "Hidrocefalia COMUNICANTE: falla la REABSORCIÓN (granulaciones tapadas tras meningitis o hemorragia subaracnoidea).",
       "En el bebé (fontanelas abiertas) la cabeza crece; en el adulto sube la presión intracraneal.",
     ],
-    examTip:
+    keyFact:
       "Aprende la ruta COMPLETA de memoria: es un clásico de 'describa'. Y diferencia obstructiva (dentro del sistema) vs comunicante (en la reabsorción).",
     mnemonic:
       "Ruta: 'Monro me lleva al Tres, Silvio me baja al Cuatro, Luschka y Magendie me echan al río'.",
@@ -747,7 +747,7 @@ const tallo: ExtraStructure[] = [
       "Por él salen 10 de los 12 pares craneales (todos menos I y II).",
       "Lesión = emergencia vital: respiración, ritmo cardíaco y consciencia en juego.",
     ],
-    examTip:
+    keyFact:
       "Los 3 pisos de arriba abajo: MESENCÉFALO - PROTUBERANCIA - BULBO. Aprende a señalarlos en el corte sagital: es casi seguro que caen señalados.",
     mnemonic: "Mi Pequeño Bolo: Mesencéfalo - Protuberancia - Bulbo (de arriba abajo).",
     alt: ["tallo cerebral", "tronco encefálico", "tronco encefalico", "tallo encefálico", "tronco cerebral", "tallo"],
@@ -768,7 +768,7 @@ const tallo: ExtraStructure[] = [
       "Núcleo rojo: coordinación motora.",
       "Por él salen los pares III (oculomotor) y IV (troclear).",
     ],
-    examTip:
+    keyFact:
       "Colículos superiores = VISTA; inferiores = OÍDO. Sustancia negra dañada = Parkinson (temblor en reposo, rigidez, bradicinesia).",
     mnemonic: "De arriba a abajo: primero VES (superior), luego OYES (inferior).",
     alt: ["mesencéfalo", "mesencefalo", "cerebro medio"],
@@ -789,7 +789,7 @@ const tallo: ExtraStructure[] = [
       "Centros neumotáxico y apnéusico: afinan el ritmo respiratorio.",
       "Lesión típica: parálisis facial; lesión extensa → síndrome 'locked-in'.",
     ],
-    examTip:
+    keyFact:
       "Pares craneales de la protuberancia: V, VI, VII, VIII (5-8 seguidos). Si la pregunta dice 'puente hacia el cerebelo' → protuberancia.",
     mnemonic: "Pons = Puente = Pares V-VIII.",
     alt: ["protuberancia", "puente", "pons", "protuberancia anular"],
@@ -810,7 +810,7 @@ const tallo: ExtraStructure[] = [
       "Núcleos de IX (glosofaríngeo), X (vago), XI (accesorio), XII (hipogloso).",
       "Por él pasan todas las vías sensitivas ascendentes.",
     ],
-    examTip:
+    keyFact:
       "Decusación de pirámides EN el bulbo: por eso el córtex de un lado controla el cuerpo del lado OPUESTO. Lesión del bulbo = riesgo vital inmediato.",
     mnemonic: "Bulbo = el botón de apagado: ahí están las llaves de la vida.",
     alt: ["bulbo raquídeo", "bulbo raquideo", "médula oblonga", "medula oblonga", "bulbo"],
@@ -831,7 +831,7 @@ const tallo: ExtraStructure[] = [
       "Modula el tono postural y el reflejo de sobresalto.",
       "Recibe colaterales de casi todas las vías: 'espolvorea' alerta ante lo importante.",
     ],
-    examTip:
+    keyFact:
       "SARA = el despertador del cerebro: coma = formación reticular apagada. '¿Qué estructura mantiene la consciencia?' → formación reticular (vía tálamo).",
     mnemonic: "SARA = Suena la Alarma Reticular Ascendente.",
     alt: ["formación reticular", "formacion reticular", "sara", "sistema de activación reticular", "reticular"],
@@ -852,7 +852,7 @@ const tallo: ExtraStructure[] = [
       "Motores puros: III, IV, VI, XI, XII · Sensitivos puros: I, II, VIII · Mixtos: V, VII, IX, X.",
       "El XII mueve la lengua; el XI mueve trapecio y esternocleidomastoideo.",
     ],
-    examTip:
+    keyFact:
       "Aprende la lista 1-12 con nombre exacto (cae seguro) y agrupa: I-II sentidos · III-IV-VI ojos · V cara · VII expresión · VIII oído · IX-X garganta · XI hombros · XII lengua.",
     mnemonic:
       "Frase clásica: 'Ooh Oh Oh To Touch And Feel Very Good Velvet, Such Heaven' (I→XII).",
@@ -927,7 +927,7 @@ export const EXTRA_TOTAL_STRUCTURES = EXTRA_TOPICS.reduce(
   0
 );
 
-// ───────── PREGUNTAS EXTRA PARA EL SIMULADOR DE EXAMEN ─────────
+// ───────── PREGUNTAS EXTRA PARA EL QUIZ ─────────
 export interface ExtraQuizQuestion {
   question: string;
   options: string[];
@@ -1017,7 +1017,7 @@ export const EXTRA_QUESTIONS: ExtraQuizQuestion[] = [
     options: ["Zona negra (hipodensa)", "Zona blanca (hiperdensa)", "Igual que el tejido normal", "No se ve en TAC"],
     correct: 1,
     explanation:
-      "La sangre aguda es HIPERDENSA (blanca) en la TAC. Por eso la TAC es el examen de primera línea en trauma.",
+      "La sangre aguda es HIPERDENSA (blanca) en la TAC. Por eso la TAC es el estudio de primera línea en trauma.",
     topic: "planos",
   },
   {

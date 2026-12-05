@@ -49,10 +49,10 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'cerebro-completo', name: 'Cerebro completo', desc: 'Estudia las 71 estructuras', icon: 'crown', tone: 'amber' },
   { id: 'racha-3', name: 'En racha', desc: 'Estudia 3 días seguidos', icon: 'flame', tone: 'rose' },
   { id: 'racha-7', name: 'Semana sináptica', desc: 'Estudia 7 días seguidos', icon: 'calendar', tone: 'amber' },
-  { id: 'quiz-70', name: 'Aprobado con estilo', desc: 'Saca 70% o más en el examen', icon: 'medal', tone: 'emerald' },
-  { id: 'quiz-perfecto', name: 'Puntaje perfecto', desc: '10/10 en el examen de test', icon: 'target', tone: 'emerald' },
-  { id: 'practico-aprobado', name: 'Práctico dominado', desc: 'Saca 10.5/15 o más en el simulador', icon: 'stethoscope', tone: 'violet' },
-  { id: 'practico-perfecto', name: 'Nota legendaria', desc: '15/15 en el simulador práctico', icon: 'trophy', tone: 'amber' },
+  { id: 'quiz-70', name: 'Con estilo', desc: 'Saca 70% o más en un quiz', icon: 'medal', tone: 'emerald' },
+  { id: 'quiz-perfecto', name: 'Puntaje perfecto', desc: '10/10 en un quiz', icon: 'target', tone: 'emerald' },
+  { id: 'practico-aprobado', name: 'Práctica dominada', desc: 'Saca 10.5/15 o más en la práctica simulada', icon: 'stethoscope', tone: 'violet' },
+  { id: 'practico-perfecto', name: 'Práctica legendaria', desc: '15/15 en la práctica simulada', icon: 'trophy', tone: 'amber' },
   { id: 'compartido', name: 'Compartir es cuidar', desc: 'Comparte tu progreso con alguien', icon: 'share', tone: 'cyan' },
 ]
 
@@ -187,7 +187,7 @@ export function recordStudy(studiedCount: number, total: number): RecordResult {
   return finish(res)
 }
 
-/** Llamar al terminar un examen de test. */
+/** Llamar al terminar un quiz. */
 export function recordQuiz(correct: number, total: number): RecordResult {
   const res: RecordResult = {
     xpGained: 0,
@@ -209,7 +209,7 @@ export function recordQuiz(correct: number, total: number): RecordResult {
   return finish(res)
 }
 
-/** Llamar al terminar el simulador práctico (máx. 15 pts). */
+/** Llamar al terminar la práctica simulada (máx. 15 pts). */
 export function recordPractical(score: number): RecordResult {
   const res: RecordResult = {
     xpGained: 0,

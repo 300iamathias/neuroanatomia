@@ -1,14 +1,14 @@
 {
   "name": "NeuroAtlas · Neuroanatomía interactiva",
   "short_name": "NeuroAtlas",
-  "description": "Atlas interactivo para estudiar neuroanatomía: sistema límbico, lóbulos, surcos y giros, examen práctico con simulador, tarjetas y quiz.",
+  "description": "Atlas interactivo para estudiar neuroanatomía: sistema límbico, lóbulos, surcos y giros, práctica con simulador, tarjetas y quiz.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#131018",
-  "theme_color": "#131018",
+  "background_color": "#111531",
+  "theme_color": "#111531",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -23,7 +23,7 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

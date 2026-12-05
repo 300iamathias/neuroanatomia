@@ -1,6 +1,8 @@
 # 🧠 NeuroAtlas
 
-Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas del Examen Práctico (Unidades 1 y 2)** con su simulador de rúbrica real, y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
+**Versión 4.0.3** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo: pestaña Estadísticas y analítica de visitantes opcional (Google Analytics 4)**.
+
+Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas de la parte práctica (Unidades 1 y 2)** con un simulador para practicar, un **banco de preguntas para estudio** y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![React](https://img.shields.io/badge/React-19-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind](https://img.shields.io/badge/Tailwind-4-teal)
 
@@ -11,10 +13,10 @@ Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, 
   - **Sistema Límbico** (corte sagital): hipocampo, amígdala, tálamo, hipotálamo, cuerpo calloso, ganglios basales, giro cingulado, fórnix, cuerpos mamilares, núcleo accumbens, septum y más.
   - **Lóbulos Cerebrales** (vista lateral): frontal, parietal, temporal, occipital e ínsula, más cerebelo y tronco encefálico.
   - **Surcos y Giros** (vista lateral + corte medial): Rolando, Silvio, calcarino, parieto-occipital, giros precentral/postcentral, frontales, temporales, supramarginal, angular, lobulillo parietal superior y córtex insular.
-- Clic en cualquier estructura para ver su **función, características, dato clave para el examen y mnemotecnia**.
+- Clic en cualquier estructura para ver su **función, características, dato clave para repasar y mnemotecnia**.
 
 ### 🩺 Modo Práctico (nuevo · Unidades 1 y 2)
-Los **6 temas oficiales del componente práctico**, con una sección exclusiva de **Límites y relaciones anatómicas** (criterio 2 de la rúbrica):
+Los **6 temas clásicos de la parte práctica**, con una sección exclusiva de **Límites y relaciones anatómicas**:
 - **División del Sistema Nervioso**: árbol SNC → SNP → somático/autónomo → simpático/parasimpático.
 - **Meninges y LCR**: duramadre, aracnoides, piamadre, espacio subaracnoideo y granulaciones (corte interactivo con seno sagital).
 - **Cortes y Planos Anatómicos**: sagital, coronal, horizontal/axial, vocabulario de orientación y lectura de RM/TAC.
@@ -22,31 +24,66 @@ Los **6 temas oficiales del componente práctico**, con una sección exclusiva d
 - **Ventrículos y LCR**: laterales, III, IV, acueducto de Silvio, plexos coroides y la ruta completa del LCR.
 - **Tallo Cerebral**: mesencéfalo, protuberancia, bulbo, formación reticular y los 12 pares craneales.
 
-#### 🎯 Simulador del Examen Práctico
-Réplica del formato real del examen:
+#### 🎯 Simulador de práctica
+Practica a tu ritmo, como si estuvieras en la práctica:
 - Se proyecta una **imagen con 5 estructuras numeradas** (pines pulsantes 1-5, sin nombres).
-- **Cronómetro de 15 minutos** como el examen real.
+- **Cronómetro de 15 minutos** para entrenar la agilidad.
 - Escribes el nombre y se revela la respuesta correcta con **límites/relaciones + funciones**.
-- **Autoevaluación con la rúbrica oficial**: 3.0 Excelente / 2.0 Regular / 1.0 Básico / 0.0 Insuficiente (nota sobre **15 puntos**).
-- Temas individuales o **mezcla aleatoria**; revisión final estructura por estructura y mejor nota guardada.
+- **Autocorrección guiada por niveles de dominio**: 3.0 Dominada / 2.0 Casi / 1.0 En proceso / 0.0 Por repasar (puntaje hasta **15 puntos**).
+- Temas individuales o **mezcla aleatoria**; revisión final estructura por estructura y mejor puntaje guardado.
+- **Visible al entrar en la pestaña Práctico** (no hace falta navegar a ningún otro modo): el simulador está arriba y los 6 temas de estudio debajo, en la misma pantalla.
 
 ### 🃏 Modo Tarjetas (Flashcards)
 - Tarjetas con volteo 3D: la cara frontal muestra el nombre, la trasera la función.
 - Mazos por tema o mezclados, con barajado aleatorio.
 
-### 📝 Modo Examen (test)
-- Simulador de 10 preguntas al azar de un banco de **44 preguntas** (con filtro para los temas del práctico).
+### 📝 Modo Quiz
+- Simulador de práctica de 10 preguntas al azar de un banco de **44 preguntas** (con filtro para los temas del práctico).
 - Feedback inmediato con explicación de cada respuesta.
+
+### 📚 Banco de preguntas
+Banco completo para estudio: **79 preguntas de opción múltiple**, cada una con su respuesta correcta y explicación.
+- **Repasar**: lista de todas las preguntas con **buscador por palabra clave** (ignora acentos y busca también en opciones y explicaciones) y **filtro por tema**: Generalidades, Médula espinal, Vías y tractos, Tronco y pares craneales, Meninges y LCR, Corteza y hemisferios y Sistema límbico.
+- Elige una opción y sabes al instante si acertaste, con la explicación; o usa "Ver respuesta" / "Mostrar todas las respuestas" para leerlo como hoja de repaso.
+- **Practicar**: las preguntas del filtro actual una por una (en orden aleatorio o del banco), con resultado final y acceso directo a repasar las falladas.
+- Las preguntas acertadas quedan como **dominadas** (progreso guardado en el navegador); filtro "Solo pendientes" para concentrarte en lo que falta.
+- El progreso del banco es independiente de la XP y los logros.
 
 ### 🎮 Gamificación (nuevo)
 - **XP y 10 niveles neuro-temáticos**: de 🌱 *Neurona novata* a 👑 *Neuroanatomista legendario*.
 - **Racha diaria 🔥**: estudia cada día para mantenerla viva (estilo Duolingo).
-- **12 logros desbloqueables** con notificaciones animadas: desde *Primer destello* hasta *Nota legendaria* (15/15 en el práctico).
-- **🎉 Confetti** al aprobar, sacar 10/10 o 15/15.
+- **12 logros desbloqueables** con notificaciones animadas: desde *Primer destello* hasta *Práctica legendaria* (15/15 en la práctica simulada).
+- **🎉 Confetti** al desbloquear logros, sacar 10/10 o 15/15.
 - **Fondo neuronal animado**: neuronas y sinapsis vivas que reaccionan a tu cursor (respeta `prefers-reduced-motion`).
+- **🎨 Tema "noche índiga"**: fondo azul-violeta profundo con brillos de aurora (fucsia, cian, violeta) y acento de color propio por pestaña (Explorar ámbar, Tarjetas violeta, Quiz fucsia, Banco cian, Práctico esmeralda), pensado con psicología del color para estudiar con calma y enfoque.
 - **Botón compartir 📤**: comparte tu progreso en WhatsApp en un clic (+10 XP).
-- **Instalable como app**: manifest PWA + íconos, se puede agregar a la pantalla de inicio del celular.
+- **Instalable como app (PWA)**: manifest + íconos (incluye ícono *maskable* para Android) + service worker con soporte offline básico. En el celular: menú del navegador → **"Añadir a pantalla de inicio"** / **"Instalar app"**; en ordenador: icono de instalación en la barra de direcciones.
 - Todo persiste en el navegador (localStorage), sin cuenta ni base de datos.
+
+### 📊 Estadísticas (nuevo en v4)
+Dos capas de métricas, pensadas para no comprometer la privacidad de nadie:
+
+**1. Tu panel personal (pestaña "Estadísticas")** — funciona siempre, sin configurar nada:
+- **Visitas**: cuántas veces has entrado (sesión nueva si pasan 30 min sin actividad).
+- **Tiempo total y tiempo de hoy** que dedicas a la app.
+- **¿Dónde pasa tu tiempo?**: barras con el tiempo acumulado por pestaña (Explorar, Tarjetas, Quiz, Banco, Práctico).
+- **Tus últimos 14 días**: calendario de constancia con los días que estudiaste.
+- Todo se guarda **solo en tu navegador** (localStorage) y puedes borrarlo con un clic; no afecta a tu XP, logros ni progreso.
+
+**2. Visitantes reales con Google Analytics 4 (opcional)** — para saber cuánta gente entra, cuánto se queda y qué pestañas usan:
+1. Crea una cuenta gratis en [analytics.google.com](https://analytics.google.com) → **Admin → Crear propiedad** → nombre "NeuroAtlas", zona horaria, moneda.
+2. Elige **Web** → crea el **flujo de datos** con la URL de tu web (ej. `https://neuroatlas.vercel.app`) → obtienes un **ID de medición** con formato `G-XXXXXXXXXX`.
+3. En Vercel: **tu proyecto → Settings → Environment Variables → Add**:
+   - Name: `NEXT_PUBLIC_GA_ID` · Value: `G-XXXXXXXXXX` · Environments: Production, Preview.
+4. **Redespliega** (Deployments → ⋯ → Redeploy) para que la variable surta efecto.
+5. En tu panel de GA4 verás (informes):
+   - **Usuarios activos y sesiones** (cuánta gente entra) — Informes → Tiempo real / Adquisición.
+   - **Duración media de la sesión** (cuánto se quedan) — Informes → Interacción → Descripción general.
+   - **Qué pestañas usan** — Informes → Interacción → Eventos: el evento **`tab_view`** se dispara cada vez que alguien abre una pestaña (Explorar, Tarjetas, Quiz, Banco, Práctico, Estadísticas).
+   - Consejo: en **Admin → Definiciones personalizadas** puedes marcar `tab` como dimensión para verlo desglosado como si fuera una página.
+6. (Opcional) Para que las imágenes al compartir la web salgan con tu dominio real, añade también `NEXT_PUBLIC_SITE_URL = https://tu-dominio.vercel.app`.
+
+Sin `NEXT_PUBLIC_GA_ID` la app **no carga ningún script de Google**: cero rastreo, cero cookies de terceros. GA4 funciona con IP anonimizada y no guarda datos personales ni las respuestas de los usuarios.
 
 El progreso (71 estructuras estudiables) se guarda en el navegador (localStorage), no requiere cuenta ni base de datos.
 
@@ -62,38 +99,68 @@ El progreso (71 estructuras estudiables) se guarda en el navegador (localStorage
 ## 🚀 Ejecutar en local
 
 ```bash
-npm install
+npm install        # o: npm ci  (usa el package-lock incluido)
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Abre [http://localhost:3000](http://localhost:3000). Necesitas Node.js 20 o superior (el proyecto incluye `.nvmrc` con la versión 24).
 
-## ☁️ Desplegar en Vercel
+## ☁️ Desplegar en Vercel (con GitHub)
 
-1. Sube este proyecto a un repositorio de GitHub.
-2. Entra a [vercel.com](https://vercel.com) → **Add New → Project** → importa el repo.
-3. Vercel detecta Next.js automáticamente: no necesita variables de entorno.
-4. **Deploy** y listo.
+Este paquete trae todo lo necesario para el flujo git → Vercel: `.gitignore` (evita subir `node_modules`), `package-lock.json` (instalación reproducible) y `.nvmrc` (versión de Node).
+
+**1. Crea el repositorio y sube el código** (desde la carpeta del proyecto):
+
+```bash
+git init
+git add .
+git commit -m "NeuroAtlas v3"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/neuroatlas.git
+git push -u origin main
+```
+
+> Con `git add .` el `.gitignore` excluye automáticamente `node_modules`, `.next`, `.env` y `.vercel`. Si quieres comprobarlo antes de subir: `git status` (no debe listar `node_modules/`).
+
+**2. Conecta Vercel**:
+1. Entra a [vercel.com](https://vercel.com) → **Add New → Project** → importa el repositorio.
+2. Vercel detecta Next.js solo: **no toques nada** — no necesita variables de entorno ni base de datos (la app es estática y guarda el progreso en el navegador).
+3. **Deploy** y en un minuto tienes la URL pública.
+
+**3. Actualizar la web** cada vez que cambies algo:
+
+```bash
+git add .
+git commit -m "lo que cambiaste"
+git push
+```
+
+Vercel reconstruye y publica automáticamente con cada push a `main`.
 
 ## 📁 Estructura
 
 ```
 src/
-├── app/                  # Página principal (4 pestañas + header gamificado)
+├── app/                  # Página principal (5 pestañas + header gamificado)
 ├── components/
 │   ├── achievements-dialog.tsx  # Grid de logros (12 medallas)
 │   ├── brain-diagrams.tsx    # Diagramas SVG (límbico, lóbulos, surcos/giros)
-│   ├── extra-diagrams.tsx    # Diagramas SVG de los 6 temas del práctico + pines de examen
+│   ├── extra-diagrams.tsx    # Diagramas SVG de los 6 temas del práctico + pines para la práctica
 │   ├── explore-view.tsx      # Modo explorar
 │   ├── flashcards-view.tsx   # Modo tarjetas
 │   ├── neural-background.tsx # Fondo animado de neuronas y sinapsis
-│   ├── quiz-view.tsx         # Modo examen (test)
-│   └── units-view.tsx        # Modo práctico (estudiar + simulador)
+│   ├── question-bank-view.tsx # Banco de preguntas (repasar + practicar)
+│   ├── quiz-view.tsx         # Modo quiz
+│   ├── stats-view.tsx        # Pestaña Estadísticas (visitas, tiempo, modos)
+│   └── units-view.tsx        # Modo práctico (estudiar + simular práctica)
 └── lib/
     ├── anatomy-data.ts       # Contenido: 34 estructuras + 28 preguntas
+    ├── analytics.ts          # Google Analytics 4 opcional (NEXT_PUBLIC_GA_ID)
     ├── confetti.ts           # Presets de confetti (burst / party)
     ├── gamification.ts       # Motor: XP, niveles, racha, logros
-    └── neuro-extra-data.ts   # Contenido: 37 estructuras de unidades 1-2 + 16 preguntas
+    ├── neuro-extra-data.ts   # Contenido: 37 estructuras de unidades 1-2 + 16 preguntas
+    ├── question-bank-data.ts # Banco de estudio: 79 preguntas con explicación, por tema
+    └── usage-stats.ts        # Estadísticas de uso locales (sesiones, tiempo, pestañas)
 ```
 
 ---

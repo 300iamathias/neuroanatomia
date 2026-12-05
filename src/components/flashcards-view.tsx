@@ -16,7 +16,7 @@ interface CardItem {
   category: string
   color: string
   short: string
-  examTip: string
+  keyFact: string
 }
 
 function buildDeck(topicId: TopicId | 'todos'): CardItem[] {
@@ -31,7 +31,7 @@ function buildDeck(topicId: TopicId | 'todos'): CardItem[] {
       category: s.category,
       color: s.color,
       short: s.short,
-      examTip: s.examTip,
+      keyFact: s.keyFact,
     }))
   )
 }
@@ -158,8 +158,8 @@ function FlashcardsDeck({
                 <h4 className="text-sm font-bold uppercase tracking-wide text-fuchsia-300">{current.name}</h4>
                 <p className="text-[15px] leading-relaxed text-foreground/95">{current.short}</p>
                 <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3">
-                  <p className="text-xs font-bold uppercase tracking-wide text-amber-400">🎓 Para el examen</p>
-                  <p className="mt-1 text-sm leading-relaxed text-foreground/90">{current.examTip}</p>
+                  <p className="text-xs font-bold uppercase tracking-wide text-amber-400">💡 Dato clave</p>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground/90">{current.keyFact}</p>
                 </div>
               </div>
             </button>

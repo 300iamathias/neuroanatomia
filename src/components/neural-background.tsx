@@ -10,7 +10,8 @@ import { useEffect, useRef } from 'react'
 
 type Node = { x: number; y: number; vx: number; vy: number; r: number; hue: number }
 
-const PALETTE = ['217,70,239', '139,92,246', '251,191,36'] // fucsia · violeta · ámbar
+// fucsia · violeta · ámbar · cian: cálidos (energía) + fríos (enfoque), más visibles que antes
+const PALETTE = ['236,72,255', '139,92,246', '56,232,255', '251,191,36']
 
 export function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -61,7 +62,7 @@ export function NeuralBackground() {
           const dy = a.y - b.y
           const d2 = dx * dx + dy * dy
           if (d2 < LINK_DIST * LINK_DIST) {
-            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.16
+            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.22
             ctx.strokeStyle = `rgba(${PALETTE[a.hue]},${alpha})`
             ctx.lineWidth = 1
             ctx.beginPath()
@@ -74,14 +75,14 @@ export function NeuralBackground() {
 
       // neuronas
       for (const n of nodes) {
-        ctx.fillStyle = `rgba(${PALETTE[n.hue]},0.55)`
+        ctx.fillStyle = `rgba(${PALETTE[n.hue]},0.75)`
         ctx.beginPath()
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2)
         ctx.fill()
         // halo suave
-        ctx.fillStyle = `rgba(${PALETTE[n.hue]},0.07)`
+        ctx.fillStyle = `rgba(${PALETTE[n.hue]},0.12)`
         ctx.beginPath()
-        ctx.arc(n.x, n.y, n.r * 4, 0, Math.PI * 2)
+        ctx.arc(n.x, n.y, n.r * 4.5, 0, Math.PI * 2)
         ctx.fill()
       }
     }
@@ -138,7 +139,7 @@ export function NeuralBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 opacity-70"
+      className="pointer-events-none fixed inset-0 -z-10 opacity-90"
     />
   )
 }

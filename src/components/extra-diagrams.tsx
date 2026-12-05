@@ -4,25 +4,25 @@ import type { ReactNode } from 'react'
 import type { ExtraTopicId } from '@/lib/neuro-extra-data'
 
 // ════════════════════════════════════════════════════════════
-//  Diagramas SVG interactivos · Temas del examen práctico
-//  Cada diagrama soporta modo EXAMEN (pins numerados 1-5,
-//  sin nombres visibles) para el simulador práctico.
+//  Diagramas SVG interactivos · Temas de la práctica
+//  Cada diagrama soporta modo PRÁCTICA (pins numerados 1-5,
+//  sin nombres visibles) para la práctica simulada.
 // ════════════════════════════════════════════════════════════
 
 export interface ExtraDiagramProps {
   selectedId: string | null
   onSelect: (id: string) => void
-  examMode?: boolean
+  practiceMode?: boolean
 }
 
-export interface ExamPin {
+export interface PracticePin {
   id: string
   x: number
   y: number
 }
 
 /** Pines numerados del simulador (5 estructuras por tema) */
-export const EXAM_PINS: Record<ExtraTopicId, ExamPin[]> = {
+export const PRACTICE_PINS: Record<ExtraTopicId, PracticePin[]> = {
   division: [
     { id: 'snc', x: 200, y: 205 },
     { id: 'snp', x: 560, y: 205 },
@@ -103,7 +103,7 @@ export function Region({ id, name, active, onSelect, children }: RegionProps) {
   )
 }
 
-/** Etiqueta con línea guía (se oculta en modo examen) */
+/** Etiqueta con línea guía (se oculta en modo práctica) */
 function Label({
   text,
   x,
@@ -135,8 +135,8 @@ function Label({
         fontWeight={700}
         fill={color}
         textAnchor="middle"
-        stroke="#1c1917"
-        strokeWidth={3.5}
+        stroke="#141833"
+        strokeWidth={4}
         strokeLinejoin="round"
         style={{ paintOrder: 'stroke' }}
       >
@@ -146,7 +146,7 @@ function Label({
   )
 }
 
-/** Texto plano legible (se oculta en modo examen) */
+/** Texto plano legible (se oculta en modo práctica) */
 function PlainText({
   text,
   x,
@@ -191,9 +191,10 @@ function Backdrop() {
 function ExtraDefs() {
   return (
     <defs>
+      {/* fondo del diagrama integrado en la noche índiga de la web (antes gris casi negro) */}
       <radialGradient id="extraGrad" cx="50%" cy="35%" r="85%">
-        <stop offset="0%" stopColor="#2a2432" />
-        <stop offset="100%" stopColor="#17141d" />
+        <stop offset="0%" stopColor="#2b2f5c" />
+        <stop offset="100%" stopColor="#1a1d40" />
       </radialGradient>
       <clipPath id="extraCerebrum">
         <ellipse cx="378" cy="248" rx="282" ry="172" transform="rotate(-8 378 248)" />
@@ -208,7 +209,7 @@ function ExtraDefs() {
   )
 }
 
-/** Pin numerado para el modo examen */
+/** Pin numerado para el modo práctica */
 export function Pin({
   n,
   x,
@@ -245,7 +246,7 @@ export function Pin({
 }
 
 // ═══════════ 1 · DIVISIÓN DEL SISTEMA NERVIOSO ═══════════
-export function DivisionDiagram({ selectedId, onSelect, examMode }: ExtraDiagramProps) {
+export function DivisionDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagramProps) {
   const node = (
     id: string,
     cx: number,
@@ -257,8 +258,8 @@ export function DivisionDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
     sub?: string
   ) => (
     <Region id={id} name={title} active={selectedId === id} onSelect={onSelect}>
-      <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx="14" fill={examMode ? '#453e52' : fill} stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
-      {!examMode && (
+      <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx="14" fill={practiceMode ? '#453e52' : fill} stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+      {!practiceMode && (
         <>
           <text x={cx} y={sub ? cy - 2 : cy + 5} textAnchor="middle" fontSize="13.5" fontWeight={800} fill="#ffffff">
             {title}
@@ -270,7 +271,7 @@ export function DivisionDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
           )}
         </>
       )}
-      {examMode && (
+      {practiceMode && (
         <text x={cx} y={cy + 6} textAnchor="middle" fontSize="16" fontWeight={800} fill="rgba(255,255,255,0.5)">
           ?
         </text>
@@ -298,14 +299,14 @@ export function DivisionDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
       {node('autonomo', 665, 330, 150, 62, '#0d9488', 'Autónomo', 'involuntario · 2 neuronas')}
       {node('simpatico', 585, 445, 150, 52, '#dc2626', 'Simpático', 'lucha o huida · T1-L2')}
       {node('parasimpatico', 585, 515, 150, 52, '#16a34a', 'Parasimpático', 'descanso y digestión')}
-      <PlainText text="SNC: protegido por cráneo, columna, meninges y LCR" x={185} y={455} size={11} fill="rgba(255,255,255,0.55)" weight={600} hide={examMode} />
-      <PlainText text="SNP: 12 pares craneales + 31 pares espinales" x={185} y={478} size={11} fill="rgba(255,255,255,0.55)" weight={600} hide={examMode} />
+      <PlainText text="SNC: protegido por cráneo, columna, meninges y LCR" x={185} y={455} size={11} fill="rgba(255,255,255,0.55)" weight={600} hide={practiceMode} />
+      <PlainText text="SNP: 12 pares craneales + 31 pares espinales" x={185} y={478} size={11} fill="rgba(255,255,255,0.55)" weight={600} hide={practiceMode} />
     </svg>
   )
 }
 
 // ═══════════════════════ 2 · MENINGES ═══════════════════════
-export function MeningesDiagram({ selectedId, onSelect, examMode }: ExtraDiagramProps) {
+export function MeningesDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagramProps) {
   return (
     <svg viewBox="0 0 760 560" className="h-auto w-full" role="img" aria-label="Corte de las meninges">
       <ExtraDefs />
@@ -321,7 +322,7 @@ export function MeningesDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
         <line x1="480" y1="82" x2="520" y2="127" />
         <line x1="560" y1="82" x2="600" y2="127" />
       </g>
-      <PlainText text="Piel y cráneo" x={130} y={107} size={11} fill="rgba(255,255,255,0.75)" hide={examMode} />
+      <PlainText text="Piel y cráneo" x={130} y={107} size={11} fill="rgba(255,255,255,0.75)" hide={practiceMode} />
 
       {/* duramadre */}
       <Region id="duramadre" name="Duramadre" active={selectedId === 'duramadre'} onSelect={onSelect}>
@@ -332,7 +333,7 @@ export function MeningesDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
 
       {/* seno sagital superior (decorativo) */}
       <rect x="330" y="130" width="100" height="66" rx="16" fill="#8b1d3f" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" />
-      <PlainText text="Seno sagital superior" x={380} y={190} size={10} fill="#fecdd3" hide={examMode} />
+      <PlainText text="Seno sagital superior" x={380} y={190} size={10} fill="#fecdd3" hide={practiceMode} />
 
       {/* granulaciones aracnoideas */}
       <Region id="granulaciones" name="Granulaciones aracnoideas" active={selectedId === 'granulaciones'} onSelect={onSelect}>
@@ -359,7 +360,7 @@ export function MeningesDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
         <line x1="110" y1="220" x2="170" y2="290" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
         <line x1="250" y1="218" x2="300" y2="290" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
         <line x1="480" y1="220" x2="540" y2="290" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-        <PlainText text="LCR · líquido cefalorraquídeo" x={560} y={250} size={11} fill="#a7f3d0" hide={examMode} />
+        <PlainText text="LCR · líquido cefalorraquídeo" x={560} y={250} size={11} fill="#a7f3d0" hide={practiceMode} />
       </g>
 
       {/* piamadre */}
@@ -387,20 +388,20 @@ export function MeningesDiagram({ selectedId, onSelect, examMode }: ExtraDiagram
           <path d="M 620 345 Q 640 368 620 392" />
         </g>
       </Region>
-      <PlainText text="Córtex cerebral (giros y surcos)" x={380} y={430} size={13} fill="rgba(255,255,255,0.6)" hide={examMode} />
+      <PlainText text="Córtex cerebral (giros y surcos)" x={380} y={430} size={13} fill="rgba(255,255,255,0.6)" hide={practiceMode} />
 
       {/* etiquetas laterales */}
-      <Label text="Duramadre" x={110} y={163} tx={110} ty={163} color="#fdba74" hide={examMode} />
-      <Label text="Aracnoides" x={110} y={210} tx={110} ty={210} color="#67e8f9" hide={examMode} />
-      <Label text="Espacio subaracnoideo" x={110} y={258} tx={110} ty={258} color="#6ee7b7" hide={examMode} />
-      <Label text="Piamadre" x={110} y={299} tx={110} ty={299} color="#fda4af" hide={examMode} />
-      <Label text="Granulaciones aracnoideas" x={380} y={158} tx={215} ty={132} color="#fde047" small hide={examMode} />
+      <Label text="Duramadre" x={110} y={163} tx={110} ty={163} color="#fdba74" hide={practiceMode} />
+      <Label text="Aracnoides" x={110} y={210} tx={110} ty={210} color="#67e8f9" hide={practiceMode} />
+      <Label text="Espacio subaracnoideo" x={110} y={258} tx={110} ty={258} color="#6ee7b7" hide={practiceMode} />
+      <Label text="Piamadre" x={110} y={299} tx={110} ty={299} color="#fda4af" hide={practiceMode} />
+      <Label text="Granulaciones aracnoideas" x={380} y={158} tx={215} ty={132} color="#fde047" small hide={practiceMode} />
     </svg>
   )
 }
 
 // ═════════ 3 · CORTES Y PLANOS ANATÓMICOS ═════════
-export function PlanosDiagram({ selectedId, onSelect, examMode }: ExtraDiagramProps) {
+export function PlanosDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagramProps) {
   const card = (
     id: string,
     cx: number,
@@ -439,11 +440,11 @@ export function PlanosDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPr
           <path d="M 300 258 L 300 296" />
         </g>
       </Region>
-      <PlainText text="Anterior" x={105} y={140} size={12} fill="#fda4af" hide={examMode} />
-      <PlainText text="Posterior" x={468} y={128} size={12} hide={examMode} />
-      <PlainText text="Superior" x={345} y={38} size={12} hide={examMode} />
-      <PlainText text="Inferior" x={345} y={312} size={12} hide={examMode} />
-      <PlainText text="Toca el cerebro: vocabulario de orientación" x={300} y={205} size={12} fill="rgba(255,255,255,0.65)" hide={examMode} />
+      <PlainText text="Anterior" x={105} y={140} size={12} fill="#fda4af" hide={practiceMode} />
+      <PlainText text="Posterior" x={468} y={128} size={12} hide={practiceMode} />
+      <PlainText text="Superior" x={345} y={38} size={12} hide={practiceMode} />
+      <PlainText text="Inferior" x={345} y={312} size={12} hide={practiceMode} />
+      <PlainText text="Toca el cerebro: vocabulario de orientación" x={300} y={205} size={12} fill="rgba(255,255,255,0.65)" hide={practiceMode} />
 
       {/* tarjeta sagital */}
       {card(
@@ -499,7 +500,7 @@ export function PlanosDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPr
 }
 
 // ═══════ 4 · ÁREAS FUNCIONALES DE LA CORTEZA ═══════
-export function AreasDiagram({ selectedId, onSelect, examMode }: ExtraDiagramProps) {
+export function AreasDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagramProps) {
   return (
     <svg viewBox="0 0 760 560" className="h-auto w-full" role="img" aria-label="Áreas funcionales de la corteza cerebral">
       <ExtraDefs />
@@ -520,7 +521,7 @@ export function AreasDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
 
       {/* surco central (Rolando) decorativo */}
       <line x1="481" y1="78" x2="502" y2="330" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeDasharray="5 5" pointerEvents="none" />
-      <PlainText text="Surco de Rolando" x={545} y={112} size={10.5} fill="rgba(255,255,255,0.7)" hide={examMode} />
+      <PlainText text="Surco de Rolando" x={545} y={112} size={10.5} fill="rgba(255,255,255,0.7)" hide={practiceMode} />
 
       {/* cerebelo y tronco (decorativos) */}
       <g pointerEvents="none">
@@ -533,19 +534,19 @@ export function AreasDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
       </g>
 
       {/* etiquetas */}
-      <Label text="Prefrontal" x={165} y={190} tx={140} ty={92} color="#d8b4fe" hide={examMode} />
-      <Label text="Motora (4)" x={464} y={130} tx={430} ty={70} color="#fca5a5" hide={examMode} />
-      <Label text="Somatosensorial (3-1-2)" x={497} y={150} tx={600} ty={82} color="#fcd34d" small hide={examMode} />
-      <Label text="Broca" x={262} y={375} tx={215} ty={452} color="#f9a8d4" hide={examMode} />
-      <Label text="Auditiva (41-42)" x={390} y={400} tx={330} ty={478} color="#fdba74" small hide={examMode} />
-      <Label text="Wernicke" x={472} y={385} tx={480} ty={478} color="#f0abfc" hide={examMode} />
-      <Label text="Visual (17)" x={622} y={255} tx={665} ty={180} color="#6ee7b7" hide={examMode} />
+      <Label text="Prefrontal" x={165} y={190} tx={140} ty={92} color="#d8b4fe" hide={practiceMode} />
+      <Label text="Motora (4)" x={464} y={130} tx={430} ty={70} color="#fca5a5" hide={practiceMode} />
+      <Label text="Somatosensorial (3-1-2)" x={497} y={150} tx={600} ty={82} color="#fcd34d" small hide={practiceMode} />
+      <Label text="Broca" x={262} y={375} tx={215} ty={452} color="#f9a8d4" hide={practiceMode} />
+      <Label text="Auditiva (41-42)" x={390} y={400} tx={330} ty={478} color="#fdba74" small hide={practiceMode} />
+      <Label text="Wernicke" x={472} y={385} tx={480} ty={478} color="#f0abfc" hide={practiceMode} />
+      <Label text="Visual (17)" x={622} y={255} tx={665} ty={180} color="#6ee7b7" hide={practiceMode} />
     </svg>
   )
 }
 
 // ═══════════ 5 · VENTRÍCULOS Y LCR ═══════════
-export function VentriculosDiagram({ selectedId, onSelect, examMode }: ExtraDiagramProps) {
+export function VentriculosDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagramProps) {
   return (
     <svg viewBox="0 0 760 560" className="h-auto w-full" role="img" aria-label="Sistema ventricular">
       <ExtraDefs />
@@ -555,7 +556,7 @@ export function VentriculosDiagram({ selectedId, onSelect, examMode }: ExtraDiag
       <g pointerEvents="none" opacity="0.5">
         <ellipse cx="370" cy="270" rx="300" ry="205" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
         <ellipse cx="520" cy="430" rx="88" ry="55" fill="#4a3f56" opacity="0.6" />
-        <PlainText text="Cerebelo" x={520} y={435} size={10.5} fill="rgba(255,255,255,0.55)" hide={examMode} />
+        <PlainText text="Cerebelo" x={520} y={435} size={10.5} fill="rgba(255,255,255,0.55)" hide={practiceMode} />
       </g>
 
       {/* ventrículos laterales (forma de C) */}
@@ -596,24 +597,24 @@ export function VentriculosDiagram({ selectedId, onSelect, examMode }: ExtraDiag
           <path d="M 450 482 L 450 522" markerEnd="url(#extraArrow)" />
           <path d="M 404 440 L 342 470" markerEnd="url(#extraArrow)" />
         </g>
-        <text x="285" y="502" fontSize="12.5" fontWeight={700} fill="#fda4af" textAnchor="middle" stroke="#1c1917" strokeWidth={3} strokeLinejoin="round" style={{ paintOrder: 'stroke' }}>
+        <text x="285" y="502" fontSize="12.5" fontWeight={700} fill="#fda4af" textAnchor="middle" stroke="#141833" strokeWidth={3} strokeLinejoin="round" style={{ paintOrder: 'stroke' }}>
           LCR → espacio subaracnoideo
         </text>
       </Region>
 
       {/* etiquetas */}
-      <Label text="Ventrículos laterales (I y II)" x={235} y={118} tx={200} ty={82} color="#67e8f9" hide={examMode} />
-      <Label text="Plexos coroides" x={310} y={132} tx={350} ty={98} color="#fda4af" small hide={examMode} />
-      <Label text="Agujero de Monro" x={422} y={212} tx={350} ty={235} color="#a7f3d0" small hide={examMode} />
-      <Label text="Ventrículo III" x={464} y={265} tx={560} ty={262} color="#6ee7b7" hide={examMode} />
-      <Label text="Acueducto de Silvio" x={454} y={350} tx={565} ty={348} color="#fcd34d" hide={examMode} />
-      <Label text="Ventrículo IV" x={470} y={442} tx={565} ty={448} color="#c4b5fd" hide={examMode} />
+      <Label text="Ventrículos laterales (I y II)" x={235} y={118} tx={200} ty={82} color="#67e8f9" hide={practiceMode} />
+      <Label text="Plexos coroides" x={310} y={132} tx={350} ty={98} color="#fda4af" small hide={practiceMode} />
+      <Label text="Agujero de Monro" x={422} y={212} tx={350} ty={235} color="#a7f3d0" small hide={practiceMode} />
+      <Label text="Ventrículo III" x={464} y={265} tx={560} ty={262} color="#6ee7b7" hide={practiceMode} />
+      <Label text="Acueducto de Silvio" x={454} y={350} tx={565} ty={348} color="#fcd34d" hide={practiceMode} />
+      <Label text="Ventrículo IV" x={470} y={442} tx={565} ty={448} color="#c4b5fd" hide={practiceMode} />
     </svg>
   )
 }
 
 // ═══════════ 6 · TALLO CEREBRAL ═══════════
-export function TalloDiagram({ selectedId, onSelect, examMode }: ExtraDiagramProps) {
+export function TalloDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagramProps) {
   return (
     <svg viewBox="0 0 760 560" className="h-auto w-full" role="img" aria-label="Tallo cerebral">
       <ExtraDefs />
@@ -622,7 +623,7 @@ export function TalloDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
       {/* contexto: córtex arriba */}
       <g pointerEvents="none" opacity="0.45">
         <ellipse cx="380" cy="88" rx="205" ry="68" fill="#332b3d" />
-        <PlainText text="Córtex cerebral" x={380} y={70} size={11} fill="rgba(255,255,255,0.6)" hide={examMode} />
+        <PlainText text="Córtex cerebral" x={380} y={70} size={11} fill="rgba(255,255,255,0.6)" hide={practiceMode} />
       </g>
 
       {/* mesencéfalo */}
@@ -632,8 +633,8 @@ export function TalloDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
         <circle cx="418" cy="186" r="13" fill="#b91c1c" opacity="0.9" />
         <ellipse cx="376" cy="205" rx="17" ry="7" fill="#1c1917" opacity="0.85" />
       </Region>
-      <PlainText text="Colículos sup./inf." x={455} y={176} size={9.5} fill="rgba(255,255,255,0.65)" hide={examMode} />
-      <PlainText text="Sustancia negra" x={330} y={208} size={9.5} fill="rgba(255,255,255,0.65)" hide={examMode} />
+      <PlainText text="Colículos sup./inf." x={455} y={176} size={9.5} fill="rgba(255,255,255,0.65)" hide={practiceMode} />
+      <PlainText text="Sustancia negra" x={330} y={208} size={9.5} fill="rgba(255,255,255,0.65)" hide={practiceMode} />
 
       {/* protuberancia */}
       <Region id="protuberancia" name="Protuberancia (puente)" active={selectedId === 'protuberancia'} onSelect={onSelect}>
@@ -648,13 +649,13 @@ export function TalloDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
       {/* médula espinal (decorativo) */}
       <g pointerEvents="none">
         <rect x="371" y="468" width="44" height="58" rx="8" fill="#4a3f56" />
-        <PlainText text="Médula espinal" x={393} y={552} size={10.5} fill="rgba(255,255,255,0.6)" hide={examMode} />
+        <PlainText text="Médula espinal" x={393} y={552} size={10.5} fill="rgba(255,255,255,0.6)" hide={practiceMode} />
       </g>
 
       {/* IV ventrículo (decorativo) */}
       <g pointerEvents="none">
         <path d="M 432 248 L 470 262 L 462 352 L 430 342 Z" fill="#22d3ee" opacity="0.3" />
-        <PlainText text="IV ventr." x={490} y={268} size={9.5} fill="rgba(255,255,255,0.65)" hide={examMode} />
+        <PlainText text="IV ventr." x={490} y={268} size={9.5} fill="rgba(255,255,255,0.65)" hide={practiceMode} />
       </g>
 
       {/* cerebelo (decorativo) */}
@@ -663,7 +664,7 @@ export function TalloDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
         <path d="M 515 300 Q 575 280 635 300" stroke="rgba(255,255,255,0.2)" strokeWidth="2" fill="none" />
         <path d="M 512 325 Q 575 310 638 325" stroke="rgba(255,255,255,0.2)" strokeWidth="2" fill="none" />
         <path d="M 518 350 Q 575 338 632 350" stroke="rgba(255,255,255,0.2)" strokeWidth="2" fill="none" />
-        <PlainText text="Cerebelo" x={575} y={322} size={11} fill="rgba(255,255,255,0.65)" hide={examMode} />
+        <PlainText text="Cerebelo" x={575} y={322} size={11} fill="rgba(255,255,255,0.65)" hide={practiceMode} />
       </g>
 
       {/* formación reticular */}
@@ -692,18 +693,18 @@ export function TalloDiagram({ selectedId, onSelect, examMode }: ExtraDiagramPro
           <circle cx="298" cy="384" r="4" />
           <circle cx="302" cy="440" r="4" />
         </g>
-        <PlainText text="III-IV" x={272} y={144} size={10.5} fill="#67e8f9" hide={examMode} />
-        <PlainText text="V" x={266} y={242} size={10.5} fill="#67e8f9" hide={examMode} />
-        <PlainText text="VII-VIII" x={262} y={318} size={10.5} fill="#67e8f9" hide={examMode} />
-        <PlainText text="IX-X" x={270} y={370} size={10.5} fill="#67e8f9" hide={examMode} />
-        <PlainText text="XII" x={274} y={456} size={10.5} fill="#67e8f9" hide={examMode} />
+        <PlainText text="III-IV" x={272} y={144} size={10.5} fill="#67e8f9" hide={practiceMode} />
+        <PlainText text="V" x={266} y={242} size={10.5} fill="#67e8f9" hide={practiceMode} />
+        <PlainText text="VII-VIII" x={262} y={318} size={10.5} fill="#67e8f9" hide={practiceMode} />
+        <PlainText text="IX-X" x={270} y={370} size={10.5} fill="#67e8f9" hide={practiceMode} />
+        <PlainText text="XII" x={274} y={456} size={10.5} fill="#67e8f9" hide={practiceMode} />
       </Region>
 
       {/* etiquetas de los pisos */}
-      <Label text="Mesencéfalo" x={416} y={175} tx={482} ty={148} color="#fca5a5" hide={examMode} />
-      <Label text="Protuberancia" x={432} y={288} tx={510} ty={230} color="#fcd34d" hide={examMode} />
-      <Label text="Bulbo raquídeo" x={438} y={415} tx={505} ty={432} color="#6ee7b7" hide={examMode} />
-      <Label text="Formación reticular (SARA)" x={405} y={330} tx={255} ty={345} color="#f0abfc" small hide={examMode} />
+      <Label text="Mesencéfalo" x={416} y={175} tx={482} ty={148} color="#fca5a5" hide={practiceMode} />
+      <Label text="Protuberancia" x={432} y={288} tx={510} ty={230} color="#fcd34d" hide={practiceMode} />
+      <Label text="Bulbo raquídeo" x={438} y={415} tx={505} ty={432} color="#6ee7b7" hide={practiceMode} />
+      <Label text="Formación reticular (SARA)" x={405} y={330} tx={255} ty={345} color="#f0abfc" small hide={practiceMode} />
     </svg>
   )
 }

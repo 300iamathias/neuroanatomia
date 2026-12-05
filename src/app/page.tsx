@@ -2,25 +2,59 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Brain, Compass, Layers, ClipboardList, PartyPopper, Share2, Stethoscope, Trophy } from 'lucide-react'
+import { Brain, ChartColumn, Compass, Layers, ClipboardList, Library, PartyPopper, Share2, Stethoscope, Trophy } from 'lucide-react'
 import { ExploreView } from '@/components/explore-view'
 import { FlashcardsView } from '@/components/flashcards-view'
 import { QuizView } from '@/components/quiz-view'
+import { QuestionBankView } from '@/components/question-bank-view'
 import { UnitsView } from '@/components/units-view'
+import { StatsView } from '@/components/stats-view'
 import { NeuralBackground } from '@/components/neural-background'
 import { AchievementsDialog } from '@/components/achievements-dialog'
 import { TOTAL_STRUCTURES, type TopicId } from '@/lib/anatomy-data'
 import { EXTRA_TOTAL_STRUCTURES } from '@/lib/neuro-extra-data'
 import { buildShareText, getLevelInfo, getStreak, getUnlockedIds, getXp, recordShare, recordStudy } from '@/lib/gamification'
 import { confettiBurst, confettiParty } from '@/lib/confetti'
+import { endSession, recordHeartbeat, startSession, touchSession } from '@/lib/usage-stats'
+import { trackEvent } from '@/lib/analytics'
 
-type TabId = 'explorar' | 'tarjetas' | 'examen' | 'practico'
+type TabId = 'explorar' | 'tarjetas' | 'quiz' | 'banco' | 'practico' | 'estadisticas'
+
+// Acento de color por pestaña (psicología del color: cada modo con su intención)
+const TAB_TONES: Record<TabId, { active: string; idle: string }> = {
+  explorar: {
+    active: 'border-amber-400/70 bg-amber-500/15 text-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.18)]',
+    idle: 'hover:border-amber-400/40 hover:text-amber-200',
+  },
+  tarjetas: {
+    active: 'border-violet-400/70 bg-violet-500/15 text-violet-200 shadow-[0_0_16px_rgba(139,92,246,0.18)]',
+    idle: 'hover:border-violet-400/40 hover:text-violet-200',
+  },
+  quiz: {
+    active: 'border-fuchsia-400/70 bg-fuchsia-500/15 text-fuchsia-200 shadow-[0_0_16px_rgba(217,70,239,0.2)]',
+    idle: 'hover:border-fuchsia-400/40 hover:text-fuchsia-200',
+  },
+  banco: {
+    active: 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.18)]',
+    idle: 'hover:border-cyan-400/40 hover:text-cyan-200',
+  },
+  practico: {
+    active: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.18)]',
+    idle: 'hover:border-emerald-400/40 hover:text-emerald-200',
+  },
+  estadisticas: {
+    active: 'border-sky-400/70 bg-sky-500/15 text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.18)]',
+    idle: 'hover:border-sky-400/40 hover:text-sky-200',
+  },
+}
 
 const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'explorar', label: 'Explorar', icon: Compass },
   { id: 'tarjetas', label: 'Tarjetas', icon: Layers },
-  { id: 'examen', label: 'Examen', icon: ClipboardList },
+  { id: 'quiz', label: 'Quiz', icon: ClipboardList },
+  { id: 'banco', label: 'Banco de preguntas', icon: Library },
   { id: 'practico', label: 'Práctico', icon: Stethoscope },
+  { id: 'estadisticas', label: 'Estadísticas', icon: ChartColumn },
 ]
 
 const STORAGE_KEY = 'neuroatlas-studied'
@@ -38,6 +72,8 @@ export default function Home() {
   const [unlockedCount, setUnlockedCount] = useState(0)
   const [achOpen, setAchOpen] = useState(false)
   const studiedRef = useRef<Set<string>>(new Set())
+  // pestaña activa para las estadísticas de uso (ref: los listeners no se re-suscriben)
+  const tabRef = useRef<TabId>('explorar')
 
   // Cargar progreso + gamificación guardados
   useEffect(() => {
@@ -58,6 +94,34 @@ export default function Home() {
       setHydrated(true)
     }
     queueMicrotask(load)
+  }, [])
+
+  // ── Estadísticas de uso: sesión + latidos + pestaña activa ──
+  useEffect(() => {
+    startSession()
+    trackEvent('tab_view', { tab: 'explorar' })
+    const beat = setInterval(() => {
+      if (document.visibilityState === 'visible') recordHeartbeat(tabRef.current)
+    }, 5000)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') touchSession()
+    }
+    const onLeave = () => endSession(tabRef.current)
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('beforeunload', onLeave)
+    return () => {
+      clearInterval(beat)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('beforeunload', onLeave)
+      endSession(tabRef.current)
+    }
+  }, [])
+
+  const switchTab = useCallback((id: TabId) => {
+    recordHeartbeat(tabRef.current) // cierra el tramo de la pestaña anterior
+    tabRef.current = id
+    setTab(id)
+    trackEvent('tab_view', { tab: id }) // Google Analytics (si está activado)
   }, [])
 
   const markStudied = useCallback((id: string) => {
@@ -113,12 +177,13 @@ export default function Home() {
   const level = getLevelInfo(xp)
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#131018] text-foreground">
+    // fondo transparente: se ve el índigo + aurora del body y las neuronas animadas detrás
+    <div className="relative flex min-h-screen flex-col text-foreground">
       {/* ═══ FONDO NEURONAL ANIMADO ═══ */}
       <NeuralBackground />
 
       {/* ═══ HEADER ═══ */}
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#131018]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#141833]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-amber-400 shadow-[0_0_20px_rgba(217,70,239,0.35)]">
@@ -212,12 +277,12 @@ export default function Home() {
             {TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
-                onClick={() => setTab(id)}
+                onClick={() => switchTab(id)}
                 aria-current={tab === id ? 'page' : undefined}
                 className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-all sm:px-4 ${
                   tab === id
-                    ? 'border-fuchsia-400/60 bg-fuchsia-500/15 text-fuchsia-200 shadow-[0_0_16px_rgba(217,70,239,0.2)]'
-                    : 'border-white/10 bg-white/5 text-muted-foreground hover:border-white/25 hover:text-foreground'
+                    ? TAB_TONES[id].active
+                    : `border-white/10 bg-white/5 text-muted-foreground ${TAB_TONES[id].idle}`
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -243,12 +308,14 @@ export default function Home() {
           />
         )}
         {tab === 'tarjetas' && <FlashcardsView onStudied={markStudied} />}
-        {tab === 'examen' && <QuizView />}
+        {tab === 'quiz' && <QuizView />}
+        {tab === 'banco' && <QuestionBankView />}
         {tab === 'practico' && <UnitsView studiedIds={studiedIds} onStudied={markStudied} />}
+        {tab === 'estadisticas' && <StatsView />}
       </main>
 
       {/* ═══ FOOTER (pegado abajo) ═══ */}
-      <footer className="relative z-10 mt-auto border-t border-white/10 bg-black/25">
+      <footer className="relative z-10 mt-auto border-t border-white/10 bg-[#141833]/60">
         <div
           className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left"
           style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
@@ -257,7 +324,7 @@ export default function Home() {
             🧠 Estudia un poco cada día: tu hipocampo consolida los recuerdos mientras duermes.
           </p>
           <p className="text-xs font-semibold text-fuchsia-300/80">
-            NeuroAtlas · Tu laboratorio de neuroanatomía
+            NeuroAtlas v4.0.3 · Tu laboratorio de neuroanatomía
           </p>
         </div>
       </footer>

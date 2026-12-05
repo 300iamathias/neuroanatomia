@@ -51,14 +51,15 @@ export function AchievementsDialog({ open, onOpenChange }: { open: boolean; onOp
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[85vh] overflow-y-auto border-border bg-card/95 backdrop-blur-xl nice-scrollbar sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-xl font-extrabold">
+          {/* pr-8: el contador va a la derecha y el botón de cerrar del diálogo es absoluto (top-4 right-4) */}
+          <DialogTitle className="flex items-center gap-2 pr-8 text-xl font-extrabold">
             <Trophy className="h-5 w-5 text-amber-400" /> Tus logros
             <span className="ml-auto rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-300">
               {unlocked.size}/{ACHIEVEMENTS.length}
             </span>
           </DialogTitle>
           <DialogDescription>
-            Cada estructura estudiada, examen y racha suma. ¡Desbloquéalos todos!
+            Cada estructura estudiada, cada quiz y cada racha suma. ¡Desbloquéalos todos!
           </DialogDescription>
         </DialogHeader>
 

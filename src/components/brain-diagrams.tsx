@@ -81,8 +81,8 @@ function Label({
         fontWeight={700}
         fill={color}
         textAnchor="middle"
-        stroke="#1c1917"
-        strokeWidth={3.5}
+        stroke="#141833"
+        strokeWidth={4}
         strokeLinejoin="round"
         style={{ paintOrder: 'stroke' }}
       >
@@ -137,9 +137,10 @@ function Backdrop() {
 function Defs() {
   return (
     <defs>
+      {/* fondo del diagrama integrado en la noche índiga de la web (antes gris casi negro) */}
       <radialGradient id="neuroGrad" cx="50%" cy="35%" r="85%">
-        <stop offset="0%" stopColor="#2a2432" />
-        <stop offset="100%" stopColor="#17141d" />
+        <stop offset="0%" stopColor="#2b2f5c" />
+        <stop offset="100%" stopColor="#1a1d40" />
       </radialGradient>
       {/* recorte del hemisferio cerebral (vista lateral): elipse principal + lóbulo temporal + abultamiento occipital-baso */}
       <clipPath id="clipCerebrum">

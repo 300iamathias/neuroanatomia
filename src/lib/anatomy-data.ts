@@ -18,8 +18,8 @@ export interface Structure {
   func: string;
   /** lista de características */
   characteristics: string[];
-  /** dato clave para el examen */
-  examTip: string;
+  /** dato clave para la práctica */
+  keyFact: string;
   /** regla mnemotécnica opcional */
   mnemonic?: string;
 }
@@ -69,7 +69,7 @@ const limbico: Structure[] = [
       "Muy sensible al estrés crónico: el cortisol daña sus neuronas.",
       "Es de las primeras estructuras dañadas en el Alzheimer.",
     ],
-    examTip:
+    keyFact:
       "Lesión del hipocampo → amnesia anterógrada: el paciente no puede formar NUEVOS recuerdos (caso famoso: paciente H.M.). Los recuerdos antiguos se conservan.",
     mnemonic: "Hipo-CAMPO = el 'campo' donde se guardan los recuerdos nuevos.",
   },
@@ -87,7 +87,7 @@ const limbico: Structure[] = [
       "Participa en el condicionamiento del miedo y la agresión.",
       "Activa el eje hipotálamo-hipófisis-adrenal (cortisol, adrenalina).",
     ],
-    examTip:
+    keyFact:
       "Paciente S.M. (lesión bilateral de la amígdala): no experimenta miedo ni reconoce expresiones de miedo en otras personas.",
     mnemonic: "AMÍGDALA = la 'alarma' del cerebro.",
   },
@@ -106,8 +106,8 @@ const limbico: Structure[] = [
       "Regula temperatura corporal, sed, presión arterial y ritmo sueño-vigilia.",
       "Participa en la respuesta sexual y el comportamiento emocional.",
     ],
-    examTip:
-      "Hipotálamo = homeostasis + hipófisis. Si el examen pregunta '¿quién conecta el sistema nervioso con el endocrino?' → HIPOTÁLAMO.",
+    keyFact:
+      "Hipotálamo = homeostasis + hipófisis. Si te preguntan '¿quién conecta el sistema nervioso con el endocrino?' → HIPOTÁLAMO.",
     mnemonic: "HIPO-TÁLAMO está DEBAJO del TÁLAMO (hipo = debajo).",
   },
   {
@@ -124,7 +124,7 @@ const limbico: Structure[] = [
       "Participa en la activación cortical y el sueño.",
       "Conecta con el sistema límbico y la corteza motora.",
     ],
-    examTip:
+    keyFact:
       "¡PREGUNTA CLÁSICA! El OLFATO es el único sentido que NO pasa por el tálamo: va directo a la corteza olfatoria y al sistema límbico. Por eso un olor revive recuerdos y emociones al instante.",
     mnemonic: "TÁLAMO = la 'Torre de control' sensorial (tolos los sentidos, menos el olfato).",
   },
@@ -142,7 +142,7 @@ const limbico: Structure[] = [
       "Dividido en región anterior (emocional, control) y posterior (memoria, aprendizaje).",
       "Su hiperactividad se relaciona con la obsesión (TOC).",
     ],
-    examTip:
+    keyFact:
       "El giro cingulado pertenece A LA VEZ al sistema límbico y a la corteza: es el 'traductor' entre emoción y cognición.",
   },
   {
@@ -158,7 +158,7 @@ const limbico: Structure[] = [
       "Forman parte del hipotálamo posterior.",
       "Relevan información del hipocampo hacia el tálamo anterior.",
     ],
-    examTip:
+    keyFact:
       "Daño de los cuerpos mamilares por déficit de tiamina (vitamina B1) en alcohólicos → síndrome de Korsakoff (amnesia severa).",
   },
   {
@@ -174,7 +174,7 @@ const limbico: Structure[] = [
       "Recibe dopamina de la vía mesolímbica (área tegmental ventral).",
       "Clave en la adicción: todas las drogas adictivas elevan la dopamina aquí.",
     ],
-    examTip:
+    keyFact:
       "PREGUNTA FRECUENTE: '¿Dónde actúa la dopamina de la recompensa?' → Núcleo accumbens (vía mesolímbica).",
   },
   {
@@ -190,7 +190,7 @@ const limbico: Structure[] = [
       "Forman el circuito del hipocampo (circuito de Papez) con el fórnix.",
       "Su estimulación produce sensaciones agradables.",
     ],
-    examTip:
+    keyFact:
       "Experimento de Olds y Milner (1954): ratones con electrodos en el septum se autoestimulaban hasta el agotamiento → se descubrió el circuito de recompensa.",
   },
   {
@@ -206,7 +206,7 @@ const limbico: Structure[] = [
       "Interviene en el reconocimiento de contextos y escenas.",
       "Forma el 'borde límbico' del lóbulo temporal.",
     ],
-    examTip:
+    keyFact:
       "Su lesión afecta la memoria espacial: la persona se pierde en lugares conocidos.",
   },
   {
@@ -222,7 +222,7 @@ const limbico: Structure[] = [
       "Es la principal vía de salida del hipocampo.",
       "Conecta hipocampo → cuerpos mamilares → tálamo → corteza cingulada.",
     ],
-    examTip:
+    keyFact:
       "ORDEN DEL CIRCUITO DE PAPEZ (memorízalo): Hipocampo → Fórnix → Cuerpos mamilares → Tálamo anterior → Giro cingulado → de vuelta al hipocampo.",
     mnemonic: "«Héctor Fuma Cola Toda la Cena» = Hipocampo, Fórnix, Cuerpos mamilares, Tálamo, Cingulado.",
   },
@@ -241,8 +241,8 @@ const limbico: Structure[] = [
       "Partes (de adelante hacia atrás): rostrum, genu (rodilla), cuerpo y esplenio.",
       "El giro cingulado lo envuelve por arriba y el fórnix cuelga por debajo.",
     ],
-    examTip:
-      "PREGUNTA DIRECTA DE EXAMEN: '¿Qué conecta los hemisferios derecho e izquierdo?' → CUERPO CALLOSO. En el corte sagital es el gran arco claro del centro, SIEMPRE debajo del giro cingulado.",
+    keyFact:
+      "PREGUNTA CLÁSICA: '¿Qué conecta los hemisferios derecho e izquierdo?' → CUERPO CALLOSO. En el corte sagital es el gran arco claro del centro, SIEMPRE debajo del giro cingulado.",
     mnemonic: "Cuerpo CALLOSO = el 'call-center' que conecta las dos oficinas (hemisferios) para que intercambien información.",
   },
   {
@@ -260,7 +260,7 @@ const limbico: Structure[] = [
       "Modulan el movimiento: lo inician y lo suavizan, pero no lo ordenan (eso lo hace la corteza motora).",
       "Trabajan con dopamina: de ahí su papel en la motivación y la recompensa.",
     ],
-    examTip:
+    keyFact:
       "Su lesión NO causa parálisis: causa trastornos del movimiento. PARKINSON = daño de la sustancia negra (temblor en reposo, rigidez, lentitud). HUNTINGTON = daño del caudado (corea, movimientos involuntarios).",
     mnemonic: "Ganglios basales = el 'piloto automático' de tus hábitos y movimientos aprendidos.",
   },
@@ -277,7 +277,7 @@ const limbico: Structure[] = [
       "Daña sus vías → coma.",
       "Modula el sueño, la vigilia y la atención.",
     ],
-    examTip:
+    keyFact:
       "Lesión de la formación reticular → COMA. Es el 'interruptor de la consciencia'.",
   },
 ];
@@ -299,7 +299,7 @@ const lobulos: Structure[] = [
       "Control de impulsos, empatía y conducta social.",
       "No madura por completo hasta los ~25 años.",
     ],
-    examTip:
+    keyFact:
       "CASO CLÁSICO: Phineas Gage (barra de hierro atravesó su lóbulo frontal) cambió de personalidad → prueba de que aquí reside la personalidad y el juicio. Lesión del área de Broca → afasia motora (entiende pero no puede hablar bien).",
     mnemonic: "FRONTAL → 'F' de Formular planes y 'F' de Forzar el movimiento.",
   },
@@ -317,7 +317,7 @@ const lobulos: Structure[] = [
       "Integra vista + tacto + oído para ubicarnos en el espacio.",
       "Participa en la atención espacial (ignorar la mitad del cuerpo si se lesiona → heminegligencia).",
     ],
-    examTip:
+    keyFact:
       "Truco para no confundir: GIRO PRECENTRAL (frontal) = MOTOR; GIRO POSTCENTRAL (parietal) = SENSORIAL. El surco central de Rolando los separa.",
     mnemonic: "PARIETAL → 'P' de Palpar y 'P' de Percepción espacial.",
   },
@@ -335,7 +335,7 @@ const lobulos: Structure[] = [
       "Contiene hipocampo y amígdala (memoria y emoción).",
       "Procesa el olfato junto con el sistema límbico.",
     ],
-    examTip:
+    keyFact:
       "Lesión del área de Wernicke → afasia sensorial: la persona habla fluido pero SIN sentido ('ensalada de palabras') y no entiende lo que escucha. NOTA CLÍNICA: lesión del temporal → AGNOSIA: falla el reconocimiento (no puede reconocer rostros u objetos y diferenciar animados de inanimados).",
     mnemonic: "TEMPORAL suena a 'tiempo' → guarda la memoria; y a 'templo' → aquí resuena el sonido.",
   },
@@ -353,7 +353,7 @@ const lobulos: Structure[] = [
       "Organización retinotópica: el mundo se 'proyecta' aquí como un mapa.",
       "Trabaja con los lóbulos parietal y temporal para reconocer lo que vemos ('¿dónde está?' y '¿qué es?').",
     ],
-    examTip:
+    keyFact:
       "Un golpe fuerte en la nuca hace 'ver estrellas': se estimula la corteza visual del lóbulo occipital. Su destrucción total → ceguera cortical (los ojos sanos, el cerebro no procesa).",
   },
   {
@@ -372,7 +372,7 @@ const lobulos: Structure[] = [
       "Dolor y emociones (disgusto, empatía, conciencia del cuerpo).",
       "Regulación de algunas respuestas corporales autónomas.",
     ],
-    examTip:
+    keyFact:
       "RESUMEN DE LA PROFE: Frontal→pensar y actuar · Parietal→sentir · Temporal→oír y recordar · Occipital→ver · ÍNSULA→sentir el estado interno del cuerpo. Recuerda: el surco de Silvio la esconde.",
     mnemonic: "ÍNSULA = una 'islita' de corteza escondida dentro del cerebro, como una isla dentro del mar de lóbulos.",
   },
@@ -390,7 +390,7 @@ const lobulos: Structure[] = [
       "Comparador: contrasta lo que querías hacer con lo que estás haciendo y corrige.",
       "Su lesión produce ataxia (movimientos tambaleantes), dismetría y temblor intencional.",
     ],
-    examTip:
+    keyFact:
       "Prueba típica de lesión cerebelosa: dedo-nariz con temblor intencional y marcha tambaleante (como borracho).",
   },
   {
@@ -407,7 +407,7 @@ const lobulos: Structure[] = [
       "De allí salen casi todos los nervios craneales.",
       "Cruce de las vías motoras (decusación): el hemisferio derecho controla el lado izquierdo del cuerpo.",
     ],
-    examTip:
+    keyFact:
       "El bulbo controla respiración y ritmo cardíaco: una lesión allí es MORTAL. Por eso en una autopsia el 'signo de la médula oblonga' marca la muerte cerebral.",
     mnemonic: "Mesencéfalo-Protuberancia-Bulbo: «Mi Perro Bostezó» (de arriba hacia abajo).",
   },
@@ -429,8 +429,8 @@ const surcos: Structure[] = [
       "FISURA o CISURA = surco profundo y grande (p. ej., la cisura de Silvio).",
       "Los surcos dividen los hemisferios en lóbulos y sirven de referencias anatómicas.",
     ],
-    examTip:
-      "DEFINICIÓN PARA EL EXAMEN: 'Los giros y surcos aumentan la superficie de la corteza cerebral permitiendo más neuronas en el espacio reducido del cráneo.'",
+    keyFact:
+      "DEFINICIÓN CLAVE: 'Los giros y surcos aumentan la superficie de la corteza cerebral permitiendo más neuronas en el espacio reducido del cráneo.'",
     mnemonic: "«SURCO es el Surco de la calle (bajada), GIRO es la Gincha que sube».",
   },
   {
@@ -446,7 +446,7 @@ const surcos: Structure[] = [
       "Límite entre corteza MOTORA (anterior) y SENSORIAL (posterior).",
       "También llamado cisura central o surco de Rolando.",
     ],
-    examTip:
+    keyFact:
       "Rolando = 'la raya entre lo que MANDA (motor) y lo que SIENTE (sensitivo)'. ¡Se pregunta muchísimo!",
     mnemonic: "«Antes de Rolando muevo, después de Rolando siento».",
   },
@@ -464,7 +464,7 @@ const surcos: Structure[] = [
       "Debajo corre el giro temporal superior (corteza auditiva).",
       "Esconde la ínsula de Reil.",
     ],
-    examTip:
+    keyFact:
       "Silvio 'baña' al lóbulo temporal: es su techo. El área de Wernicke queda cerca de su extremo posterior.",
   },
   {
@@ -480,7 +480,7 @@ const surcos: Structure[] = [
       "Entre sus labios pasan las arterias cerebrales anteriores.",
       "En el fondo está el cuerpo calloso (comisura interhemisférica).",
     ],
-    examTip:
+    keyFact:
       "PREGUNTA DIRECTA: '¿Qué separa la cisura interhemisférica?' → los DOS HEMISFERIOS. Y '¿qué los une?' → el CUERPO CALLOSO.",
   },
   {
@@ -496,8 +496,8 @@ const surcos: Structure[] = [
       "Forma un ángulo con el surco parieto-occipital ('espurio espolón calcarino').",
       "Define la zona donde se proyecta el campo visual.",
     ],
-    examTip:
-      "Si el examen pregunta '¿dónde está la corteza visual primaria?' → A LOS LADOS DEL SURCO CALCARINO (lóbulo occipital). NOTA CLÍNICA: el infarto de la arteria cerebral posterior (territorio calcarino) → HEMIANOPSIA CONTRALATERAL: pierdes la mitad del campo visual de ambos ojos.",
+    keyFact:
+      "Si te preguntan '¿dónde está la corteza visual primaria?' → A LOS LADOS DEL SURCO CALCARINO (lóbulo occipital). NOTA CLÍNICA: el infarto de la arteria cerebral posterior (territorio calcarino) → HEMIANOPSIA CONTRALATERAL: pierdes la mitad del campo visual de ambos ojos.",
   },
   {
     id: "surco-parietooccipital",
@@ -512,7 +512,7 @@ const surcos: Structure[] = [
       "Sirve de referencia para delimitar el lóbulo occipital.",
       "Junto al surco calcarino forma una 'Y' invertida.",
     ],
-    examTip:
+    keyFact:
       "En la vista LATERAL, el límite parieto-occipital es IMAGINARIO; en la MEDIAL es el surco parieto-occipital real.",
   },
   {
@@ -529,8 +529,8 @@ const surcos: Structure[] = [
       "Homúnculo motor: mapa invertido del cuerpo (piernas arriba, lengua abajo).",
       "Su lesión causa parálisis del lado opuesto del cuerpo.",
     ],
-    examTip:
-      "«PRECENTRAL = MOTOR». Si el examen muestra un giro inmediatamente delante del surco de Rolando → corteza motora primaria. NOTA CLÍNICA: el infarto de la arteria cerebral media en este giro produce PARESIA ESPÁSTICA CONTRALATERAL (parálisis del lado opuesto).",
+    keyFact:
+      "«PRECENTRAL = MOTOR». Si ves un giro inmediatamente delante del surco de Rolando → corteza motora primaria. NOTA CLÍNICA: el infarto de la arteria cerebral media en este giro produce PARESIA ESPÁSTICA CONTRALATERAL (parálisis del lado opuesto).",
   },
   {
     id: "giro-postcentral",
@@ -546,7 +546,7 @@ const surcos: Structure[] = [
       "Homúnculo sensitivo: las zonas más sensibles (labios, manos) tienen más corteza.",
       "Su lesión produce pérdida de sensibilidad del lado opuesto.",
     ],
-    examTip:
+    keyFact:
       "PAREJA CLÁSICA: Giro PREcentral (motor, frontal) ↔ Giro POSTcentral (sensorial, parietal), separados por el surco central.",
   },
   {
@@ -562,7 +562,7 @@ const surcos: Structure[] = [
       "El inferior contiene el opérculo y las zonas triangular y orbitaria.",
       "Área de Broca (áreas 44 y 45) en el frontal inferior del hemisferio dominante (izquierdo en ~95%).",
     ],
-    examTip:
+    keyFact:
       "Broca está en el GIRO FRONTAL INFERIOR. Lesión → sabe lo que quiere decir pero no puede articarlo (afasia expresiva).",
   },
   {
@@ -578,7 +578,7 @@ const surcos: Structure[] = [
       "Superior: audición + comprensión del lenguaje (Wernicke).",
       "Medio e inferior: reconocimiento de objetos y caras, memoria visual.",
     ],
-    examTip:
+    keyFact:
       "Wernicke está en el GIRO TEMPORAL SUPERIOR POSTERIOR. Lesión → habla fluida sin sentido (afasia receptiva).",
   },
   {
@@ -594,8 +594,8 @@ const surcos: Structure[] = [
       "El angular rodea el surco temporal superior.",
       "Zonas polisensoriales de asociación (áreas 39 y 40).",
     ],
-    examTip:
-      "Lesión del giro ANGULAR (hemisferio dominante) → alexia y agrafia (no lee ni escribe) y acalculia. ¡Combinación de examen!",
+    keyFact:
+      "Lesión del giro ANGULAR (hemisferio dominante) → alexia y agrafia (no lee ni escribe) y acalculia. ¡Combinación clásica!",
   },
   {
     id: "lobulillo-parietal-superior",
@@ -611,7 +611,7 @@ const surcos: Structure[] = [
       "Contiene áreas de asociación somatosensoriales secundarias.",
       "Su cara medial contiene el precúneo.",
     ],
-    examTip:
+    keyFact:
       "FRASE DE LA LÁMINA: 'El lóbulo (lobulillo) parietal superior interviene en la orientación espacial y en la percepción de la imagen corporal.' Su lesión (lado derecho) → heminegligencia: ignoras la mitad izquierda del cuerpo y del espacio.",
   },
   {
@@ -628,8 +628,8 @@ const surcos: Structure[] = [
       "Interviene en múltiples funciones viscerales (gusto, estado interno, dolor).",
       "Es la superficie de la ínsula, el quinto lóbulo 'escondido'.",
     ],
-    examTip:
-      "Si el examen pide una 'región profunda del córtex que interviene en múltiples funciones viscerales' → CÓRTEX INSULAR, escondida en el surco lateral (de Silvio).",
+    keyFact:
+      "Si buscas una 'región profunda del córtex que interviene en múltiples funciones viscerales' → CÓRTEX INSULAR, escondida en el surco lateral (de Silvio).",
   },
   {
     id: "giro-cingulado-sg",
@@ -644,8 +644,8 @@ const surcos: Structure[] = [
       "Forma parte del circuito de Papez.",
       "Limita por abajo con el surco del cuerpo calloso y por arriba con el surco cingulado.",
     ],
-    examTip:
-      "En un corte sagital, el anillo que envuelve al cuerpo calloso SIEMPRE es el giro cingulado. Regla de oro del examen.",
+    keyFact:
+      "En un corte sagital, el anillo que envuelve al cuerpo calloso SIEMPRE es el giro cingulado. Regla de oro.",
   },
 ];
 
@@ -703,7 +703,7 @@ export const QUESTIONS: QuizQuestion[] = [
     options: ["La vista", "El oído", "El olfato", "El tacto"],
     correct: 2,
     explanation:
-      "El olfato va directo a la corteza olfatoria y al sistema límbico, sin relevo talámico. ¡Pregunta clásica de examen!",
+      "El olfato va directo a la corteza olfatoria y al sistema límbico, sin relevo talámico. ¡Pregunta clásica!",
     topic: "limbico",
   },
   {

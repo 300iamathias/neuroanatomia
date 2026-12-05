@@ -13,7 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Droplets,
-  GraduationCap,
+  Lightbulb,
   ListChecks,
   MapPin,
   Medal,
@@ -38,7 +38,7 @@ import {
   type ExtraStructure,
   type ExtraTopicId,
 } from '@/lib/neuro-extra-data'
-import { EXTRA_DIAGRAMS, EXAM_PINS, type ExamPin } from '@/components/extra-diagrams'
+import { EXTRA_DIAGRAMS, PRACTICE_PINS, type PracticePin } from '@/components/extra-diagrams'
 import { recordPractical } from '@/lib/gamification'
 import { confettiBurst, confettiParty } from '@/lib/confetti'
 
@@ -51,7 +51,7 @@ const TOPIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> =
   Waypoints,
 }
 
-const EXAM_SECONDS = 15 * 60
+const PRACTICE_SECONDS = 15 * 60
 const BEST_KEY = 'neuroatlas-practico-best'
 
 const norm = (s: string) =>
@@ -122,9 +122,6 @@ function DetailPanel({
             >
               <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-violet-300">
                 <Ruler className="h-4 w-4" /> Límites y relaciones
-                <Badge variant="outline" className="ml-1 border-violet-400/40 text-[10px] text-violet-300">
-                  criterio 2 · rúbrica
-                </Badge>
               </h4>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.limits}</p>
             </section>
@@ -143,11 +140,11 @@ function DetailPanel({
               </ul>
             </section>
 
-            <section aria-label="Para el examen" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5">
+            <section aria-label="Dato clave" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5">
               <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-amber-500">
-                <GraduationCap className="h-4 w-4" /> Para el examen
+                <Lightbulb className="h-4 w-4" /> Dato clave
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.examTip}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.keyFact}</p>
               {structure.mnemonic && (
                 <p className="mt-2 rounded-lg bg-amber-500/15 px-3 py-2 text-sm font-medium text-amber-200/95">
                   💡 {structure.mnemonic}
@@ -227,7 +224,7 @@ function StudyMode({
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className={`truncate text-sm font-bold sm:text-base ${active ? 'text-amber-300' : 'text-foreground'}`}>
+                  <p className={`truncate text-sm font-bold sm:text-base ${active ? 'text-white' : 'text-foreground'}`}>
                     {t.title}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">{t.subtitle}</p>
@@ -279,8 +276,8 @@ function StudyMode({
                 </div>
                 <p className="text-base font-semibold text-foreground">Toca una estructura del diagrama</p>
                 <p className="max-w-[280px] text-sm text-muted-foreground">
-                  Verás su función, sus <strong>límites y relaciones anatómicas</strong> (criterio 2 de la rúbrica),
-                  características y el dato clave para el examen práctico.
+                  Verás su función, sus <strong>límites y relaciones anatómicas</strong>, características y el dato
+                  clave para tu práctica.
                 </p>
               </CardContent>
             </Card>
@@ -327,25 +324,26 @@ function StudyMode({
 type PractPhase = 'setup' | 'run' | 'resultado'
 type PractChoice = ExtraTopicId | 'mezcla'
 
-const RUBRIC = [
-  { pts: 3, label: 'Excelente', desc: 'Identifiqué la estructura + sus límites/relaciones + sus características o funciones' },
-  { pts: 2, label: 'Regular', desc: 'Identifiqué la estructura y SOLO sus límites O solo sus funciones' },
-  { pts: 1, label: 'Básico', desc: 'Solo identifiqué el nombre correcto de la estructura' },
-  { pts: 0, label: 'Insuficiente', desc: 'No identifiqué la estructura o la dejé en blanco' },
+// Niveles de dominio con los que puntúas cada estructura en la práctica (3 = dominada · 0 = por repasar)
+const LEVELS = [
+  { pts: 3, label: 'Dominada', desc: 'Identifiqué la estructura + sus límites/relaciones + sus características o funciones' },
+  { pts: 2, label: 'Casi', desc: 'Identifiqué la estructura y SOLO sus límites O solo sus funciones' },
+  { pts: 1, label: 'En proceso', desc: 'Solo identifiqué el nombre correcto de la estructura' },
+  { pts: 0, label: 'Por repasar', desc: 'No identifiqué la estructura o la dejé en blanco' },
 ]
 
 function PracticalMode() {
   const [phase, setPhase] = useState<PractPhase>('setup')
   const [choice, setChoice] = useState<PractChoice>('mezcla')
   const [usedTopic, setUsedTopic] = useState<ExtraTopicId>('division')
-  const [pins, setPins] = useState<ExamPin[]>([])
+  const [pins, setPins] = useState<PracticePin[]>([])
   const [structures, setStructures] = useState<ExtraStructure[]>([])
   const [idx, setIdx] = useState(0)
   const [typed, setTyped] = useState('')
   const [answers, setAnswers] = useState<string[]>([])
   const [revealed, setRevealed] = useState(false)
   const [scores, setScores] = useState<number[]>([])
-  const [secondsLeft, setSecondsLeft] = useState(EXAM_SECONDS)
+  const [secondsLeft, setSecondsLeft] = useState(PRACTICE_SECONDS)
   const [best, setBest] = useState<number | null>(null)
 
   // cargar mejor puntaje
@@ -372,7 +370,7 @@ function PracticalMode() {
     const topicId: ExtraTopicId =
       choice === 'mezcla' ? EXTRA_TOPICS[Math.floor(Math.random() * EXTRA_TOPICS.length)].id : choice
     const topic = getExtraTopic(topicId)
-    const pinsForTopic = EXAM_PINS[topicId]
+    const pinsForTopic = PRACTICE_PINS[topicId]
     const mapped = pinsForTopic.map((p) => topic.structures.find((s) => s.id === p.id)).filter(Boolean) as ExtraStructure[]
     setUsedTopic(topicId)
     setPins(pinsForTopic)
@@ -382,7 +380,7 @@ function PracticalMode() {
     setAnswers([])
     setRevealed(false)
     setScores([])
-    setSecondsLeft(EXAM_SECONDS)
+    setSecondsLeft(PRACTICE_SECONDS)
     setPhase('run')
   }
 
@@ -439,7 +437,7 @@ function PracticalMode() {
   }
 
   const gradeMessage = (score: number) => {
-    if (score >= 14) return { text: '¡Nivel 3 puro! Estás lista/o para el práctico real. 🌟', color: 'text-emerald-400' }
+    if (score >= 14) return { text: '¡Nivel 3 puro! Dominas el tema por completo. 🌟', color: 'text-emerald-400' }
     if (score >= 11) return { text: '¡Muy bien! Solo pule límites y relaciones de algunas estructuras. 💪', color: 'text-amber-400' }
     if (score >= 7) return { text: 'Vas por buen camino: repasa las que te fallaron en el modo Estudiar. 📖', color: 'text-orange-400' }
     return { text: 'Tranquilo/a: el simulador es para aprender. Dale otra vuelta al diagrama y reintenta. 🧠', color: 'text-rose-400' }
@@ -456,20 +454,20 @@ function PracticalMode() {
                 <Stethoscope className="h-9 w-9 text-amber-400" />
               </div>
               <div>
-                <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador del Examen Práctico</h3>
+                <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador de práctica</h3>
                 <p className="mt-1.5 max-w-xl text-sm text-muted-foreground">
-                  Igualito al examen práctico real: se proyecta una imagen con <strong>5 estructuras
-                  numeradas</strong>, tenés <strong>15 minutos</strong>, y vos mismo/a te evalúas con la rúbrica oficial
-                  (nota final sobre <strong>15 puntos</strong>).
+                  Practica a tu ritmo: se proyecta una imagen con <strong>5 estructuras numeradas</strong>, tienes{' '}
+                  <strong>15 minutos</strong> y después comparas tu respuesta con la del atlas para ver qué tan bien la
+                  tienes.
                 </p>
               </div>
 
-              {/* rúbrica */}
+              {/* niveles de dominio */}
               <div className="w-full max-w-xl space-y-2">
                 <p className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                  <ListChecks className="h-4 w-4" /> Rúbrica oficial (por estructura)
+                  <ListChecks className="h-4 w-4" /> Cómo puntuar cada estructura
                 </p>
-                {RUBRIC.map((r) => (
+                {LEVELS.map((r) => (
                   <div key={r.pts} className="flex items-start gap-3 rounded-xl border border-border bg-card/60 px-3.5 py-2.5 text-left">
                     <span
                       className={`mt-0.5 flex h-8 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-extrabold ${
@@ -524,12 +522,12 @@ function PracticalMode() {
               </div>
 
               <Button onClick={start} size="lg" className="bg-amber-500 text-black hover:bg-amber-400">
-                <Play className="h-5 w-5" /> Iniciar simulación (15 min)
+                <Play className="h-5 w-5" /> Iniciar práctica (15 min)
               </Button>
 
               {best !== null && (
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
-                  <Medal className="h-4 w-4" /> Tu mejor nota práctica: {best}/15
+                  <Medal className="h-4 w-4" /> Tu mejor práctica: {best}/15
                 </p>
               )}
             </CardContent>
@@ -540,7 +538,7 @@ function PracticalMode() {
       {/* ─── EN CURSO ─── */}
       {phase === 'run' && current && currentPin && (
         <div className="space-y-4">
-          {/* barra superior: cronómetro + progreso + puntaje */}
+          {/* barra superior: cronómetro + progreso + puntaje + salir */}
           <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3">
             <div
               className={`flex items-center gap-2 rounded-xl px-3 py-1.5 font-mono text-lg font-extrabold tabular-nums ${
@@ -557,11 +555,22 @@ function PracticalMode() {
               </div>
               <Progress value={((idx + (revealed ? 0.5 : 0)) / 5) * 100} className="h-2" />
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                if (idx === 0 || scores.length === 0 || window.confirm('¿Salir de la práctica? Se perderá el progreso de esta ronda.'))
+                  setPhase('setup')
+              }}
+              aria-label="Salir de la práctica"
+            >
+              Salir
+            </Button>
           </div>
 
           {secondsLeft === 0 && (
             <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-center text-sm font-bold text-rose-300">
-              ⏰ ¡Se acabaron los 15 minutos! Termina de autoevaluarte para ver tu nota.
+              ⏰ ¡Se acabaron los 15 minutos! Termina de puntuar tus respuestas para ver tu resultado.
             </p>
           )}
 
@@ -572,7 +581,7 @@ function PracticalMode() {
                 <div className="relative">
                   {(() => {
                     const Diagram = EXTRA_DIAGRAMS[usedTopic]
-                    return <Diagram selectedId={null} onSelect={() => {}} examMode />
+                    return <Diagram selectedId={null} onSelect={() => {}} practiceMode />
                   })()}
                   {pins.map((p, i) => (
                     <div
@@ -623,8 +632,8 @@ function PracticalMode() {
                             <h3 className="text-lg font-bold text-foreground">¿Qué estructura señala el pin {idx + 1}?</h3>
                           </div>
                           <p className="text-sm text-muted-foreground">
-                            Escribe el <strong>nombre</strong>. Después te autoevalúas con la rúbrica (límites y funciones
-                            también cuentan).
+                            Escribe el <strong>nombre</strong>. Después comparas tu respuesta con la del atlas y puntúas
+                            qué tan bien la tienes (límites y funciones también cuentan).
                           </p>
                           <form
                             onSubmit={(e) => {
@@ -675,10 +684,10 @@ function PracticalMode() {
 
                           <div>
                             <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                              <ListChecks className="h-4 w-4" /> Autoevalúate con la rúbrica:
+                              <ListChecks className="h-4 w-4" /> ¿Qué tan bien la tienes?
                             </p>
                             <div className="grid grid-cols-2 gap-2">
-                              {RUBRIC.map((r) => (
+                              {LEVELS.map((r) => (
                                 <button
                                   key={r.pts}
                                   onClick={() => scoreStructure(r.pts)}
@@ -725,7 +734,7 @@ function PracticalMode() {
                 </p>
                 <p className={`mt-2 text-base font-semibold ${gradeMessage(total).color}`}>{gradeMessage(total).text}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Tema: {getExtraTopic(usedTopic).title} · tiempo usado: {fmtTime(EXAM_SECONDS - secondsLeft)}
+                  Tema: {getExtraTopic(usedTopic).title} · tiempo usado: {fmtTime(PRACTICE_SECONDS - secondsLeft)}
                 </p>
               </div>
 
@@ -757,7 +766,7 @@ function PracticalMode() {
               </div>
               {best !== null && (
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
-                  <Medal className="h-4 w-4" /> Tu mejor nota práctica: {best}/15
+                  <Medal className="h-4 w-4" /> Tu mejor práctica: {best}/15
                 </p>
               )}
             </CardContent>
@@ -776,67 +785,43 @@ export function UnitsView({
   studiedIds: Set<string>
   onStudied: (id: string) => void
 }) {
-  const [mode, setMode] = useState<'estudiar' | 'practico'>('estudiar')
-
   return (
     <div className="space-y-5">
       {/* banner de presentación */}
       <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-fuchsia-500/10 to-violet-500/10 p-4 sm:p-5">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
-              <Stethoscope className="h-6 w-6 text-amber-400" />
-              Examen Práctico · Unidades 1 y 2
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-              Los 6 temas clásicos del componente práctico: división del sistema nervioso, meninges, planos,
-              áreas funcionales, ventrículos y tallo cerebral — con notas clínicas y vocabulario de la rúbrica.
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-              <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-300">15 puntos</span>
-              <span className="rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-fuchsia-300">5 estructuras por imagen</span>
-              <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-violet-300">15 minutos</span>
-              <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-300">Nombre + límites + funciones</span>
-            </div>
-          </div>
-          <div className="flex shrink-0 gap-2">
-            <button
-              onClick={() => setMode('estudiar')}
-              aria-pressed={mode === 'estudiar'}
-              className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-                mode === 'estudiar'
-                  ? 'border-amber-400/70 bg-amber-500/20 text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.25)]'
-                  : 'border-white/10 bg-white/5 text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <BookOpen className="h-4 w-4" /> Estudiar
-            </button>
-            <button
-              onClick={() => setMode('practico')}
-              aria-pressed={mode === 'practico'}
-              className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-                mode === 'practico'
-                  ? 'border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-200 shadow-[0_0_16px_rgba(217,70,239,0.25)]'
-                  : 'border-white/10 bg-white/5 text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <Stethoscope className="h-4 w-4" /> Simulador práctico
-            </button>
+        <div>
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
+            <Stethoscope className="h-6 w-6 text-amber-400" />
+            Práctica de neuroanatomía · Unidades 1 y 2
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            El <strong className="text-fuchsia-200">Simulador de práctica</strong> te espera aquí mismo: una imagen con
+            5 estructuras numeradas, 15 minutos y hasta 15 puntos. Abajo tienes los 6 temas clásicos —división del
+            sistema nervioso, meninges, planos, áreas funcionales, ventrículos y tallo cerebral— con sus diagramas,
+            notas clínicas y el vocabulario preciso para describirlos.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-300">Hasta 15 puntos</span>
+            <span className="rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-fuchsia-300">5 estructuras por imagen</span>
+            <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-violet-300">15 minutos</span>
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-300">Nombre + límites + funciones</span>
           </div>
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        {mode === 'estudiar' ? (
-          <motion.div key="estudiar" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-            <StudyMode studiedIds={studiedIds} onStudied={onStudied} />
-          </motion.div>
-        ) : (
-          <motion.div key="practico" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-            <PracticalMode />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* simulador siempre visible al entrar en la pestaña */}
+      <PracticalMode />
+
+      {/* temas de estudio debajo, sin cambiar de pantalla */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-3">
+          <h3 className="flex items-center gap-2 text-base font-extrabold text-foreground sm:text-lg">
+            <BookOpen className="h-5 w-5 text-amber-400" /> Estudia los 6 temas
+          </h3>
+          <div className="h-px flex-1 bg-border" />
+        </div>
+        <StudyMode studiedIds={studiedIds} onStudied={onStudied} />
+      </section>
     </div>
   )
 }

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CheckCircle2, ChevronLeft, ChevronRight, GraduationCap, HeartPulse, Route, Sparkles, Target, Zap, Brain } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, HeartPulse, Lightbulb, Route, Sparkles, Target, Zap, Brain } from 'lucide-react'
 import { TOPICS, getTopic, type Structure, type TopicId } from '@/lib/anatomy-data'
 import { LimbicDiagram, LobesDiagram, SulciGyriDiagram } from '@/components/brain-diagrams'
 
@@ -94,13 +94,13 @@ function DetailPanel({
             </section>
 
             <section
-              aria-label="Para el examen"
+              aria-label="Dato clave"
               className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5"
             >
               <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-amber-500">
-                <GraduationCap className="h-4 w-4" /> Para el examen
+                <Lightbulb className="h-4 w-4" /> Dato clave
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.examTip}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.keyFact}</p>
               {structure.mnemonic && (
                 <p className="mt-2 rounded-lg bg-amber-500/15 px-3 py-2 text-sm font-medium text-amber-200/95">
                   💡 {structure.mnemonic}
@@ -157,12 +157,43 @@ export function ExploreView({
 
   return (
     <div className="space-y-5">
-      {/* Selector de tema */}
+      {/* Selector de tema: cada tema con su color (fucsia=emociones, violeta=memoria, cian=precisión) */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {TOPICS.map((t) => {
           const Icon = TOPIC_ICONS[t.icon] ?? Brain
           const active = t.id === topicId
           const studiedCount = t.structures.filter((s) => studiedIds.has(s.id)).length
+          // paleta por tema (clases estáticas para que Tailwind las detecte)
+          const tones =
+            t.id === 'limbico'
+              ? {
+                  border: 'border-fuchsia-500/70',
+                  bg: 'bg-fuchsia-500/10',
+                  glow: 'shadow-[0_0_24px_rgba(217,70,239,0.16)]',
+                  icon: 'bg-fuchsia-500',
+                  title: 'text-fuchsia-300',
+                  bar: 'from-fuchsia-500 to-rose-400',
+                  hover: 'hover:border-fuchsia-500/40',
+                }
+              : t.id === 'lobulos'
+                ? {
+                    border: 'border-violet-500/70',
+                    bg: 'bg-violet-500/10',
+                    glow: 'shadow-[0_0_24px_rgba(139,92,246,0.16)]',
+                    icon: 'bg-violet-500',
+                    title: 'text-violet-300',
+                    bar: 'from-violet-500 to-indigo-400',
+                    hover: 'hover:border-violet-500/40',
+                  }
+                : {
+                    border: 'border-cyan-500/70',
+                    bg: 'bg-cyan-500/10',
+                    glow: 'shadow-[0_0_24px_rgba(34,211,238,0.16)]',
+                    icon: 'bg-cyan-500',
+                    title: 'text-cyan-300',
+                    bar: 'from-cyan-500 to-sky-400',
+                    hover: 'hover:border-cyan-500/40',
+                  }
           return (
             <button
               key={t.id}
@@ -170,20 +201,20 @@ export function ExploreView({
               aria-pressed={active}
               className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 ${
                 active
-                  ? 'border-fuchsia-500/70 bg-fuchsia-500/10 shadow-[0_0_24px_rgba(217,70,239,0.15)]'
-                  : 'border-border bg-card/60 hover:border-fuchsia-500/40 hover:bg-card'
+                  ? `${tones.border} ${tones.bg} ${tones.glow}`
+                  : `border-border bg-card/60 ${tones.hover} hover:bg-card`
               }`}
             >
               <div className="flex items-center gap-3">
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                    active ? 'bg-fuchsia-500 text-white' : 'bg-muted text-muted-foreground group-hover:text-fuchsia-400'
+                    active ? `${tones.icon} text-white` : 'bg-muted text-muted-foreground'
                   }`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className={`truncate text-sm font-bold sm:text-base ${active ? 'text-fuchsia-300' : 'text-foreground'}`}>
+                  <p className={`truncate text-sm font-bold sm:text-base ${active ? tones.title : 'text-foreground'}`}>
                     {t.title}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">{t.subtitle}</p>
@@ -191,7 +222,7 @@ export function ExploreView({
               </div>
               <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400 transition-all duration-500"
+                  className={`h-full rounded-full bg-gradient-to-r ${tones.bar} transition-all duration-500`}
                   style={{ width: `${(studiedCount / t.structures.length) * 100}%` }}
                 />
               </div>
@@ -237,7 +268,7 @@ export function ExploreView({
                 <p className="text-base font-semibold text-foreground">Toca una estructura del cerebro</p>
                 <p className="max-w-[280px] text-sm text-muted-foreground">
                   Selecciona cualquier zona del diagrama (o una tarjeta de abajo) y aquí aparecerán su función,
-                  características y el dato clave para tu examen.
+                  características y el dato clave para tu práctica.
                 </p>
               </CardContent>
             </Card>

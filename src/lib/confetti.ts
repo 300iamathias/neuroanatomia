@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti'
 
 const COLORS = ['#d946ef', '#a855f7', '#fbbf24', '#34d399', '#f472b6']
 
-/** Disparo corto (aprobado, hitos menores). */
+/** Disparo corto (logro desbloqueado, hitos menores). */
 export function confettiBurst() {
   try {
     confetti({
@@ -19,7 +19,7 @@ export function confettiBurst() {
   }
 }
 
-/** Fiesta completa (nota perfecta, cerebro completo, subida de nivel grande). */
+/** Fiesta completa (puntaje perfecto, cerebro completo, subida de nivel grande). */
 export function confettiParty() {
   try {
     const end = Date.now() + 1400

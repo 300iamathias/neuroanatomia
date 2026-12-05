@@ -19,7 +19,7 @@ import { EXTRA_QUESTIONS } from '@/lib/neuro-extra-data'
 import { recordQuiz } from '@/lib/gamification'
 import { confettiBurst, confettiParty } from '@/lib/confetti'
 
-const QUESTIONS_PER_EXAM = 10
+const QUESTIONS_PER_QUIZ = 10
 const ALL_QUESTIONS: QuizQuestion[] = [...QUESTIONS, ...(EXTRA_QUESTIONS as unknown as QuizQuestion[])]
 
 function shuffle<T>(arr: T[]): T[] {
@@ -47,7 +47,7 @@ export function QuizView() {
     [answers, questions]
   )
 
-  const startExam = (topicFilter: TopicId | 'todos' | 'extras') => {
+  const startQuiz = (topicFilter: TopicId | 'todos' | 'extras') => {
     const pool =
       topicFilter === 'todos'
         ? ALL_QUESTIONS
@@ -55,7 +55,7 @@ export function QuizView() {
           ? (EXTRA_QUESTIONS as unknown as QuizQuestion[])
           : QUESTIONS.filter((q) => q.topic === topicFilter)
     setFilter(topicFilter)
-    setQuestions(shuffle(pool).slice(0, QUESTIONS_PER_EXAM))
+    setQuestions(shuffle(pool).slice(0, QUESTIONS_PER_QUIZ))
     setAnswers([])
     setCurrent(0)
     setChosen(null)
@@ -101,7 +101,7 @@ export function QuizView() {
     if (pct >= 70)
       return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-amber-400' }
     if (pct >= 50)
-      return { text: 'Vas bien, pero dale otra vuelta al atlas antes del examen. 📖', color: 'text-orange-400' }
+      return { text: 'Vas bien, pero dale otra vuelta al atlas antes de seguir. 📖', color: 'text-orange-400' }
     return { text: 'Tranquilo: vuelve al modo Explorar y toca todas las estructuras. 🧠', color: 'text-rose-400' }
   }
 
@@ -116,26 +116,26 @@ export function QuizView() {
                 <Brain className="h-9 w-9 text-fuchsia-400" />
               </div>
               <div>
-                <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador de examen</h3>
+                <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador de práctica</h3>
                 <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
-                  {QUESTIONS_PER_EXAM} preguntas al azar, con explicación inmediata de cada respuesta. Igualito al
-                  examen de verdad (pero sin nervios).
+                  {QUESTIONS_PER_QUIZ} preguntas al azar, con explicación inmediata de cada respuesta. Practica para
+                  estudiar, sin presión y a tu ritmo.
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={() => startExam('todos')} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
-                  <Play className="h-4 w-4" /> Examen completo
+                <Button onClick={() => startQuiz('todos')} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+                  <Play className="h-4 w-4" /> Quiz completo
                 </Button>
-                <Button variant="outline" onClick={() => startExam('extras')}>
+                <Button variant="outline" onClick={() => startQuiz('extras')}>
                   Temas del práctico ✨
                 </Button>
-                <Button variant="outline" onClick={() => startExam('limbico')}>
+                <Button variant="outline" onClick={() => startQuiz('limbico')}>
                   Solo sistema límbico
                 </Button>
-                <Button variant="outline" onClick={() => startExam('lobulos')}>
+                <Button variant="outline" onClick={() => startQuiz('lobulos')}>
                   Solo lóbulos
                 </Button>
-                <Button variant="outline" onClick={() => startExam('surcos')}>
+                <Button variant="outline" onClick={() => startQuiz('surcos')}>
                   Solo surcos y giros
                 </Button>
               </div>
@@ -253,14 +253,14 @@ export function QuizView() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {Math.round((score / questions.length) * 100)}% de acierto ·{' '}
                   {filter === 'todos'
-                    ? 'examen completo'
+                    ? 'quiz completo'
                     : filter === 'extras'
                       ? 'temas del práctico (unidades 1-2)'
                       : 'tema: ' + filter}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={() => startExam(filter)} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+                <Button onClick={() => startQuiz(filter)} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
                   <RotateCcw className="h-4 w-4" /> Intentar de nuevo
                 </Button>
                 <Button variant="outline" onClick={() => setPhase('inicio')}>

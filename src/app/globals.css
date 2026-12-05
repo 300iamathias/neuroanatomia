@@ -79,37 +79,41 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* ══ Noche índiga: azul-violeta profundo (no negro) ══
+     Psicología aplicada: azules/índigos = calma y enfoque mental (ideal para estudiar);
+     el tinte cromático sube la calidez percibida sin perder el descanso visual de un tema oscuro. */
+  --background: oklch(0.21 0.055 275);
+  --foreground: oklch(0.97 0.01 280);
+  --card: oklch(0.25 0.06 278);
+  --card-foreground: oklch(0.97 0.01 280);
+  --popover: oklch(0.25 0.06 278);
+  --popover-foreground: oklch(0.97 0.01 280);
+  /* magenta vivo = energía y motivación; sustituye al gris del tema shadcn por defecto */
+  --primary: oklch(0.7 0.21 336);
+  --primary-foreground: oklch(0.15 0.03 320);
+  --secondary: oklch(0.31 0.07 280);
+  --secondary-foreground: oklch(0.97 0.01 280);
+  --muted: oklch(0.3 0.06 280);
+  --muted-foreground: oklch(0.75 0.03 285);
+  --accent: oklch(0.32 0.09 290);
+  --accent-foreground: oklch(0.97 0.01 280);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: oklch(0.75 0.06 290 / 18%);
+  --input: oklch(0.75 0.06 290 / 22%);
+  --ring: oklch(0.72 0.19 336);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar: oklch(0.25 0.06 278);
+  --sidebar-foreground: oklch(0.97 0.01 280);
   --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-primary-foreground: oklch(0.97 0.01 280);
+  --sidebar-accent: oklch(0.32 0.09 290);
+  --sidebar-accent-foreground: oklch(0.97 0.01 280);
+  --sidebar-border: oklch(0.75 0.06 290 / 18%);
+  --sidebar-ring: oklch(0.72 0.19 336);
 }
 
 @layer base {
@@ -117,7 +121,13 @@
     @apply border-border outline-ring/50;
   }
   body {
+    /* fondo índigo con brillos de "aurora" fijos detrás de todo (más vida que un color plano) */
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(900px 480px at 8% -10%, oklch(0.45 0.19 330 / 34%), transparent 62%),
+      radial-gradient(1100px 560px at 96% 12%, oklch(0.55 0.15 235 / 30%), transparent 60%),
+      radial-gradient(760px 620px at 50% 112%, oklch(0.5 0.17 300 / 26%), transparent 65%);
+    background-attachment: fixed;
   }
 }
 

@@ -19,8 +19,14 @@ interface CardItem {
   keyFact: string
 }
 
-function buildDeck(topicId: TopicId | 'todos'): CardItem[] {
-  const topics = topicId === 'todos' ? TOPICS : [getTopic(topicId)]
+function buildDeck(topicId: TopicId | 'todos' | 'pares'): CardItem[] {
+  // 'pares' agrupa los dos mazos de pares craneales (I–VI y VII–XII) en uno solo
+  const topics =
+    topicId === 'todos'
+      ? TOPICS
+      : topicId === 'pares'
+        ? [getTopic('pares16'), getTopic('pares712')]
+        : [getTopic(topicId as TopicId)]
   return topics.flatMap((t) =>
     t.structures.map((s) => ({
       topicId: t.id,
@@ -37,15 +43,15 @@ function buildDeck(topicId: TopicId | 'todos'): CardItem[] {
 }
 
 export function FlashcardsView({ onStudied }: { onStudied: (id: string) => void }) {
-  const [deckId, setDeckId] = useState<TopicId | 'todos'>('todos')
+  const [deckId, setDeckId] = useState<TopicId | 'todos' | 'pares'>('todos')
 
   return (
     <div className="space-y-4">
       {/* Selector de mazo */}
       <div className="flex flex-wrap justify-center gap-2">
-        {(['todos', 'limbico', 'lobulos', 'surcos', 'pares16', 'pares712', 'medula'] as const).map((id) => {
+        {(['todos', 'limbico', 'lobulos', 'surcos', 'pares', 'medula'] as const).map((id) => {
           const active = id === deckId
-          const label = id === 'todos' ? '🎲 Todos' : getTopic(id).title
+          const label = id === 'todos' ? '🎲 Todos' : id === 'pares' ? 'Pares craneales' : getTopic(id).title
           return (
             <Button
               key={id}
@@ -70,7 +76,7 @@ function FlashcardsDeck({
   deckId,
   onStudied,
 }: {
-  deckId: TopicId | 'todos'
+  deckId: TopicId | 'todos' | 'pares'
   onStudied: (id: string) => void
 }) {
   const deck = useMemo(() => buildDeck(deckId), [deckId])

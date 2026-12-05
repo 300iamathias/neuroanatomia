@@ -1,6 +1,6 @@
 # 🧠 NeuroAtlas
 
-**Versión 4.1.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en 4.1: temas Pares craneales I–VI, VII–XII y Médula espinal en Explorar, con 32 estructuras y 16 preguntas de quiz nuevas** (103 estructuras en total).
+**Versión 7.0.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en v7: rediseño profesional de los diagramas de pares craneales (base del encéfalo) y médula espinal — ilustración con gradientes, cordones nerviosos reales y cerebelo con folias — y los dos temas de pares craneales se unen en UNA sola tarjeta con subselector I–VI / VII–XII** (también en Quiz y Tarjetas: un solo botón I–XII).
 
 Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas de la parte práctica (Unidades 1 y 2)** con un simulador para practicar, un **banco de preguntas para estudio** y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
 
@@ -13,9 +13,8 @@ Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, 
   - **Sistema Límbico** (corte sagital): hipocampo, amígdala, tálamo, hipotálamo, cuerpo calloso, ganglios basales, giro cingulado, fórnix, cuerpos mamilares, núcleo accumbens, septum y más.
   - **Lóbulos Cerebrales** (vista lateral): frontal, parietal, temporal, occipital e ínsula, más cerebelo y tronco encefálico.
   - **Surcos y Giros** (vista lateral + corte medial): Rolando, Silvio, calcarino, parieto-occipital, giros precentral/postcentral, frontales, temporales, supramarginal, angular, lobulillo parietal superior y córtex insular.
-  - **Pares craneales I–VI** (base del encéfalo, nuevo en v4.1): olfatorio, óptico, oculomotor, troclear, trigémino y abducens — con tipo, origen real y aparente, agujero de salida, funciones y alteración clínica de cada uno.
-  - **Pares craneales VII–XII** (base del encéfalo, nuevo en v4.1): facial, vestibulococlear, glosofaríngeo, vago, accesorio e hipogloso — con sus datos clínicos (Parálisis de Bell, Brown-Séquard del vago, desviación de la lengua…).
-  - **Médula espinal** (morfología + corte transversal, nuevo en v4.1): sustancia gris y blanca, surcos y fisuras, protección y meninges, regiones y 31 pares, raíces y plexos, intumescencias y cono medular, vías ascendentes y descendentes, y los síndromes de lesión (transección, Brown-Séquard, central).
+  - **Pares craneales** (base del encéfalo, rediseñado en v7): una sola tarjeta con subselector **I–VI** / **VII–XII**. Ilustración nueva de la base del encéfalo con corteza de gradientes cálidos, quiasma óptico con sus nervios convergiendo, tallo encefálico con pedúnculos, protuberancia con fibras transversales, bulbo con pirámides y olivas, y cerebelo con folias y vermis — cada par sale dibujado de su punto anatómico real. Olfatorio, óptico, oculomotor, troclear, trigémino y abducens (I–VI); facial, vestibulococlear, glosofaríngeo, vago, accesorio e hipogloso (VII–XII) con sus datos clínicos (Parálisis de Bell, desviación de la lengua…).
+  - **Médula espinal** (morfología + corte transversal, rediseñado en v7): médula blanco-rosada con intumescencias, cono medular, filum terminal y abanico de cauda equina dentro del saco dural; banda segmentaria C-T-L-S-Co, raíces con ganglios, plexos, y un corte transversal grande con mariposa de sustancia gris con volumen, vías verde/azul con flechas y chips de síndromes (transección, Brown-Séquard, central).
 - Clic en cualquier estructura para ver su **función, características, dato clave para repasar y mnemotecnia**.
 
 ### 🩺 Modo Práctico (nuevo · Unidades 1 y 2)
@@ -38,10 +37,10 @@ Practica a tu ritmo, como si estuvieras en la práctica:
 
 ### 🃏 Modo Tarjetas (Flashcards)
 - Tarjetas con volteo 3D: la cara frontal muestra el nombre, la trasera la función.
-- Mazos por tema o mezclados, con barajado aleatorio.
+- Mazos por tema o mezclados, con barajado aleatorio (pares craneales I–XII en un solo mazo).
 
 ### 📝 Modo Quiz
-- Simulador de práctica de 10 preguntas al azar de un banco de **44 preguntas** (con filtro para los temas del práctico).
+- Simulador de práctica de 10 preguntas al azar de un banco de **44 preguntas** (con filtro para los temas del práctico y un botón único de pares craneales I–XII).
 - Feedback inmediato con explicación de cada respuesta.
 
 ### 📚 Banco de preguntas

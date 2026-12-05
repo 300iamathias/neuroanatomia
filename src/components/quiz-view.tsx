@@ -35,7 +35,7 @@ type Phase = 'inicio' | 'pregunta' | 'resultado'
 
 export function QuizView() {
   const [phase, setPhase] = useState<Phase>('inicio')
-  const [filter, setFilter] = useState<TopicId | 'todos' | 'extras'>('todos')
+  const [filter, setFilter] = useState<TopicId | 'todos' | 'extras' | 'pares'>('todos')
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
   const [current, setCurrent] = useState(0)
   const [answers, setAnswers] = useState<number[]>([]) // respuesta elegida por pregunta
@@ -47,13 +47,15 @@ export function QuizView() {
     [answers, questions]
   )
 
-  const startQuiz = (topicFilter: TopicId | 'todos' | 'extras') => {
+  const startQuiz = (topicFilter: TopicId | 'todos' | 'extras' | 'pares') => {
     const pool =
       topicFilter === 'todos'
         ? ALL_QUESTIONS
         : topicFilter === 'extras'
           ? (EXTRA_QUESTIONS as unknown as QuizQuestion[])
-          : QUESTIONS.filter((q) => q.topic === topicFilter)
+          : topicFilter === 'pares'
+            ? QUESTIONS.filter((q) => q.topic === 'pares16' || q.topic === 'pares712')
+            : QUESTIONS.filter((q) => q.topic === topicFilter)
     setFilter(topicFilter)
     setQuestions(shuffle(pool).slice(0, QUESTIONS_PER_QUIZ))
     setAnswers([])
@@ -138,11 +140,12 @@ export function QuizView() {
                 <Button variant="outline" onClick={() => startQuiz('surcos')}>
                   Solo surcos y giros
                 </Button>
-                <Button variant="outline" onClick={() => startQuiz('pares16')}>
-                  Pares craneales I–VI
-                </Button>
-                <Button variant="outline" onClick={() => startQuiz('pares712')}>
-                  Pares craneales VII–XII
+                <Button
+                  variant="outline"
+                  onClick={() => startQuiz('pares')}
+                  title="Incluye los doce pares craneales (I–XII)"
+                >
+                  Pares craneales I–XII
                 </Button>
                 <Button variant="outline" onClick={() => startQuiz('medula')}>
                   Médula espinal
@@ -265,7 +268,9 @@ export function QuizView() {
                     ? 'quiz completo'
                     : filter === 'extras'
                       ? 'temas del práctico (unidades 1-2)'
-                      : 'tema: ' + filter}
+                      : filter === 'pares'
+                        ? 'tema: pares craneales I–XII'
+                        : 'tema: ' + filter}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">

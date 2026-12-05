@@ -36,6 +36,9 @@ function DiagramForTopic({
   return <SulciGyriDiagram selectedId={selectedId} onSelect={onSelect} />
 }
 
+/** Temas del selector: pares16/pares712 comparten UNA tarjeta con subselector */
+const SELECTOR_TOPICS = TOPICS.filter((t) => t.id !== 'pares712')
+
 function DetailPanel({
   structure,
   studied,
@@ -166,10 +169,15 @@ export function ExploreView({
     <div className="space-y-5">
       {/* Selector de tema: cada tema con su color (fucsia=emociones, violeta=memoria, cian=precisión) */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {TOPICS.map((t) => {
+        {SELECTOR_TOPICS.map((t) => {
           const Icon = TOPIC_ICONS[t.icon] ?? Brain
           const active = t.id === topicId
-          const studiedCount = t.structures.filter((s) => studiedIds.has(s.id)).length
+          // La tarjeta única «Pares craneales» (pares16) agrupa I–VI y VII–XII
+          const isParesCard = t.id === 'pares16'
+          const pares712 = getTopic('pares712')
+          const studiedCount = t.structures.filter((s) => studiedIds.has(s.id)).length + (isParesCard ? pares712.structures.filter((s) => studiedIds.has(s.id)).length : 0)
+          const totalCount = t.structures.length + (isParesCard ? pares712.structures.length : 0)
+          const activePares = active || topicId === 'pares712'
           // paleta por tema (clases estáticas para que Tailwind las detecte)
           const tones =
             t.id === 'limbico'
@@ -201,42 +209,70 @@ export function ExploreView({
                     bar: 'from-cyan-500 to-sky-400',
                     hover: 'hover:border-cyan-500/40',
                   }
+          const cardActive = isParesCard ? activePares : active
           return (
-            <button
-              key={t.id}
-              onClick={() => onTopicChange(t.id)}
-              aria-pressed={active}
-              className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 ${
-                active
-                  ? `${tones.border} ${tones.bg} ${tones.glow}`
-                  : `border-border bg-card/60 ${tones.hover} hover:bg-card`
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                    active ? `${tones.icon} text-white` : 'bg-muted text-muted-foreground'
-                  }`}
-                >
-                  <Icon className="h-5 w-5" />
+            <div key={t.id} className={isParesCard ? 'sm:col-span-1' : undefined}>
+              <button
+                onClick={() => onTopicChange(t.id as TopicId)}
+                aria-pressed={cardActive}
+                className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 ${
+                  cardActive
+                    ? `${tones.border} ${tones.bg} ${tones.glow}`
+                    : `border-border bg-card/60 ${tones.hover} hover:bg-card`
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                      cardActive ? `${tones.icon} text-white` : 'bg-muted text-muted-foreground'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`truncate text-sm font-bold sm:text-base ${cardActive ? tones.title : 'text-foreground'}`}>
+                      {isParesCard ? 'Pares craneales' : t.title}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {isParesCard ? 'Los 12 nervios · I–XII' : t.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className={`truncate text-sm font-bold sm:text-base ${active ? tones.title : 'text-foreground'}`}>
-                    {t.title}
-                  </p>
-                  <p className="truncate text-xs text-muted-foreground">{t.subtitle}</p>
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className={`h-full rounded-full bg-gradient-to-r ${tones.bar} transition-all duration-500`}
+                    style={{ width: `${(studiedCount / totalCount) * 100}%` }}
+                  />
                 </div>
-              </div>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                  className={`h-full rounded-full bg-gradient-to-r ${tones.bar} transition-all duration-500`}
-                  style={{ width: `${(studiedCount / t.structures.length) * 100}%` }}
-                />
-              </div>
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                {studiedCount}/{t.structures.length} estudiadas
-              </p>
-            </button>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {studiedCount}/{totalCount} estudiadas
+                </p>
+              </button>
+
+              {/* Subselector I–VI / VII–XII (solo en la tarjeta de pares craneales activa) */}
+              {isParesCard && activePares && (
+                <div className="mt-2 flex gap-2" role="group" aria-label="Rango de pares craneales">
+                  <Button
+                    size="sm"
+                    variant={topicId === 'pares16' ? 'default' : 'outline'}
+                    onClick={() => onTopicChange('pares16')}
+                    aria-pressed={topicId === 'pares16'}
+                    className={topicId === 'pares16' ? 'bg-cyan-600 text-white hover:bg-cyan-500' : ''}
+                  >
+                    I–VI
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant={topicId === 'pares712' ? 'default' : 'outline'}
+                    onClick={() => onTopicChange('pares712')}
+                    aria-pressed={topicId === 'pares712'}
+                    className={topicId === 'pares712' ? 'bg-cyan-600 text-white hover:bg-cyan-500' : ''}
+                  >
+                    VII–XII
+                  </Button>
+                </div>
+              )}
+            </div>
           )
         })}
       </div>

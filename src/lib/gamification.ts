@@ -46,7 +46,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'diez', name: 'Dendrita en acción', desc: 'Estudia 10 estructuras', icon: 'zap', tone: 'violet' },
   { id: 'veinticinco', name: 'Mitad del camino', desc: 'Estudia 25 estructuras', icon: 'waypoints', tone: 'cyan' },
   { id: 'cincuenta', name: 'Corteza avanzada', desc: 'Estudia 50 estructuras', icon: 'brain', tone: 'fuchsia' },
-  { id: 'cerebro-completo', name: 'Cerebro completo', desc: 'Estudia las 71 estructuras', icon: 'crown', tone: 'amber' },
+  { id: 'cerebro-completo', name: 'Cerebro completo', desc: 'Estudia todas las estructuras', icon: 'crown', tone: 'amber' },
   { id: 'racha-3', name: 'En racha', desc: 'Estudia 3 días seguidos', icon: 'flame', tone: 'rose' },
   { id: 'racha-7', name: 'Semana sináptica', desc: 'Estudia 7 días seguidos', icon: 'calendar', tone: 'amber' },
   { id: 'quiz-70', name: 'Con estilo', desc: 'Saca 70% o más en un quiz', icon: 'medal', tone: 'emerald' },

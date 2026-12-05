@@ -1,9 +1,14 @@
 // ─────────────────────────────────────────────────────────────
 //  NeuroAtlas · Base de contenido de neuroanatomía
 //  Tópicos: Sistema Límbico · Lóbulos Cerebrales · Surcos y Giros
+//  + v4.1: Pares craneales I–VI · Pares craneales VII–XII · Médula espinal
 // ─────────────────────────────────────────────────────────────
 
-export type TopicId = "limbico" | "lobulos" | "surcos";
+import { pares1a6, pares7a12, medula } from "./anatomy-new-data";
+import { C } from "./palette";
+export { C };
+
+export type TopicId = "limbico" | "lobulos" | "surcos" | "pares16" | "pares712" | "medula";
 
 export interface Structure {
   id: string;
@@ -33,24 +38,6 @@ export interface Topic {
   structures: Structure[];
 }
 
-// ─────────────────────────── COLORES ──────────────────────────
-export const C = {
-  rose: "#f43f5e",
-  amber: "#f59e0b",
-  emerald: "#10b981",
-  fuchsia: "#d946ef",
-  violet: "#8b5cf6",
-  orange: "#f97316",
-  lime: "#84cc16",
-  teal: "#14b8a6",
-  pink: "#ec4899",
-  yellow: "#eab308",
-  red: "#ef4444",
-  green: "#22c55e",
-  grape: "#a855f7",
-  cyan: "#06b6d4",
-  sand: "#f3e9d8",
-};
 
 // ─────────────────── TEMA 1 · SISTEMA LÍMBICO ─────────────────
 const limbico: Structure[] = [
@@ -678,6 +665,33 @@ export const TOPICS: Topic[] = [
       "Las hendiduras (surcos) y crestas (giros) que organizan la corteza y sirven de frontera entre áreas funcionales.",
     structures: surcos,
   },
+  {
+    id: "pares16",
+    title: "Pares craneales I–VI",
+    subtitle: "Olfatorio, óptico, oculomotor, troclear, trigémino y abducens",
+    icon: "Eye",
+    description:
+      "Los seis primeros nervios craneales: origen, tipo (sensitivo, motor o mixto), agujero de salida, funciones y su alteración clínica. Toca cada número sobre la base del encéfalo.",
+    structures: pares1a6,
+  },
+  {
+    id: "pares712",
+    title: "Pares craneales VII–XII",
+    subtitle: "Facial, vestibulococlear, glosofaríngeo, vago, accesorio e hipogloso",
+    icon: "Ear",
+    description:
+      "Los seis últimos nervios craneales: desde la expresión facial y el oído hasta la lengua y el cuello, con sus datos clínicos. Toca cada número sobre la base del encéfalo.",
+    structures: pares7a12,
+  },
+  {
+    id: "medula",
+    title: "Médula espinal",
+    subtitle: "Estructura, nervios espinales, vías y lesiones",
+    icon: "Activity",
+    description:
+      "De la sustancia gris y blanca a los 31 pares de nervios espinales, las vías ascendentes y descendentes, y los síndromes de lesión (transección, Brown-Séquard, central).",
+    structures: medula,
+  },
 ];
 
 // ─────────────────── BANCO DE PREGUNTAS ───────────────────────
@@ -998,6 +1012,169 @@ export const QUESTIONS: QuizQuestion[] = [
     explanation:
       "El córtex insular es una región profunda oculta en el surco de Silvio; interviene en múltiples funciones viscerales (gusto, estado interno del cuerpo, dolor).",
     topic: "surcos",
+  },
+  {
+    question: "¿Por dónde sale el nervio olfatorio (I) del cráneo?",
+    options: ["El canal óptico", "La lámina cribosa del etmoides", "El agujero redondo", "La hendidura orbitaria superior"],
+    correct: 1,
+    explanation:
+      "Los axones olfatorios atraviesan los orificios de la lámina cribosa del etmoides para llegar al bulbo olfatorio.",
+    topic: "pares16",
+  },
+  {
+    question: "Una lesión en el quiasma óptico (típico: tumor hipofisario) produce…",
+    options: ["Ceguera total de un ojo", "Hemianopsia bitemporal", "Pérdida del reflejo corneal", "Ptosis palpebral"],
+    correct: 1,
+    explanation:
+      "En el quiasma se cruzan las fibras nasales de ambas retinas (que ven el campo temporal): su lesión corta la visión lateral de los dos ojos (visión en túnel).",
+    topic: "pares16",
+  },
+  {
+    question: "El paciente no puede mover el ojo hacia arriba, abajo o adentro, tiene párpado caído y pupila dilatada. ¿Qué par está lesionado?",
+    options: ["IV (troclear)", "VI (abducens)", "III (oculomotor)", "V (trigémino)"],
+    correct: 2,
+    explanation:
+      "El III inerva casi todos los músculos extraoculares, el elevador del párpado y contrae la pupila (parasimpático). Su lesión deja el ojo «abajo y afuera» con ptosis y midriasis.",
+    topic: "pares16",
+  },
+  {
+    question: "¿Cuál es el ÚNICO par craneal que emerge por la cara POSTERIOR (dorsal) del tronco encefálico?",
+    options: ["El III (oculomotor)", "El IV (troclear)", "El VI (abducens)", "El XII (hipogloso)"],
+    correct: 1,
+    explanation:
+      "El troclear (IV) sale por detrás del tronco, rodea el mesencéfalo y es también el más delgado y el único totalmente cruzado.",
+    topic: "pares16",
+  },
+  {
+    question: "Las tres ramas del trigémino (V), de arriba hacia abajo, son…",
+    options: [
+      "Mandibular, maxilar y oftálmica",
+      "Oftálmica, maxilar y mandibular",
+      "Maxilar, oftálmica y mandibular",
+      "Oftálmica, mandibular y maxilar",
+    ],
+    correct: 1,
+    explanation:
+      "V1 oftálmica (arriba), V2 maxilar (medio) y V3 mandibular (abajo). Regla: O-M-M de arriba abajo. Solo V3 lleva fibras motoras (masticación).",
+    topic: "pares16",
+  },
+  {
+    question: "El paciente no puede mirar hacia afuera con un ojo y ve doble. ¿Qué par está afectado?",
+    options: ["III (oculomotor)", "IV (troclear)", "VI (abducens)", "V (trigémino)"],
+    correct: 2,
+    explanation:
+      "El abducens (VI) inerva el recto lateral, el único músculo que abduce la mirada. Por su largo trayecto, su parálisis puede ser signo temprano de hipertensión intracraneal.",
+    topic: "pares16",
+  },
+  {
+    question: "En la parálisis facial PERIFÉRICA (Parálisis de Bell), la frente…",
+    options: [
+      "Se respeta porque tiene inervación bilateral",
+      "Se paraliza junto al resto de la hemi-cara",
+      "Se hiperactiva",
+      "No tiene inervación del VII",
+    ],
+    correct: 1,
+    explanation:
+      "En la lesión periférica del VII cae TODO el lado: no puede cerrar el ojo ni elevar la ceja. En la lesión central (ACV) la frente se respeta por su inervación bilateral cruzada.",
+    topic: "pares712",
+  },
+  {
+    question: "El nervio vestibulococlear (VIII) conduce…",
+    options: [
+      "Solo la audición",
+      "Audición (cóclea) y equilibrio (vestíbulo)",
+      "El gusto anterior de la lengua",
+      "Los movimientos de la lengua",
+    ],
+    correct: 1,
+    explanation:
+      "Tiene dos ramas: la coclear (audición desde el órgano de Corti) y la vestibular (equilibrio desde utrículo, sáculo y canales semicirculares).",
+    topic: "pares712",
+  },
+  {
+    question: "El parasimpático del nervio vago (X) alcanza las vísceras hasta…",
+    options: ["La laringe solamente", "El colon transverso", "El recto", "El duodeno"],
+    correct: 1,
+    explanation:
+      "El vago inerva corazón, pulmones y tubo digestivo hasta el ángulo colónico (colon transverso). De ahí hacia abajo sigue el parasimpático sacro (S2-S4).",
+    topic: "pares712",
+  },
+  {
+    question: "Al lesionarse el nervio hipogloso (XII), la lengua sacada se desvía…",
+    options: ["Hacia el lado sano", "Hacia el lado de la lesión", "Hacia arriba", "No se desvía"],
+    correct: 1,
+    explanation:
+      "El geniogloso sano empuja la lengua hacia el lado contrario; si uno está paralizado, el sano la desvía hacia el lado lesionado.",
+    topic: "pares712",
+  },
+  {
+    question: "El nervio accesorio (XI) inerva…",
+    options: [
+      "La lengua y el suelo de la boca",
+      "El trapecio y el esternocleidomastoideo",
+      "El músculo del estribo",
+      "Los músculos extraoculares",
+    ],
+    correct: 1,
+    explanation:
+      "Su lesión impide encoger el hombro y girar la cabeza hacia el lado opuesto. Es el único par que recibe raíces de la médula cervical (C1-C5).",
+    topic: "pares712",
+  },
+  {
+    question: "En el corte transversal medular, las neuronas preganglionares simpáticas están en…",
+    options: [
+      "El asta posterior, en toda la médula",
+      "El asta lateral, solo de T1 a L2/L3",
+      "El asta anterior, en toda la médula",
+      "El conducto central",
+    ],
+    correct: 1,
+    explanation:
+      "El asta lateral existe solo entre T1 y L2/L3: allí nace la división simpática (toracolumbar) del sistema nervioso autónomo.",
+    topic: "medula",
+  },
+  {
+    question: "¿Cuántos pares de nervios espinales tiene el ser humano y cómo se distribuyen?",
+    options: [
+      "12 pares: todos cervicales",
+      "31 pares: 8 cervicales, 12 torácicos, 5 lumbares, 5 sacros y 1 coccígeo",
+      "33 pares, uno por vértebra",
+      "30 pares: 7 cervicales, 12 torácicos, 5 lumbares y 6 sacros",
+    ],
+    correct: 1,
+    explanation:
+      "31 pares en total. El detalle que se pregunta: hay 8 cervicales para 7 vértebras (C1 sale sobre el atlas y C8 bajo C7).",
+    topic: "medula",
+  },
+  {
+    question: "La raíz DORSAL de un nervio espinal es… y la VENTRAL es…",
+    options: ["Motora … sensitiva", "Sensitiva … motora", "Ambas mixtas", "Simpática … parasimpática"],
+    correct: 1,
+    explanation:
+      "La dorsal entra (sensitiva, con su ganglio espinal); la ventral sale (motora). Al unirse en el agujero intervertebral forman un nervio mixto.",
+    topic: "medula",
+  },
+  {
+    question: "En el síndrome de Brown-Séquard (hemisección medular), la pérdida de dolor y temperatura es…",
+    options: ["Ipsilateral a la lesión", "Contralateral a la lesión", "Bilateral y completa", "Solo en las manos"],
+    correct: 1,
+    explanation:
+      "El espinotalámico se cruza dentro de la médula al entrar: la pérdida de dolor/temperatura queda del lado OPUESTO, mientras la parálisis y la pérdida de tacto fino son ipsilaterales.",
+    topic: "medula",
+  },
+  {
+    question: "La siringomielia (lesión central de la médula) produce típicamente…",
+    options: [
+      "Pérdida de dolor y temperatura con tacto fino conservado",
+      "Pérdida de tacto fino con dolor conservado",
+      "Parálisis completa inmediata",
+      "Hemianopsia bitemporal",
+    ],
+    correct: 0,
+    explanation:
+      "Al interrumpirse el cruce de las fibras espinotalámicas en la comisura, se pierde dolor y temperatura (manos típicas «en capa de cebolla») pero el tacto fino de la columna dorsal se conserva: disociación sensorial.",
+    topic: "medula",
   },
 ];
 

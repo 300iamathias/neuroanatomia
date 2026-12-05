@@ -138,6 +138,15 @@ export function QuizView() {
                 <Button variant="outline" onClick={() => startQuiz('surcos')}>
                   Solo surcos y giros
                 </Button>
+                <Button variant="outline" onClick={() => startQuiz('pares16')}>
+                  Pares craneales I–VI
+                </Button>
+                <Button variant="outline" onClick={() => startQuiz('pares712')}>
+                  Pares craneales VII–XII
+                </Button>
+                <Button variant="outline" onClick={() => startQuiz('medula')}>
+                  Médula espinal
+                </Button>
               </div>
               {best !== null && (
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">

@@ -1,6 +1,6 @@
 # 🧠 NeuroAtlas
 
-**Versión 4.0.3** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo: pestaña Estadísticas y analítica de visitantes opcional (Google Analytics 4)**.
+**Versión 4.1.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en 4.1: temas Pares craneales I–VI, VII–XII y Médula espinal en Explorar, con 32 estructuras y 16 preguntas de quiz nuevas** (103 estructuras en total).
 
 Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas de la parte práctica (Unidades 1 y 2)** con un simulador para practicar, un **banco de preguntas para estudio** y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
 
@@ -13,6 +13,9 @@ Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, 
   - **Sistema Límbico** (corte sagital): hipocampo, amígdala, tálamo, hipotálamo, cuerpo calloso, ganglios basales, giro cingulado, fórnix, cuerpos mamilares, núcleo accumbens, septum y más.
   - **Lóbulos Cerebrales** (vista lateral): frontal, parietal, temporal, occipital e ínsula, más cerebelo y tronco encefálico.
   - **Surcos y Giros** (vista lateral + corte medial): Rolando, Silvio, calcarino, parieto-occipital, giros precentral/postcentral, frontales, temporales, supramarginal, angular, lobulillo parietal superior y córtex insular.
+  - **Pares craneales I–VI** (base del encéfalo, nuevo en v4.1): olfatorio, óptico, oculomotor, troclear, trigémino y abducens — con tipo, origen real y aparente, agujero de salida, funciones y alteración clínica de cada uno.
+  - **Pares craneales VII–XII** (base del encéfalo, nuevo en v4.1): facial, vestibulococlear, glosofaríngeo, vago, accesorio e hipogloso — con sus datos clínicos (Parálisis de Bell, Brown-Séquard del vago, desviación de la lengua…).
+  - **Médula espinal** (morfología + corte transversal, nuevo en v4.1): sustancia gris y blanca, surcos y fisuras, protección y meninges, regiones y 31 pares, raíces y plexos, intumescencias y cono medular, vías ascendentes y descendentes, y los síndromes de lesión (transección, Brown-Séquard, central).
 - Clic en cualquier estructura para ver su **función, características, dato clave para repasar y mnemotecnia**.
 
 ### 🩺 Modo Práctico (nuevo · Unidades 1 y 2)

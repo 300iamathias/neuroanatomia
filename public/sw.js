@@ -2,7 +2,7 @@
    Estrategia: red primero; si no hay red, sirve la última copia en caché.
    Al instalar, precarga la portada para que "Abrir app" funcione sin conexión. */
 
-const VERSION = 'neuroatlas-v4.0.3'
+const VERSION = 'neuroatlas-v4.1.0'
 const CORE = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png']
 
 self.addEventListener('install', (event) => {

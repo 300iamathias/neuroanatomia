@@ -324,7 +324,7 @@ export default function Home() {
             🧠 Estudia un poco cada día: tu hipocampo consolida los recuerdos mientras duermes.
           </p>
           <p className="text-xs font-semibold text-fuchsia-300/80">
-            NeuroAtlas v4.0.3 · Tu laboratorio de neuroanatomía
+            NeuroAtlas v4.1.0 · Tu laboratorio de neuroanatomía
           </p>
         </div>
       </footer>

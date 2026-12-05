@@ -5,14 +5,18 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CheckCircle2, ChevronLeft, ChevronRight, HeartPulse, Lightbulb, Route, Sparkles, Target, Zap, Brain } from 'lucide-react'
+import { CheckCircle2, ChevronLeft, ChevronRight, Ear, Eye, HeartPulse, Activity, Lightbulb, Route, Sparkles, Target, Zap, Brain } from 'lucide-react'
 import { TOPICS, getTopic, type Structure, type TopicId } from '@/lib/anatomy-data'
 import { LimbicDiagram, LobesDiagram, SulciGyriDiagram } from '@/components/brain-diagrams'
+import { CranialNervesDiagram, SpinalCordDiagram } from '@/components/new-diagrams'
 
 const TOPIC_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   HeartPulse,
   Brain,
   Route,
+  Eye,
+  Ear,
+  Activity,
 }
 
 function DiagramForTopic({
@@ -26,6 +30,9 @@ function DiagramForTopic({
 }) {
   if (topic === 'limbico') return <LimbicDiagram selectedId={selectedId} onSelect={onSelect} />
   if (topic === 'lobulos') return <LobesDiagram selectedId={selectedId} onSelect={onSelect} />
+  if (topic === 'pares16') return <CranialNervesDiagram selectedId={selectedId} onSelect={onSelect} range="1-6" />
+  if (topic === 'pares712') return <CranialNervesDiagram selectedId={selectedId} onSelect={onSelect} range="7-12" />
+  if (topic === 'medula') return <SpinalCordDiagram selectedId={selectedId} onSelect={onSelect} />
   return <SulciGyriDiagram selectedId={selectedId} onSelect={onSelect} />
 }
 

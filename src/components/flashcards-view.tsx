@@ -43,7 +43,7 @@ export function FlashcardsView({ onStudied }: { onStudied: (id: string) => void 
     <div className="space-y-4">
       {/* Selector de mazo */}
       <div className="flex flex-wrap justify-center gap-2">
-        {(['todos', 'limbico', 'lobulos', 'surcos'] as const).map((id) => {
+        {(['todos', 'limbico', 'lobulos', 'surcos', 'pares16', 'pares712', 'medula'] as const).map((id) => {
           const active = id === deckId
           const label = id === 'todos' ? '🎲 Todos' : getTopic(id).title
           return (

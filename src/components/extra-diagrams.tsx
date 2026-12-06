@@ -135,7 +135,7 @@ function Label({
         fontWeight={700}
         fill={color}
         textAnchor="middle"
-        stroke="#141833"
+        stroke="var(--diag-label-halo)"
         strokeWidth={4}
         strokeLinejoin="round"
         style={{ paintOrder: 'stroke' }}
@@ -152,7 +152,7 @@ function PlainText({
   x,
   y,
   size = 14,
-  fill = '#ffffff',
+  fill = '#1e293b',
   weight = 700,
   hide = false,
 }: {
@@ -173,7 +173,7 @@ function PlainText({
       fontWeight={weight}
       fill={fill}
       textAnchor="middle"
-      stroke="rgba(0,0,0,0.65)"
+      stroke="var(--diag-label-halo)"
       strokeWidth={3}
       strokeLinejoin="round"
       style={{ paintOrder: 'stroke' }}
@@ -185,7 +185,7 @@ function PlainText({
 }
 
 function Backdrop() {
-  return <rect x="0" y="0" width="760" height="560" rx="18" fill="url(#extraGrad)" />
+  return <rect x="0" y="0" width="760" height="560" rx="18" fill="url(#extraGrad)" className="diagram-bg" />
 }
 
 function ExtraDefs() {
@@ -193,8 +193,8 @@ function ExtraDefs() {
     <defs>
       {/* fondo del diagrama integrado en la noche índiga de la web (antes gris casi negro) */}
       <radialGradient id="extraGrad" cx="50%" cy="35%" r="85%">
-        <stop offset="0%" stopColor="#2b2f5c" />
-        <stop offset="100%" stopColor="#1a1d40" />
+        <stop offset="0%" stopColor="var(--diagram-bg-top)" />
+        <stop offset="100%" stopColor="var(--diagram-bg-bottom)" />
       </radialGradient>
       <clipPath id="extraCerebrum">
         <ellipse cx="378" cy="248" rx="282" ry="172" transform="rotate(-8 378 248)" />
@@ -333,7 +333,7 @@ export function MeningesDiagram({ selectedId, onSelect, practiceMode }: ExtraDia
 
       {/* seno sagital superior (decorativo) */}
       <rect x="330" y="130" width="100" height="66" rx="16" fill="#8b1d3f" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" />
-      <PlainText text="Seno sagital superior" x={380} y={190} size={10} fill="#fecdd3" hide={practiceMode} />
+      <PlainText text="Seno sagital superior" x={380} y={190} size={10} fill="var(--diag-label)" hide={practiceMode} />
 
       {/* granulaciones aracnoideas */}
       <Region id="granulaciones" name="Granulaciones aracnoideas" active={selectedId === 'granulaciones'} onSelect={onSelect}>
@@ -360,7 +360,7 @@ export function MeningesDiagram({ selectedId, onSelect, practiceMode }: ExtraDia
         <line x1="110" y1="220" x2="170" y2="290" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
         <line x1="250" y1="218" x2="300" y2="290" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
         <line x1="480" y1="220" x2="540" y2="290" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-        <PlainText text="LCR · líquido cefalorraquídeo" x={560} y={250} size={11} fill="#a7f3d0" hide={practiceMode} />
+        <PlainText text="LCR · líquido cefalorraquídeo" x={560} y={250} size={11} fill="var(--diag-label)" hide={practiceMode} />
       </g>
 
       {/* piamadre */}
@@ -391,10 +391,10 @@ export function MeningesDiagram({ selectedId, onSelect, practiceMode }: ExtraDia
       <PlainText text="Córtex cerebral (giros y surcos)" x={380} y={430} size={13} fill="rgba(255,255,255,0.6)" hide={practiceMode} />
 
       {/* etiquetas laterales */}
-      <Label text="Duramadre" x={110} y={163} tx={110} ty={163} color="#fdba74" hide={practiceMode} />
+      <Label text="Duramadre" x={110} y={163} tx={110} ty={163} color="var(--diag-label)" hide={practiceMode} />
       <Label text="Aracnoides" x={110} y={210} tx={110} ty={210} color="#67e8f9" hide={practiceMode} />
       <Label text="Espacio subaracnoideo" x={110} y={258} tx={110} ty={258} color="#6ee7b7" hide={practiceMode} />
-      <Label text="Piamadre" x={110} y={299} tx={110} ty={299} color="#fda4af" hide={practiceMode} />
+      <Label text="Piamadre" x={110} y={299} tx={110} ty={299} color="#be123c" hide={practiceMode} />
       <Label text="Granulaciones aracnoideas" x={380} y={158} tx={215} ty={132} color="#fde047" small hide={practiceMode} />
     </svg>
   )
@@ -440,7 +440,7 @@ export function PlanosDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagr
           <path d="M 300 258 L 300 296" />
         </g>
       </Region>
-      <PlainText text="Anterior" x={105} y={140} size={12} fill="#fda4af" hide={practiceMode} />
+      <PlainText text="Anterior" x={105} y={140} size={12} fill="var(--diag-label)" hide={practiceMode} />
       <PlainText text="Posterior" x={468} y={128} size={12} hide={practiceMode} />
       <PlainText text="Superior" x={345} y={38} size={12} hide={practiceMode} />
       <PlainText text="Inferior" x={345} y={312} size={12} hide={practiceMode} />
@@ -535,10 +535,10 @@ export function AreasDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagra
 
       {/* etiquetas */}
       <Label text="Prefrontal" x={165} y={190} tx={140} ty={92} color="#d8b4fe" hide={practiceMode} />
-      <Label text="Motora (4)" x={464} y={130} tx={430} ty={70} color="#fca5a5" hide={practiceMode} />
-      <Label text="Somatosensorial (3-1-2)" x={497} y={150} tx={600} ty={82} color="#fcd34d" small hide={practiceMode} />
-      <Label text="Broca" x={262} y={375} tx={215} ty={452} color="#f9a8d4" hide={practiceMode} />
-      <Label text="Auditiva (41-42)" x={390} y={400} tx={330} ty={478} color="#fdba74" small hide={practiceMode} />
+      <Label text="Motora (4)" x={464} y={130} tx={430} ty={70} color="var(--diag-label)" hide={practiceMode} />
+      <Label text="Somatosensorial (3-1-2)" x={497} y={150} tx={600} ty={82} color="var(--diag-label)" small hide={practiceMode} />
+      <Label text="Broca" x={262} y={375} tx={215} ty={452} color="var(--diag-label)" hide={practiceMode} />
+      <Label text="Auditiva (41-42)" x={390} y={400} tx={330} ty={478} color="var(--diag-label)" small hide={practiceMode} />
       <Label text="Wernicke" x={472} y={385} tx={480} ty={478} color="#f0abfc" hide={practiceMode} />
       <Label text="Visual (17)" x={622} y={255} tx={665} ty={180} color="#6ee7b7" hide={practiceMode} />
     </svg>
@@ -597,18 +597,18 @@ export function VentriculosDiagram({ selectedId, onSelect, practiceMode }: Extra
           <path d="M 450 482 L 450 522" markerEnd="url(#extraArrow)" />
           <path d="M 404 440 L 342 470" markerEnd="url(#extraArrow)" />
         </g>
-        <text x="285" y="502" fontSize="12.5" fontWeight={700} fill="#fda4af" textAnchor="middle" stroke="#141833" strokeWidth={3} strokeLinejoin="round" style={{ paintOrder: 'stroke' }}>
+        <text x="285" y="502" fontSize="12.5" fontWeight={700} fill="#b04848" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth={3} strokeLinejoin="round" style={{ paintOrder: 'stroke' }}>
           LCR → espacio subaracnoideo
         </text>
       </Region>
 
       {/* etiquetas */}
       <Label text="Ventrículos laterales (I y II)" x={235} y={118} tx={200} ty={82} color="#67e8f9" hide={practiceMode} />
-      <Label text="Plexos coroides" x={310} y={132} tx={350} ty={98} color="#fda4af" small hide={practiceMode} />
-      <Label text="Agujero de Monro" x={422} y={212} tx={350} ty={235} color="#a7f3d0" small hide={practiceMode} />
+      <Label text="Plexos coroides" x={310} y={132} tx={350} ty={98} color="#be123c" small hide={practiceMode} />
+      <Label text="Agujero de Monro" x={422} y={212} tx={350} ty={235} color="var(--diag-label)" small hide={practiceMode} />
       <Label text="Ventrículo III" x={464} y={265} tx={560} ty={262} color="#6ee7b7" hide={practiceMode} />
-      <Label text="Acueducto de Silvio" x={454} y={350} tx={565} ty={348} color="#fcd34d" hide={practiceMode} />
-      <Label text="Ventrículo IV" x={470} y={442} tx={565} ty={448} color="#c4b5fd" hide={practiceMode} />
+      <Label text="Acueducto de Silvio" x={454} y={350} tx={565} ty={348} color="var(--diag-label)" hide={practiceMode} />
+      <Label text="Ventrículo IV" x={470} y={442} tx={565} ty={448} color="var(--diag-label)" hide={practiceMode} />
     </svg>
   )
 }
@@ -686,23 +686,23 @@ export function TalloDiagram({ selectedId, onSelect, practiceMode }: ExtraDiagra
           <line x1="350" y1="382" x2="298" y2="384" />
           <line x1="362" y1="432" x2="302" y2="440" />
         </g>
-        <g fill="#67e8f9">
+        <g fill="var(--diag-label)">
           <circle cx="298" cy="150" r="4" />
           <circle cx="288" cy="248" r="4" />
           <circle cx="288" cy="304" r="4" />
           <circle cx="298" cy="384" r="4" />
           <circle cx="302" cy="440" r="4" />
         </g>
-        <PlainText text="III-IV" x={272} y={144} size={10.5} fill="#67e8f9" hide={practiceMode} />
-        <PlainText text="V" x={266} y={242} size={10.5} fill="#67e8f9" hide={practiceMode} />
-        <PlainText text="VII-VIII" x={262} y={318} size={10.5} fill="#67e8f9" hide={practiceMode} />
-        <PlainText text="IX-X" x={270} y={370} size={10.5} fill="#67e8f9" hide={practiceMode} />
-        <PlainText text="XII" x={274} y={456} size={10.5} fill="#67e8f9" hide={practiceMode} />
+        <PlainText text="III-IV" x={272} y={144} size={10.5} fill="var(--diag-label)" hide={practiceMode} />
+        <PlainText text="V" x={266} y={242} size={10.5} fill="var(--diag-label)" hide={practiceMode} />
+        <PlainText text="VII-VIII" x={262} y={318} size={10.5} fill="var(--diag-label)" hide={practiceMode} />
+        <PlainText text="IX-X" x={270} y={370} size={10.5} fill="var(--diag-label)" hide={practiceMode} />
+        <PlainText text="XII" x={274} y={456} size={10.5} fill="var(--diag-label)" hide={practiceMode} />
       </Region>
 
       {/* etiquetas de los pisos */}
-      <Label text="Mesencéfalo" x={416} y={175} tx={482} ty={148} color="#fca5a5" hide={practiceMode} />
-      <Label text="Protuberancia" x={432} y={288} tx={510} ty={230} color="#fcd34d" hide={practiceMode} />
+      <Label text="Mesencéfalo" x={416} y={175} tx={482} ty={148} color="var(--diag-label)" hide={practiceMode} />
+      <Label text="Protuberancia" x={432} y={288} tx={510} ty={230} color="var(--diag-label)" hide={practiceMode} />
       <Label text="Bulbo raquídeo" x={438} y={415} tx={505} ty={432} color="#6ee7b7" hide={practiceMode} />
       <Label text="Formación reticular (SARA)" x={405} y={330} tx={255} ty={345} color="#f0abfc" small hide={practiceMode} />
     </svg>

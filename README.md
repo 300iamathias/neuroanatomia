@@ -1,6 +1,6 @@
 # 🧠 NeuroAtlas
 
-**Versión 7.1.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en v7: rediseño profesional de los diagramas de pares craneales (base del encéfalo) y médula espinal — ilustración con gradientes, cordones nerviosos reales y cerebelo con folias — los dos temas de pares craneales se unen en UNA sola tarjeta con subselector I–VI / VII–XII (también en Quiz y Tarjetas: un solo botón I–XII), y **v7.1: menú lateral fija tipo dashboard profesional** (grupos Estudio/Práctica/Análisis, colapsable, mini-perfil de nivel; en móvil, menú deslizable + barra inferior estilo app nativa, perfecto para la PWA instalada).
+**Versión 7.2.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en v7: rediseño profesional de los diagramas de pares craneales (base del encéfalo) y médula espinal — ilustración con gradientes, cordones nerviosos reales y cerebelo con folias — los dos temas de pares craneales se unen en UNA sola tarjeta con subselector I–VI / VII–XII (también en Quiz y Tarjetas: un solo botón I–XII), y **v7.1: menú lateral fija tipo dashboard profesional** (grupos Estudio/Práctica/Análisis, colapsable, mini-perfil de nivel; en móvil, menú deslizable + barra inferior estilo app nativa, perfecto para la PWA instalada).
 
 Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas de la parte práctica (Unidades 1 y 2)** con un simulador para practicar, un **banco de preguntas para estudio** y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
 
@@ -10,6 +10,14 @@ Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, 
 
 - **Escritorio**: sidebar fija a la izquierda con los modos agrupados en **Estudio** (Explorar, Tarjetas, Banco de preguntas), **Práctica** (Quiz, Práctico) y **Análisis** (Estadísticas). El ítem activo lleva su color de acento y barra lateral; abajo vive el mini-perfil con nivel, XP, racha, logros y progreso del atlas. Se colapsa a un rail de iconos con el botón del header.
 - **Móvil / PWA**: topbar compacta con hamburguesa que abre un drawer con todo el menú + barra inferior de 5 pestañas estilo app nativa (Explorar, Tarjetas, Quiz, Práctico, Más), con safe-areas respetadas para la PWA instalada.
+
+## 🎨 Identidad visual v7.2 «Calma»
+
+- **Tema claro por defecto** (blanco cálido `#FAFBFC` + secciones `#F1F5F9`) con **interruptor claro/oscuro** persistente (oscuro azul grisáceo `#1B2433`, nunca negro).
+- **Design tokens centralizados** en `src/app/globals.css`: cambia TODOS los colores de la app editando un solo bloque (`--primary`, `--success`, `--warning`, `--lavender`, `--destructive`, `--topic-*`…).
+- **Psicología del color**: azul sereno `#4F8EF7` (confianza), verde menta `#34C79A` (progreso), ámbar `#FFB340` solo en detalles (racha/XP/logros), coral suave `#F27C7C` para errores («aprende de esto»), tarjetas de tema en pastel (rosa/azul/lavanda/menta/durazno).
+- **Pantalla de bienvenida**: saludo amable, botón grande **«Continuar donde quedaste»** (recuerda tu última vista) y **meta diaria** (3 de 5 estructuras → configurable en `DAILY_GOAL`).
+- **Plus Jakarta Sans**, esquinas 16–24px, sombras suaves, transiciones 150–250ms, foco visible por teclado, áreas táctiles ≥44px y diagramas que se adaptan a ambos temas.
 
 ## ✨ Funcionalidades
 

@@ -144,8 +144,8 @@ export function CranialNervesDiagram({ selectedId, onSelect, range }: DiagramPro
     <svg viewBox="0 0 760 560" className="h-auto w-full select-none" role="img" aria-label="Base del encéfalo, vista inferior, con los doce pares craneales">
       <defs>
         <radialGradient id="bgGrad" cx="50%" cy="42%" r="75%">
-          <stop offset="0%" stopColor="#2b2f5c" />
-          <stop offset="100%" stopColor="#1a1d40" />
+          <stop offset="0%" stopColor="var(--diagram-bg-top)" />
+          <stop offset="100%" stopColor="var(--diagram-bg-bottom)" />
         </radialGradient>
         <linearGradient id="cortexFrontal" x1="0%" y1="0%" x2="70%" y2="100%">
           <stop offset="0%" stopColor="#e6d5c1" />
@@ -202,7 +202,7 @@ export function CranialNervesDiagram({ selectedId, onSelect, range }: DiagramPro
           <stop offset="100%" stopColor="#7c4fd0" />
         </linearGradient>
       </defs>
-      <rect x={0} y={0} width={760} height={560} rx={18} fill="url(#bgGrad)" />
+      <rect x={0} y={0} width={760} height={560} rx={18} fill="url(#bgGrad)" className="diagram-bg" />
 
       {/* fisura interhemisférica */}
       <path d="M 380 40 C 378 96, 378 152, 380 212 L 374 212 L 374 40 Z" fill="rgba(20,22,48,0.85)" />
@@ -365,22 +365,22 @@ export function CranialNervesDiagram({ selectedId, onSelect, range }: DiagramPro
 
       {/* ── Etiquetas anatómicas con línea guía ── */}
       <g pointerEvents="none" fontFamily="ui-sans-serif, system-ui, sans-serif">
-        <line x1="380" y1="52" x2="380" y2="70" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="380" y="46" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Lóbulos frontales (orbitarios)</text>
-        <line x1="92" y1="196" x2="126" y2="226" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="92" y="196" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Lóbulo temporal</text>
-        <line x1="668" y1="196" x2="634" y2="226" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="668" y="196" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Lóbulo temporal</text>
-        <line x1="512" y1="210" x2="398" y2="222" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="512" y="210" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Quiasma óptico</text>
-        <line x1="534" y1="250" x2="444" y2="252" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="534" y="250" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Mesencéfalo</text>
-        <line x1="544" y1="344" x2="484" y2="350" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="544" y="344" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Protuberancia</text>
-        <line x1="380" y1="528" x2="380" y2="482" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="380" y="528" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Bulbo raquídeo</text>
-        <line x1="152" y1="550" x2="196" y2="528" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="152" y="550" fill="#ffffff" fontWeight="700" fontSize="12" textAnchor="middle" stroke="#141833" strokeWidth="3" paintOrder="stroke">Cerebelo</text>
+        <line x1="380" y1="52" x2="380" y2="70" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="380" y="46" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Lóbulos frontales (orbitarios)</text>
+        <line x1="92" y1="196" x2="126" y2="226" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="92" y="196" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Lóbulo temporal</text>
+        <line x1="668" y1="196" x2="634" y2="226" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="668" y="196" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Lóbulo temporal</text>
+        <line x1="512" y1="210" x2="398" y2="222" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="512" y="210" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Quiasma óptico</text>
+        <line x1="534" y1="250" x2="444" y2="252" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="534" y="250" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Mesencéfalo</text>
+        <line x1="544" y1="344" x2="484" y2="350" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="544" y="344" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Protuberancia</text>
+        <line x1="380" y1="528" x2="380" y2="482" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="380" y="528" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Bulbo raquídeo</text>
+        <line x1="152" y1="550" x2="196" y2="528" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="152" y="550" fill="#1e293b" fontWeight="700" fontSize="12" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth="3" paintOrder="stroke">Cerebelo</text>
       </g>
     </svg>
   )
@@ -408,15 +408,15 @@ const DESC_PATHS = [
   'M 441.7 282.8 C 443.7 287.0 447.9 300.3 453.4 308.0 C 459.0 315.7 466.6 323.2 475.1 329.3 C 483.6 335.4 493.9 340.7 504.6 344.6 C 515.2 348.4 533.3 351.1 539.0 352.4',
 ]
 
-const labelStyle: React.CSSProperties = { paintOrder: 'stroke', stroke: '#141833', strokeWidth: 3 }
+const labelStyle: React.CSSProperties = { paintOrder: 'stroke', stroke: 'var(--diag-label-halo)', strokeWidth: 3 }
 
 export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
   return (
     <svg viewBox="0 0 760 560" className="h-auto w-full select-none" role="img" aria-label="Diagrama anatómico interactivo de la médula espinal: vista anterior con segmentos, corte transversal y síndromes de lesión">
       <defs>
         <radialGradient id="spBgGrad" cx="50%" cy="42%" r="75%">
-          <stop offset="0%" stopColor="#2b2f5c" />
-          <stop offset="100%" stopColor="#1a1d40" />
+          <stop offset="0%" stopColor="var(--diagram-bg-top)" />
+          <stop offset="100%" stopColor="var(--diagram-bg-bottom)" />
         </radialGradient>
         <linearGradient id="cordGrad" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#d9c2bb" />
@@ -451,7 +451,7 @@ export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
         </linearGradient>
       </defs>
 
-      <rect x="0" y="0" width="760" height="560" fill="url(#spBgGrad)" />
+      <rect x="0" y="0" width="760" height="560" fill="url(#spBgGrad)" className="diagram-bg" />
 
       {/* arcos vertebrales decorativos (fondo, no interactivo) */}
       <g fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="5">
@@ -470,14 +470,14 @@ export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
         <path d="M 96 382 Q 150 368 204 382" />
       </g>
 
-      <text x="185" y="500" fill="rgba(255,255,255,0.55)" fontSize="10.5" fontWeight="700" letterSpacing="3" textAnchor="middle" fontFamily="ui-sans-serif, system-ui, sans-serif">VISTA ANTERIOR</text>
+      <text x="185" y="500" fill="#64748b" fontSize="10.5" fontWeight="700" letterSpacing="3" textAnchor="middle" fontFamily="ui-sans-serif, system-ui, sans-serif">VISTA ANTERIOR</text>
 
       {/* 5. Protección de la médula: saco dural (clic en arco superior) */}
       <Region id="med-proteccion" name="Protección de la médula" active={selectedId === 'med-proteccion'} onSelect={onSelect}>
         <path d={DURA_PATH} fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeDasharray="6 4" />
         <path d="M 124 104 Q 121 58 150 54 Q 179 58 176 104" fill="none" stroke="transparent" strokeWidth="18" />
-        <text x="46" y="70" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Saco dural</text>
-        <line x1="98" y1="74" x2="122" y2="82" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="46" y="70" fill="#475569" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Saco dural</text>
+        <line x1="98" y1="74" x2="122" y2="82" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="2 2" />
       </Region>
 
       {/* 9. Intumescencias y cono medular: silueta medular */}
@@ -495,16 +495,16 @@ export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
           <path d="M 145 383 Q 148 426 150 472" />
           <path d="M 153 376 Q 174 420 186 466" />
         </g>
-        <line x1="166" y1="118" x2="212" y2="118" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="216" y="121" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Intumescencia cervical</text>
-        <line x1="169" y1="296" x2="212" y2="296" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="216" y="299" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Intumescencia lumbosacra</text>
-        <line x1="156" y1="412" x2="212" y2="404" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="216" y="407" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Cono medular</text>
-        <line x1="168" y1="443" x2="212" y2="440" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="216" y="443" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Cauda equina</text>
-        <line x1="152" y1="478" x2="212" y2="478" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="216" y="481" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Filum terminal</text>
+        <line x1="166" y1="118" x2="212" y2="118" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="216" y="121" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Intumescencia cervical</text>
+        <line x1="169" y1="296" x2="212" y2="296" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="216" y="299" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Intumescencia lumbosacra</text>
+        <line x1="156" y1="412" x2="212" y2="404" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="216" y="407" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Cono medular</text>
+        <line x1="168" y1="443" x2="212" y2="440" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="216" y="443" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Cauda equina</text>
+        <line x1="152" y1="478" x2="212" y2="478" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="216" y="481" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Filum terminal</text>
       </Region>
 
       {/* 7. Nervio espinal y raíces */}
@@ -615,9 +615,9 @@ export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
           <path d="M 640 226 Q 622 192 590 170" /><path d="M 652 264 Q 648 224 630 194" /><path d="M 646 306 Q 652 274 650 238" />
           <path d="M 628 346 Q 644 312 650 278" /><path d="M 500 378 Q 480 356 472 336" /><path d="M 610 378 Q 630 356 638 336" />
         </g>
-        <line x1="618" y1="342" x2="646" y2="372" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="742" y="386" textAnchor="end" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Sustancia blanca</text>
-        <text x="742" y="399" textAnchor="end" fill="rgba(255,255,255,0.75)" fontSize="9.5" fontWeight="600" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>(funículos)</text>
+        <line x1="618" y1="342" x2="646" y2="372" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="742" y="386" textAnchor="end" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Sustancia blanca</text>
+        <text x="742" y="399" textAnchor="end" fill="#475569" fontSize="9.5" fontWeight="600" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>(funículos)</text>
       </Region>
 
       {/* 2. Sustancia gris: mariposa con volumen */}
@@ -628,8 +628,8 @@ export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
         <circle cx="555" cy="268" r="6" fill="none" stroke="#5eead4" strokeWidth="1" opacity="0.6" />
         <text x="446" y="248" fill="rgba(255,255,255,0.7)" fontSize="8.5" fontWeight="600" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>asta lateral (T1-L2)</text>
         <line x1="524" y1="246" x2="546" y2="250" stroke="rgba(255,255,255,0.4)" strokeWidth="0.8" strokeDasharray="2 2" />
-        <line x1="530" y1="230" x2="460" y2="196" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="404" y="196" fill="#ffffff" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Sustancia gris</text>
+        <line x1="530" y1="230" x2="460" y2="196" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="404" y="196" fill="#1e293b" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Sustancia gris</text>
       </Region>
 
       {/* 4. Surcos y fisuras de la superficie */}
@@ -637,9 +637,9 @@ export function SpinalCordDiagram({ selectedId, onSelect }: DiagramProps) {
         <path d="M 549 380 L 555 352 L 561 380 Z" fill="#e6edf7" stroke="#5f7ba3" strokeWidth="1" />
         <line x1="555" y1="352" x2="555" y2="388" stroke="#7d94b5" strokeWidth="1.4" />
         <line x1="555" y1="151" x2="555" y2="204" stroke="#7d94b5" strokeWidth="1.4" />
-        <line x1="555" y1="390" x2="555" y2="414" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="555" y1="390" x2="555" y2="414" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
         <text x="555" y="428" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Fisura mediana anterior</text>
-        <line x1="555" y1="149" x2="555" y2="122" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="555" y1="149" x2="555" y2="122" stroke="rgba(71,85,105,0.5)" strokeWidth="1" strokeDasharray="3 3" />
         <text x="555" y="112" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" style={labelStyle}>Surco medio posterior</text>
       </Region>
 

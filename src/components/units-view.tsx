@@ -98,7 +98,7 @@ function DetailPanel({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-xl font-bold leading-tight text-foreground sm:text-2xl">{structure.name}</h3>
-              {studied && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" aria-label="Ya estudiada" />}
+              {studied && <CheckCircle2 className="h-5 w-5 shrink-0 text-success" aria-label="Ya estudiada" />}
             </div>
             <p className="mt-0.5 text-xs italic text-muted-foreground sm:text-sm">{structure.latin}</p>
           </div>
@@ -110,7 +110,7 @@ function DetailPanel({
         <div className="nice-scrollbar mt-3 max-h-[46vh] flex-1 overflow-y-auto pr-2 lg:max-h-[52vh]">
           <div className="space-y-4 pb-2">
             <section aria-label="Función principal">
-              <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-amber-500">
+              <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-warning-foreground">
                 <Zap className="h-4 w-4" /> Función principal
               </h4>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/90 sm:text-[15px]">{structure.func}</p>
@@ -118,9 +118,9 @@ function DetailPanel({
 
             <section
               aria-label="Límites y relaciones anatómicas"
-              className="rounded-xl border border-violet-500/40 bg-violet-500/10 p-3.5"
+              className="rounded-xl border border-lavender/40 bg-lavender-soft p-3.5"
             >
-              <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-violet-300">
+              <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-lavender-foreground">
                 <Ruler className="h-4 w-4" /> Límites y relaciones
               </h4>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.limits}</p>
@@ -140,13 +140,13 @@ function DetailPanel({
               </ul>
             </section>
 
-            <section aria-label="Dato clave" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5">
-              <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-amber-500">
+            <section aria-label="Dato clave" className="rounded-xl border border-warning/35 bg-warning-soft p-3.5">
+              <h4 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-warning-foreground">
                 <Lightbulb className="h-4 w-4" /> Dato clave
               </h4>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{structure.keyFact}</p>
               {structure.mnemonic && (
-                <p className="mt-2 rounded-lg bg-amber-500/15 px-3 py-2 text-sm font-medium text-amber-200/95">
+                <p className="mt-2 rounded-lg bg-warning-soft px-3 py-2 text-sm font-medium text-warning-foreground">
                   💡 {structure.mnemonic}
                 </p>
               )}
@@ -211,14 +211,14 @@ function StudyMode({
               aria-pressed={active}
               className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 ${
                 active
-                  ? 'border-amber-500/70 bg-amber-500/10 shadow-[0_0_24px_rgba(245,158,11,0.15)]'
-                  : 'border-border bg-card/60 hover:border-amber-500/40 hover:bg-card'
+                  ? 'border-amber-500/70 bg-warning-soft shadow-soft'
+                  : 'border-border bg-card hover:border-amber-500/40 hover:bg-card'
               }`}
             >
               <div className="flex items-center gap-3">
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                    active ? 'bg-amber-500 text-white' : 'bg-muted text-muted-foreground group-hover:text-amber-400'
+                    active ? 'bg-warning text-white' : 'bg-muted text-muted-foreground group-hover:text-warning-foreground'
                   }`}
                 >
                   <Icon className="h-5 w-5" />
@@ -248,7 +248,7 @@ function StudyMode({
 
       {/* diagrama + panel */}
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-5">
-        <Card className="overflow-hidden border-border bg-card/70 lg:col-span-3">
+        <Card className="overflow-hidden border-border bg-card lg:col-span-3">
           <CardContent className="p-3 sm:p-4">
             <Diagram key={topicId} selectedId={selectedId} onSelect={select} />
           </CardContent>
@@ -256,7 +256,7 @@ function StudyMode({
 
         <div className="lg:col-span-2">
           {structure ? (
-            <Card className="border-border bg-card/70">
+            <Card className="border-border bg-card">
               <CardContent className="p-4 sm:p-5">
                 <DetailPanel
                   structure={structure}
@@ -269,10 +269,10 @@ function StudyMode({
               </CardContent>
             </Card>
           ) : (
-            <Card className="border-dashed border-border bg-card/40">
+            <Card className="border-dashed border-border bg-card/60">
               <CardContent className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 p-6 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-500/15">
-                  <Target className="h-7 w-7 text-amber-400" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-warning-soft">
+                  <Target className="h-7 w-7 text-warning-foreground" />
                 </div>
                 <p className="text-base font-semibold text-foreground">Toca una estructura del diagrama</p>
                 <p className="max-w-[280px] text-sm text-muted-foreground">
@@ -301,8 +301,8 @@ function StudyMode({
                 aria-pressed={active}
                 className={`group flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                   active
-                    ? 'border-white/60 bg-white/10 text-white shadow-[0_0_14px_rgba(255,255,255,0.15)]'
-                    : 'border-border bg-card/60 text-foreground/80 hover:border-white/30 hover:bg-card'
+                    ? 'border-white/60 bg-section text-white shadow-soft'
+                    : 'border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-card'
                 }`}
               >
                 <span
@@ -310,7 +310,7 @@ function StudyMode({
                   style={{ backgroundColor: s.color }}
                 />
                 <span className={done && !active ? 'line-through opacity-60' : ''}>{s.name}</span>
-                {done && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />}
+                {done && <CheckCircle2 className="h-3.5 w-3.5 text-success" />}
               </button>
             )
           })}
@@ -437,10 +437,10 @@ function PracticalMode() {
   }
 
   const gradeMessage = (score: number) => {
-    if (score >= 14) return { text: '¡Nivel 3 puro! Dominas el tema por completo. 🌟', color: 'text-emerald-400' }
-    if (score >= 11) return { text: '¡Muy bien! Solo pule límites y relaciones de algunas estructuras. 💪', color: 'text-amber-400' }
+    if (score >= 14) return { text: '¡Nivel 3 puro! Dominas el tema por completo. 🌟', color: 'text-success' }
+    if (score >= 11) return { text: '¡Muy bien! Solo pule límites y relaciones de algunas estructuras. 💪', color: 'text-warning-foreground' }
     if (score >= 7) return { text: 'Vas por buen camino: repasa las que te fallaron en el modo Estudiar. 📖', color: 'text-orange-400' }
-    return { text: 'Tranquilo/a: el simulador es para aprender. Dale otra vuelta al diagrama y reintenta. 🧠', color: 'text-rose-400' }
+    return { text: 'Tranquilo/a: el simulador es para aprender. Dale otra vuelta al diagrama y reintenta. 🧠', color: 'text-destructive-foreground' }
   }
 
   return (
@@ -448,10 +448,10 @@ function PracticalMode() {
       {/* ─── CONFIGURACIÓN ─── */}
       {phase === 'setup' && (
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-          <Card className="border-amber-500/30 bg-card/70">
+          <Card className="border-warning/40 bg-card">
             <CardContent className="flex flex-col items-center gap-4 p-6 text-center sm:p-7">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/15">
-                <Stethoscope className="h-9 w-9 text-amber-400" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-warning-soft">
+                <Stethoscope className="h-9 w-9 text-warning-foreground" />
               </div>
               <div>
                 <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador de práctica</h3>
@@ -468,16 +468,16 @@ function PracticalMode() {
                   <ListChecks className="h-4 w-4" /> Cómo puntuar cada estructura
                 </p>
                 {LEVELS.map((r) => (
-                  <div key={r.pts} className="flex items-start gap-3 rounded-xl border border-border bg-card/60 px-3.5 py-2.5 text-left">
+                  <div key={r.pts} className="flex items-start gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 text-left">
                     <span
                       className={`mt-0.5 flex h-8 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-extrabold ${
                         r.pts === 3
-                          ? 'bg-emerald-500/20 text-emerald-400'
+                          ? 'bg-emerald-500/20 text-success'
                           : r.pts === 2
-                            ? 'bg-amber-500/20 text-amber-400'
+                            ? 'bg-warning/20 text-warning-foreground'
                             : r.pts === 1
                               ? 'bg-orange-500/20 text-orange-400'
-                              : 'bg-rose-500/20 text-rose-400'
+                              : 'bg-rose-500/20 text-destructive-foreground'
                       }`}
                     >
                       {r.pts.toFixed(1)}
@@ -498,8 +498,8 @@ function PracticalMode() {
                     aria-pressed={choice === 'mezcla'}
                     className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                       choice === 'mezcla'
-                        ? 'border-amber-400/70 bg-amber-500/15 text-amber-200'
-                        : 'border-border bg-card/60 text-foreground/80 hover:border-amber-400/40'
+                        ? 'border-amber-400/70 bg-warning-soft text-amber-200'
+                        : 'border-border bg-card text-foreground/80 hover:border-warning/50'
                     }`}
                   >
                     <Shuffle className="h-3.5 w-3.5" /> Mezcla aleatoria
@@ -511,8 +511,8 @@ function PracticalMode() {
                       aria-pressed={choice === t.id}
                       className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                         choice === t.id
-                          ? 'border-amber-400/70 bg-amber-500/15 text-amber-200'
-                          : 'border-border bg-card/60 text-foreground/80 hover:border-amber-400/40'
+                          ? 'border-amber-400/70 bg-warning-soft text-amber-200'
+                          : 'border-border bg-card text-foreground/80 hover:border-warning/50'
                       }`}
                     >
                       {t.title}
@@ -521,12 +521,12 @@ function PracticalMode() {
                 </div>
               </div>
 
-              <Button onClick={start} size="lg" className="bg-amber-500 text-black hover:bg-amber-400">
+              <Button onClick={start} size="lg" className="bg-warning text-black hover:bg-amber-400">
                 <Play className="h-5 w-5" /> Iniciar práctica (15 min)
               </Button>
 
               {best !== null && (
-                <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-warning-foreground">
                   <Medal className="h-4 w-4" /> Tu mejor práctica: {best}/15
                 </p>
               )}
@@ -539,10 +539,10 @@ function PracticalMode() {
       {phase === 'run' && current && currentPin && (
         <div className="space-y-4">
           {/* barra superior: cronómetro + progreso + puntaje + salir */}
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card/70 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3">
             <div
               className={`flex items-center gap-2 rounded-xl px-3 py-1.5 font-mono text-lg font-extrabold tabular-nums ${
-                secondsLeft <= 120 ? 'animate-pulse bg-rose-500/20 text-rose-300' : 'bg-white/5 text-foreground'
+                secondsLeft <= 120 ? 'animate-pulse bg-rose-500/20 text-destructive-foreground' : 'bg-section text-foreground'
               }`}
               aria-label={`Tiempo restante ${fmtTime(secondsLeft)}`}
             >
@@ -569,14 +569,14 @@ function PracticalMode() {
           </div>
 
           {secondsLeft === 0 && (
-            <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-center text-sm font-bold text-rose-300">
+            <p className="rounded-xl border border-rose-500/40 bg-destructive-soft px-4 py-2.5 text-center text-sm font-bold text-destructive-foreground">
               ⏰ ¡Se acabaron los 15 minutos! Termina de puntuar tus respuestas para ver tu resultado.
             </p>
           )}
 
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-5">
             {/* imagen proyectada con pines */}
-            <Card className="overflow-hidden border-border bg-card/70 lg:col-span-3">
+            <Card className="overflow-hidden border-border bg-card lg:col-span-3">
               <CardContent className="p-3 sm:p-4">
                 <div className="relative">
                   {(() => {
@@ -621,12 +621,12 @@ function PracticalMode() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Card className="border-border bg-card/70">
+                  <Card className="border-border bg-card">
                     <CardContent className="p-4 sm:p-5">
                       {!revealed ? (
                         <div className="space-y-3">
                           <div className="flex items-center gap-2">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-base font-extrabold text-amber-300">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-warning/20 text-base font-extrabold text-warning-foreground">
                               {idx + 1}
                             </span>
                             <h3 className="text-lg font-bold text-foreground">¿Qué estructura señala el pin {idx + 1}?</h3>
@@ -650,7 +650,7 @@ function PracticalMode() {
                               autoFocus
                               className="bg-background/60"
                             />
-                            <Button type="submit" disabled={typed.trim().length < 2} className="shrink-0 bg-amber-500 text-black hover:bg-amber-400">
+                            <Button type="submit" disabled={typed.trim().length < 2} className="shrink-0 bg-warning text-black hover:bg-amber-400">
                               Revelar
                             </Button>
                           </form>
@@ -658,12 +658,12 @@ function PracticalMode() {
                       ) : (
                         <div className="space-y-3">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-base font-extrabold text-amber-300">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-warning/20 text-base font-extrabold text-warning-foreground">
                               {idx + 1}
                             </span>
                             <h3 className="text-lg font-bold text-foreground">{current.name}</h3>
                             <Badge
-                              className={`border-0 ${matches ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`}
+                              className={`border-0 ${matches ? 'bg-emerald-500/20 text-success-foreground' : 'bg-rose-500/20 text-destructive-foreground'}`}
                             >
                               {matches ? '✅ ¡Coincide!' : '❌ No coincide'}
                             </Badge>
@@ -673,12 +673,12 @@ function PracticalMode() {
                             Tu respuesta: <strong className="text-foreground">{typed.trim()}</strong>
                           </p>
 
-                          <div className="rounded-xl border border-violet-500/40 bg-violet-500/10 p-3">
-                            <p className="text-xs font-bold uppercase tracking-wide text-violet-300">Límites y relaciones</p>
+                          <div className="rounded-xl border border-lavender/40 bg-lavender-soft p-3">
+                            <p className="text-xs font-bold uppercase tracking-wide text-lavender-foreground">Límites y relaciones</p>
                             <p className="mt-1 text-sm leading-relaxed text-foreground/90">{current.limits}</p>
                           </div>
-                          <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3">
-                            <p className="text-xs font-bold uppercase tracking-wide text-amber-400">Función / descripción</p>
+                          <div className="rounded-xl border border-warning/35 bg-warning-soft p-3">
+                            <p className="text-xs font-bold uppercase tracking-wide text-warning-foreground">Función / descripción</p>
                             <p className="mt-1 text-sm leading-relaxed text-foreground/90">{current.func}</p>
                           </div>
 
@@ -694,12 +694,12 @@ function PracticalMode() {
                                   title={r.desc}
                                   className={`rounded-xl border px-2.5 py-2 text-left text-xs font-semibold transition-all hover:scale-[1.03] ${
                                     r.pts === 3
-                                      ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                                      ? 'border-emerald-500/50 bg-emerald-500/10 text-success-foreground hover:bg-emerald-500/20'
                                       : r.pts === 2
-                                        ? 'border-amber-500/50 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+                                        ? 'border-amber-500/50 bg-warning-soft text-warning-foreground hover:bg-warning/20'
                                         : r.pts === 1
                                           ? 'border-orange-500/50 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20'
-                                          : 'border-rose-500/50 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20'
+                                          : 'border-rose-500/50 bg-destructive-soft text-destructive-foreground hover:bg-rose-500/20'
                                   }`}
                                 >
                                   <span className="block text-base font-extrabold">{r.pts.toFixed(1)}</span>
@@ -722,10 +722,10 @@ function PracticalMode() {
       {/* ─── RESULTADO ─── */}
       {phase === 'resultado' && (
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
-          <Card className="border-border bg-card/70">
+          <Card className="border-border bg-card">
             <CardContent className="flex flex-col items-center gap-4 p-6 text-center sm:p-8">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/15">
-                <Trophy className="h-10 w-10 text-amber-400" />
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-warning-soft">
+                <Trophy className="h-10 w-10 text-warning-foreground" />
               </div>
               <div>
                 <p className="text-5xl font-extrabold text-foreground">
@@ -741,12 +741,12 @@ function PracticalMode() {
               {/* revisión estructura por estructura */}
               <div className="w-full max-w-xl space-y-2 text-left">
                 {structures.map((s, i) => (
-                  <div key={s.id} className="rounded-xl border border-border bg-card/60 px-3.5 py-2.5">
+                  <div key={s.id} className="rounded-xl border border-border bg-card px-3.5 py-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-bold text-foreground">
                         {i + 1}. {s.name}
                       </p>
-                      <Badge className="border-0 bg-white/10 text-foreground">{(scores[i] ?? 0).toFixed(1)}/3</Badge>
+                      <Badge className="border-0 bg-section text-foreground">{(scores[i] ?? 0).toFixed(1)}/3</Badge>
                     </div>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                       Escribiste:{' '}
@@ -757,7 +757,7 @@ function PracticalMode() {
               </div>
 
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={start} className="bg-amber-500 text-black hover:bg-amber-400">
+                <Button onClick={start} className="bg-warning text-black hover:bg-amber-400">
                   <RotateCcw className="h-4 w-4" /> Repetir
                 </Button>
                 <Button variant="outline" onClick={() => setPhase('setup')}>
@@ -765,7 +765,7 @@ function PracticalMode() {
                 </Button>
               </div>
               {best !== null && (
-                <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-warning-foreground">
                   <Medal className="h-4 w-4" /> Tu mejor práctica: {best}/15
                 </p>
               )}
@@ -788,10 +788,10 @@ export function UnitsView({
   return (
     <div className="space-y-5">
       {/* banner de presentación */}
-      <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-fuchsia-500/10 to-violet-500/10 p-4 sm:p-5">
+      <div className="relative overflow-hidden rounded-2xl border border-warning/40 bg-gradient-to-r from-amber-500/10 via-fuchsia-500/10 to-violet-500/10 p-4 sm:p-5">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
-            <Stethoscope className="h-6 w-6 text-amber-400" />
+            <Stethoscope className="h-6 w-6 text-warning-foreground" />
             Práctica de neuroanatomía · Unidades 1 y 2
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
@@ -801,10 +801,10 @@ export function UnitsView({
             notas clínicas y el vocabulario preciso para describirlos.
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-            <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-300">Hasta 15 puntos</span>
-            <span className="rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-fuchsia-300">5 estructuras por imagen</span>
-            <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-violet-300">15 minutos</span>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-300">Nombre + límites + funciones</span>
+            <span className="rounded-full bg-warning-soft px-2.5 py-1 text-warning-foreground">Hasta 15 puntos</span>
+            <span className="rounded-full bg-primary-soft px-2.5 py-1 text-primary">5 estructuras por imagen</span>
+            <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-lavender-foreground">15 minutos</span>
+            <span className="rounded-full bg-success-soft px-2.5 py-1 text-success-foreground">Nombre + límites + funciones</span>
           </div>
         </div>
       </div>
@@ -816,7 +816,7 @@ export function UnitsView({
       <section className="space-y-4">
         <div className="flex items-center gap-3">
           <h3 className="flex items-center gap-2 text-base font-extrabold text-foreground sm:text-lg">
-            <BookOpen className="h-5 w-5 text-amber-400" /> Estudia los 6 temas
+            <BookOpen className="h-5 w-5 text-warning-foreground" /> Estudia los 6 temas
           </h3>
           <div className="h-px flex-1 bg-border" />
         </div>

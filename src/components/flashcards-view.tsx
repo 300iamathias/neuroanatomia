@@ -58,7 +58,7 @@ export function FlashcardsView({ onStudied }: { onStudied: (id: string) => void 
               size="sm"
               variant={active ? 'default' : 'outline'}
               onClick={() => setDeckId(id)}
-              className={active ? 'bg-fuchsia-600 text-white hover:bg-fuchsia-500' : ''}
+              className={active ? 'bg-primary text-primary-foreground hover:bg-primary/90' : ''}
             >
               {label}
             </Button>
@@ -151,20 +151,20 @@ function FlashcardsDeck({
                 </Badge>
                 <h3 className="text-center text-2xl font-extrabold text-foreground sm:text-3xl">{current.name}</h3>
                 <p className="text-sm italic text-muted-foreground">{current.latin}</p>
-                <p className="mt-4 flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-fuchsia-400">
+                <p className="mt-4 flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-primary">
                   <RotateCw className="h-3.5 w-3.5" /> Toca para ver la respuesta
                 </p>
               </div>
 
               {/* Cara trasera */}
               <div
-                className="absolute inset-0 flex flex-col justify-center gap-3 overflow-y-auto rounded-3xl border border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-950/60 to-purple-950/40 p-6 shadow-xl"
+                className="absolute inset-0 flex flex-col justify-center gap-3 overflow-y-auto rounded-3xl border border-lavender/40 bg-lavender-soft p-6 shadow-lift"
                 style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
               >
-                <h4 className="text-sm font-bold uppercase tracking-wide text-fuchsia-300">{current.name}</h4>
+                <h4 className="text-sm font-bold uppercase tracking-wide text-primary">{current.name}</h4>
                 <p className="text-[15px] leading-relaxed text-foreground/95">{current.short}</p>
-                <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3">
-                  <p className="text-xs font-bold uppercase tracking-wide text-amber-400">💡 Dato clave</p>
+                <div className="rounded-xl border border-warning/35 bg-warning-soft p-3">
+                  <p className="text-xs font-bold uppercase tracking-wide text-warning-foreground">💡 Dato clave</p>
                   <p className="mt-1 text-sm leading-relaxed text-foreground/90">{current.keyFact}</p>
                 </div>
               </div>
@@ -184,7 +184,7 @@ function FlashcardsDeck({
         <Button
           size="sm"
           onClick={next}
-          className="bg-fuchsia-600 text-white hover:bg-fuchsia-500"
+          className="bg-primary text-primary-foreground hover:bg-primary/90"
           aria-label="Tarjeta siguiente"
         >
           Siguiente <ChevronRight className="h-4 w-4" />

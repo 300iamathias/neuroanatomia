@@ -59,7 +59,7 @@ function Label({
   y,
   tx,
   ty,
-  color = '#ffffff',
+  color = 'var(--diag-label)',
   small = false,
 }: {
   text: string
@@ -72,8 +72,8 @@ function Label({
 }) {
   return (
     <g pointerEvents="none">
-      <line x1={x} y1={y} x2={tx} y2={ty} stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" strokeDasharray="2 2" />
-      <circle cx={x} cy={y} r="3.2" fill={color} stroke="rgba(0,0,0,0.5)" strokeWidth="1" />
+      <line x1={x} y1={y} x2={tx} y2={ty} stroke="rgba(100,116,139,0.45)" strokeWidth="1" />
+      <circle cx={x} cy={y} r="2.4" fill="#475569" stroke="var(--diag-label-halo)" strokeWidth="1" />
       <text
         x={tx}
         y={ty}
@@ -81,7 +81,7 @@ function Label({
         fontWeight={700}
         fill={color}
         textAnchor="middle"
-        stroke="#141833"
+        stroke="var(--diag-label-halo)"
         strokeWidth={4}
         strokeLinejoin="round"
         style={{ paintOrder: 'stroke' }}
@@ -98,7 +98,7 @@ function PlainText({
   x,
   y,
   size = 14,
-  fill = '#ffffff',
+  fill = '#1e293b',
   weight = 700,
 }: {
   text: string
@@ -116,7 +116,7 @@ function PlainText({
       fontWeight={weight}
       fill={fill}
       textAnchor="middle"
-      stroke="rgba(0,0,0,0.65)"
+      stroke="var(--diag-label-halo)"
       strokeWidth={3}
       strokeLinejoin="round"
       style={{ paintOrder: 'stroke' }}
@@ -130,7 +130,7 @@ function PlainText({
 /** Fondo decorativo con gradiente sutil */
 function Backdrop() {
   return (
-    <rect x="0" y="0" width="760" height="560" rx="18" fill="url(#neuroGrad)" />
+    <rect x="0" y="0" width="760" height="560" rx="18" fill="url(#neuroGrad)" className="diagram-bg" />
   )
 }
 
@@ -139,8 +139,8 @@ function Defs() {
     <defs>
       {/* fondo del diagrama integrado en la noche índiga de la web (antes gris casi negro) */}
       <radialGradient id="neuroGrad" cx="50%" cy="35%" r="85%">
-        <stop offset="0%" stopColor="#2b2f5c" />
-        <stop offset="100%" stopColor="#1a1d40" />
+        <stop offset="0%" stopColor="var(--diagram-bg-top)" />
+        <stop offset="100%" stopColor="var(--diagram-bg-bottom)" />
       </radialGradient>
       {/* recorte del hemisferio cerebral (vista lateral): elipse principal + lóbulo temporal + abultamiento occipital-baso */}
       <clipPath id="clipCerebrum">
@@ -197,7 +197,7 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
       <Backdrop />
 
       {/* Hemisferio cerebral (cara medial) */}
-      <ellipse cx="378" cy="250" rx="286" ry="174" transform="rotate(-7 378 250)" fill="#857a8b" stroke="#a99fb0" strokeWidth="2.5" />
+      <ellipse cx="378" cy="250" rx="286" ry="174" transform="rotate(-7 378 250)" className="diagram-brain" fill="var(--diag-brain)" stroke="var(--diag-brain-stroke)" strokeWidth="2.5" />
       {/* Pliegues decorativos de la corteza */}
       <g opacity="0.35" stroke="rgba(0,0,0,0.4)" strokeWidth="2" fill="none">
         <path d="M150,180 C190,150 230,140 262,150" />
@@ -211,11 +211,11 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
       <g>
         <path
           d="M436,382 C438,425 432,455 444,488 C450,508 455,528 457,552 L492,552 C488,530 486,508 483,486 C479,455 486,420 481,388 C466,404 448,400 436,382 Z"
-          fill="#b08a66"
-          stroke="#cfa87e"
+          className="diagram-brain" fill="var(--diag-para)"
+          stroke="#d9a97e"
           strokeWidth="2"
         />
-        <ellipse cx="594" cy="462" rx="100" ry="60" transform="rotate(-9 594 462)" fill="#6b6070" stroke="#8d8294" strokeWidth="2" />
+        <ellipse cx="594" cy="462" rx="100" ry="60" transform="rotate(-9 594 462)" className="diagram-brain" fill="var(--diag-cb)" stroke="var(--diag-brain-stroke)" strokeWidth="2" />
         <path d="M515,468 C548,454 590,448 632,454 C660,458 680,466 690,473" fill="none" stroke="rgba(0,0,0,0.3)" strokeWidth="2.5" />
         <path d="M524,484 C556,474 596,469 638,473" fill="none" stroke="rgba(0,0,0,0.26)" strokeWidth="2.5" />
       </g>
@@ -230,7 +230,7 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
           fill="none"
           strokeWidth="20"
           strokeLinecap="round"
-          stroke={is('giro-cingulado') ? '#ffffff' : '#d946ef'}
+          stroke={is('giro-cingulado') ? '#ffffff' : '#e79ac2'}
         />
       </Region>
 
@@ -245,23 +245,23 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
           stroke={is('cuerpo-calloso') ? '#ffffff' : '#f3e9d8'}
         />
       </Region>
-      <PlainText text="cuerpo calloso" x={600} y={228} size={10.5} fill="#ffffff" weight={700} />
+      <PlainText text="Cuerpo calloso" x={600} y={228} size={10.5} fill="var(--diag-label)" weight={700} />
 
       {/* Fórnix */}
       <Region id="fornix" name="Fórnix" active={is('fornix')} onSelect={onSelect}>
         <path d="M424,392 C452,352 448,314 404,296 C368,282 330,296 326,326" fill="none" stroke="rgba(0,0,0,0)" strokeWidth="24" strokeLinecap="round" />
-        <path d="M424,392 C452,352 448,314 404,296 C368,282 330,296 326,326" fill="none" stroke={is('fornix') ? '#ffffff' : '#ec4899'} strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M424,392 C452,352 448,314 404,296 C368,282 330,296 326,326" fill="none" stroke={is('fornix') ? '#ffffff' : '#e79ac2'} strokeWidth="7.5" strokeLinecap="round" />
       </Region>
 
       {/* Tálamo */}
       <Region id="talamo" name="Tálamo" active={is('talamo')} onSelect={onSelect}>
-        <ellipse cx="425" cy="298" rx="62" ry="46" transform="rotate(-12 425 298)" fill={is('talamo') ? '#ffffff' : '#8b5cf6'} stroke="#5b3fa8" strokeWidth="2" />
-        <PlainText text="TÁLAMO" x={425} y={303} size={12} fill="#f5f3ff" weight={800} />
+        <ellipse cx="425" cy="298" rx="62" ry="46" transform="rotate(-12 425 298)" fill={is('talamo') ? '#ffffff' : '#c3b1f7'} stroke="#8b6ce8" strokeWidth="2" />
+        <PlainText text="TÁLAMO" x={425} y={303} size={12} fill="#3b2a68" weight={800} />
       </Region>
 
       {/* Ganglios basales (núcleos laterales al tálamo) */}
       <Region id="ganglios-basales" name="Ganglios basales" active={is('ganglios-basales')} onSelect={onSelect}>
-        <ellipse cx="487" cy="242" rx="36" ry="27" transform="rotate(-15 487 242)" fill={is('ganglios-basales') ? '#ffffff' : '#06b6d4'} stroke="#0e7490" strokeWidth="2" />
+        <ellipse cx="487" cy="242" rx="36" ry="27" transform="rotate(-15 487 242)" fill={is('ganglios-basales') ? '#ffffff' : '#7db5f9'} stroke="#3b82f6" strokeWidth="2" />
         <ellipse cx="479" cy="233" rx="9" ry="5" transform="rotate(-15 479 233)" fill="rgba(255,255,255,0.4)" />
         <path d="M468,252 C480,259 497,259 510,250" fill="none" stroke="rgba(0,0,0,0.28)" strokeWidth="2.5" strokeLinecap="round" />
         <path d="M472,241 C483,247 498,247 509,239" fill="none" stroke="rgba(0,0,0,0.2)" strokeWidth="2" strokeLinecap="round" />
@@ -269,12 +269,12 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
 
       {/* Núcleos septales */}
       <Region id="septum" name="Núcleos septales" active={is('septum')} onSelect={onSelect}>
-        <ellipse cx="314" cy="318" rx="20" ry="14" fill={is('septum') ? '#ffffff' : '#84cc16'} stroke="#4d7c0f" strokeWidth="2" />
+        <ellipse cx="314" cy="318" rx="20" ry="14" fill={is('septum') ? '#ffffff' : '#a3cf9f'} stroke="#4d7c0f" strokeWidth="2" />
       </Region>
 
       {/* Núcleo accumbens */}
       <Region id="nucleo-accumbens" name="Núcleo accumbens" active={is('nucleo-accumbens')} onSelect={onSelect}>
-        <circle cx="326" cy="354" r="16" fill={is('nucleo-accumbens') ? '#ffffff' : '#eab308'} stroke="#a16207" strokeWidth="2" />
+        <circle cx="326" cy="354" r="16" fill={is('nucleo-accumbens') ? '#ffffff' : '#f5c86b'} stroke="#b45309" strokeWidth="2" />
         <circle cx="321" cy="349" r="4.5" fill="rgba(255,255,255,0.55)" />
       </Region>
 
@@ -295,41 +295,41 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
 
       {/* Amígdala */}
       <Region id="amigdala" name="Amígdala" active={is('amigdala')} onSelect={onSelect}>
-        <ellipse cx="288" cy="424" rx="26" ry="17" transform="rotate(-35 288 424)" fill={is('amigdala') ? '#ffffff' : '#f43f5e'} stroke="#9f1239" strokeWidth="2" />
+        <ellipse cx="288" cy="424" rx="26" ry="17" transform="rotate(-35 288 424)" fill={is('amigdala') ? '#ffffff' : '#f4959c'} stroke="#c95c6a" strokeWidth="2" />
         <ellipse cx="282" cy="419" rx="8" ry="4.5" transform="rotate(-35 282 419)" fill="rgba(255,255,255,0.4)" />
       </Region>
 
       {/* Hipotálamo (+ hipófisis) */}
       <Region id="hipotalamo" name="Hipotálamo" active={is('hipotalamo')} onSelect={onSelect}>
-        <ellipse cx="378" cy="360" rx="52" ry="28" fill={is('hipotalamo') ? '#ffffff' : '#f59e0b'} stroke="#b45309" strokeWidth="2" />
-        <circle cx="350" cy="404" r="14" fill={is('hipotalamo') ? '#ffffff' : '#d97706'} stroke="#92400e" strokeWidth="2" />
+        <ellipse cx="378" cy="360" rx="52" ry="28" fill={is('hipotalamo') ? '#ffffff' : '#f7bc6d'} stroke="#c47a20" strokeWidth="2" />
+        <circle cx="350" cy="404" r="14" fill={is('hipotalamo') ? '#ffffff' : '#eda84e'} stroke="#b45309" strokeWidth="2" />
         <path d="M356,392 L354,384" stroke="#92400e" strokeWidth="4" strokeLinecap="round" />
-        <PlainText text="HIPOTÁLAMO" x={378} y={365} size={10.5} fill="#451a03" weight={800} />
+        <PlainText text="HIPOTÁLAMO" x={378} y={365} size={10.5} fill="#6b3a10" weight={800} />
       </Region>
 
       {/* Cuerpos mamilares */}
       <Region id="cuerpos-mamilares" name="Cuerpos mamilares" active={is('cuerpos-mamilares')} onSelect={onSelect}>
-        <circle cx="432" cy="398" r="13" fill={is('cuerpos-mamilares') ? '#ffffff' : '#f97316'} stroke="#9a3412" strokeWidth="2" />
+        <circle cx="432" cy="398" r="13" fill={is('cuerpos-mamilares') ? '#ffffff' : '#f5a86b'} stroke="#b45309" strokeWidth="2" />
         <circle cx="428" cy="394" r="3.5" fill="rgba(255,255,255,0.5)" />
       </Region>
 
       {/* Formación reticular (sobre el tronco) */}
       <Region id="tronco-limbico" name="Formación reticular" active={is('tronco-limbico')} onSelect={onSelect}>
-        <ellipse cx="464" cy="474" rx="24" ry="54" fill={is('tronco-limbico') ? '#ffffff' : '#a855f7'} stroke="#6b21a8" strokeWidth="2" opacity="0.95" />
+        <ellipse cx="464" cy="474" rx="24" ry="54" fill={is('tronco-limbico') ? '#ffffff' : '#c4b0f2'} stroke="#7c5ce0" strokeWidth="2" opacity="0.95" />
         <path d="M456,440 C462,452 466,470 462,490" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeDasharray="3 3" />
       </Region>
 
       {/* Etiquetas */}
-      <Label text="Giro cingulado" x={408} y={112} tx={330} ty={88} color="#f5d0fe" />
-      <Label text="Fórnix" x={340} y={293} tx={295} ty={225} color="#f9a8d4" />
-      <Label text="Ganglios basales" x={500} y={240} tx={560} ty={334} color="#a5f3fc" small />
-      <Label text="Septum" x={296} y={310} tx={252} ty={288} color="#d9f99d" />
-      <Label text="N. accumbens" x={310} y={354} tx={240} ty={372} color="#fde68a" />
-      <Label text="Amígdala" x={266} y={428} tx={216} ty={402} color="#fda4af" />
-      <Label text="Hipocampo" x={336} y={474} tx={318} ty={518} color="#a7f3d0" />
-      <Label text="C. parahipocampal" x={282} y={490} tx={196} ty={532} color="#99f6e4" small />
-      <Label text="Cuerpos mamilares" x={445} y={398} tx={510} ty={428} color="#fdba74" small />
-      <Label text="Formación reticular" x={488} y={500} tx={560} ty={540} color="#e9d5ff" small />
+      <Label text="Giro cingulado" x={408} y={112} tx={330} ty={88} color="var(--diag-label)" />
+      <Label text="Fórnix" x={340} y={293} tx={295} ty={225} color="var(--diag-label)" />
+      <Label text="Ganglios basales" x={500} y={240} tx={560} ty={334} color="var(--diag-label)" small />
+      <Label text="Septum" x={296} y={310} tx={252} ty={288} color="var(--diag-label)" />
+      <Label text="N. accumbens" x={310} y={354} tx={240} ty={372} color="var(--diag-label)" />
+      <Label text="Amígdala" x={266} y={428} tx={216} ty={402} color="var(--diag-label)" />
+      <Label text="Hipocampo" x={336} y={474} tx={318} ty={518} color="var(--diag-label)" />
+      <Label text="C. parahipocampal" x={282} y={490} tx={196} ty={532} color="var(--diag-label)" small />
+      <Label text="Cuerpos mamilares" x={445} y={398} tx={510} ty={428} color="var(--diag-label)" small />
+      <Label text="Formación reticular" x={488} y={500} tx={560} ty={540} color="var(--diag-label)" small />
     </svg>
   )
 }
@@ -379,7 +379,7 @@ export function LobesDiagram({ selectedId, onSelect }: DiagramProps) {
       {/* Ínsula (lóbulo profundo, en el fondo del surco de Silvio) */}
       <Region id="insula" name="Ínsula (quinto lóbulo)" active={is('insula')} onSelect={onSelect}>
         <ellipse cx="500" cy="306" rx="44" ry="22" transform="rotate(-5 500 306)" fill="rgba(0,0,0,0)" />
-        <ellipse cx="500" cy="306" rx="36" ry="16" transform="rotate(-5 500 306)" fill={is('insula') ? '#ffffff' : '#14b8a6'} stroke="#0f766e" strokeWidth="2" />
+        <ellipse cx="500" cy="306" rx="36" ry="16" transform="rotate(-5 500 306)" fill={is('insula') ? '#ffffff' : '#7dd3c0'} stroke="#0f766e" strokeWidth="2" />
         <path d="M478,306 C488,302 502,301 516,304" fill="none" stroke="rgba(0,0,0,0.32)" strokeWidth="2" strokeLinecap="round" />
         <path d="M480,312 C492,309 506,308 518,310" fill="none" stroke="rgba(0,0,0,0.24)" strokeWidth="2" strokeLinecap="round" />
       </Region>
@@ -497,7 +497,7 @@ export function SulciGyriDiagram({ selectedId, onSelect }: DiagramProps) {
       {/* Córtex insular (escondido en el fondo de Silvio) */}
       <Region id="cortex-insular" name="Córtex insular" active={is('cortex-insular')} onSelect={onSelect}>
         <ellipse cx="474" cy="308" rx="34" ry="17" transform="rotate(-4 474 308)" fill="rgba(0,0,0,0)" />
-        <ellipse cx="474" cy="308" rx="27" ry="12.5" transform="rotate(-4 474 308)" fill={is('cortex-insular') ? '#ffffff' : '#ec4899'} stroke="#9d174d" strokeWidth="2" />
+        <ellipse cx="474" cy="308" rx="27" ry="12.5" transform="rotate(-4 474 308)" fill={is('cortex-insular') ? '#ffffff' : '#f0a6c8'} stroke="#c95c6a" strokeWidth="2" />
         <path d="M458,308 C466,305 480,304 490,307" fill="none" stroke="rgba(0,0,0,0.32)" strokeWidth="1.8" strokeLinecap="round" />
       </Region>
       {/* Surco temporal superior (decorativo, asociado a giros temporales) */}
@@ -507,7 +507,7 @@ export function SulciGyriDiagram({ selectedId, onSelect }: DiagramProps) {
 
       {/* ── MINI CORTE SAGITAL (cara medial) esquina inferior izquierda ── */}
       <g>
-        <text x="150" y="552" fontSize="11.5" fontWeight={700} fill="#d8d4e0" textAnchor="middle" stroke="#1c1917" strokeWidth={3} style={{ paintOrder: 'stroke' }} pointerEvents="none">
+        <text x="150" y="552" fontSize="11.5" fontWeight={700} fill="#475569" textAnchor="middle" stroke="var(--diag-label-halo)" strokeWidth={3} style={{ paintOrder: 'stroke' }} pointerEvents="none">
           CORTE MEDIAL
         </text>
         <ellipse cx="150" cy="472" rx="96" ry="56" fill="#d9d0e2" stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
@@ -541,8 +541,8 @@ export function SulciGyriDiagram({ selectedId, onSelect }: DiagramProps) {
       </g>
 
       {/* Etiquetas estáticas principales */}
-      <PlainText text="Rolando" x={376} y={66} size={12.5} fill="#e7e5e4" />
-      <PlainText text="Silvio" x={400} y={322} size={12.5} fill="#e7e5e4" />
+      <PlainText text="Rolando" x={376} y={66} size={12.5} fill="#8a7f70" />
+      <PlainText text="Silvio" x={400} y={322} size={12.5} fill="#8a7f70" />
 
       {/* Etiqueta dinámica de la estructura seleccionada */}
       {selectedId && LABELS_SULCI[selectedId] && !['surco-central', 'surco-lateral'].includes(selectedId) && (

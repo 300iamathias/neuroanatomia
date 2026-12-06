@@ -35,12 +35,12 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 }
 
 const TONES: Record<Achievement['tone'], string> = {
-  fuchsia: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40',
-  amber: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-  emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
-  violet: 'bg-violet-500/15 text-violet-300 border-violet-500/40',
-  rose: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
-  cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+  fuchsia: 'bg-topic-limbico/50 text-topic-limbico-strong border-topic-limbico-strong/40',
+  amber: 'bg-warning-soft text-warning-foreground border-warning/40',
+  emerald: 'bg-success-soft text-success-foreground border-success/40',
+  violet: 'bg-lavender-soft text-lavender-foreground border-lavender/40',
+  rose: 'bg-destructive-soft text-destructive-foreground border-destructive/40',
+  cyan: 'bg-topic-pares/40 text-topic-pares-strong border-topic-pares-strong/40',
 }
 
 export function AchievementsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
@@ -49,12 +49,12 @@ export function AchievementsDialog({ open, onOpenChange }: { open: boolean; onOp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto border-border bg-card/95 backdrop-blur-xl nice-scrollbar sm:max-w-lg">
+      <DialogContent className="nice-scrollbar max-h-[85vh] overflow-y-auto border-border bg-card shadow-lift backdrop-blur-xl sm:max-w-lg">
         <DialogHeader>
           {/* pr-8: el contador va a la derecha y el botón de cerrar del diálogo es absoluto (top-4 right-4) */}
           <DialogTitle className="flex items-center gap-2 pr-8 text-xl font-extrabold">
-            <Trophy className="h-5 w-5 text-amber-400" /> Tus logros
-            <span className="ml-auto rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-300">
+            <Trophy className="h-5 w-5 text-warning-foreground" /> Tus logros
+            <span className="ml-auto rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-bold text-warning-foreground">
               {unlocked.size}/{ACHIEVEMENTS.length}
             </span>
           </DialogTitle>
@@ -74,7 +74,7 @@ export function AchievementsDialog({ open, onOpenChange }: { open: boolean; onOp
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
                 className={`flex items-center gap-3 rounded-xl border p-3 transition-all ${
-                  isUnlocked ? TONES[a.tone] : 'border-white/5 bg-white/[0.02] opacity-45 grayscale'
+                  isUnlocked ? TONES[a.tone] : 'border-border bg-muted/50 opacity-45 grayscale'
                 }`}
               >
                 <span

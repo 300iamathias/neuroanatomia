@@ -35,12 +35,12 @@ import {
 // Colores por tema (clases estáticas para que Tailwind las detecte)
 const TONES: Record<BankTopicId, string> = {
   general: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
-  medula: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+  medula: 'border-success/40 bg-success-soft text-success-foreground',
   vias: 'border-orange-500/40 bg-orange-500/15 text-orange-300',
-  tronco: 'border-violet-500/40 bg-violet-500/15 text-violet-300',
-  meninges: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300',
-  corteza: 'border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-300',
-  limbico: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
+  tronco: 'border-lavender/40 bg-lavender-soft text-lavender-foreground',
+  meninges: 'border-topic-pares-strong/40 bg-topic-pares/40 text-topic-pares-strong',
+  corteza: 'border-topic-limbico-strong/40 bg-topic-limbico/50 text-topic-limbico-strong',
+  limbico: 'border-warning/40 bg-warning-soft text-warning-foreground',
 }
 
 const MASTERED_KEY = 'neuroatlas-bank-mastered'
@@ -105,7 +105,7 @@ function QuestionCard({
   }
 
   return (
-    <Card className="border-border bg-card/70">
+    <Card className="border-border bg-card">
       <CardContent className="p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-lg bg-muted px-2 py-0.5 text-xs font-extrabold text-muted-foreground">
@@ -115,7 +115,7 @@ function QuestionCard({
             {getBankTopic(q.topic).title}
           </Badge>
           {mastered && (
-            <span className="ml-auto flex items-center gap-1 text-xs font-bold text-emerald-400">
+            <span className="ml-auto flex items-center gap-1 text-xs font-bold text-success">
               <CheckCircle2 className="h-3.5 w-3.5" /> Dominada
             </span>
           )}
@@ -128,11 +128,11 @@ function QuestionCard({
             const isCorrect = i === q.correct
             const isChosen = attempt === i
             let cls =
-              'border-border bg-card hover:border-fuchsia-400/60 hover:bg-fuchsia-500/10 text-left'
+              'border-border bg-card hover:border-primary/50 hover:bg-primary-soft text-left'
             if (answered) {
-              if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-left'
-              else if (isChosen) cls = 'border-rose-500 bg-rose-500/15 text-left'
-              else cls = 'border-border bg-card/40 text-left opacity-60'
+              if (isCorrect) cls = 'border-success bg-success-soft text-left'
+              else if (isChosen) cls = 'border-destructive bg-destructive-soft text-left'
+              else cls = 'border-border bg-card/60 text-left opacity-60'
             }
             return (
               <button
@@ -145,8 +145,8 @@ function QuestionCard({
                   {LETTERS[i]}
                 </span>
                 <span className="flex-1 pt-1">{opt}</span>
-                {answered && isCorrect && <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-emerald-500" />}
-                {answered && isChosen && !isCorrect && <XCircle className="mt-1 h-5 w-5 shrink-0 text-rose-500" />}
+                {answered && isCorrect && <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-success" />}
+                {answered && isChosen && !isCorrect && <XCircle className="mt-1 h-5 w-5 shrink-0 text-destructive-foreground" />}
               </button>
             )
           })}
@@ -157,9 +157,9 @@ function QuestionCard({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             aria-live="polite"
-            className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5"
+            className="mt-4 rounded-xl border border-warning/35 bg-warning-soft p-3.5"
           >
-            <p className="text-sm font-bold uppercase tracking-wide text-amber-400">{headline}</p>
+            <p className="text-sm font-bold uppercase tracking-wide text-warning-foreground">{headline}</p>
             <p className="mt-1 text-sm leading-relaxed text-foreground/90">{q.explanation}</p>
           </motion.div>
         )}
@@ -178,7 +178,7 @@ function QuestionCard({
                   : 'Elige una opción para comprobar tu respuesta.'}
             </p>
             {!answered && onReveal && (
-              <Button variant="ghost" size="sm" onClick={onReveal} className="text-cyan-300 hover:bg-cyan-500/10 hover:text-cyan-200">
+              <Button variant="ghost" size="sm" onClick={onReveal} className="text-topic-pares-strong hover:bg-topic-pares/40 hover:text-topic-pares-strong">
                 <Eye className="h-4 w-4" /> Ver respuesta
               </Button>
             )}
@@ -227,10 +227,10 @@ function ReviewMode({
     const wholeBank = scopeTotal >= BANK_TOTAL_QUESTIONS
     return (
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <Card className="border-dashed border-border bg-card/40">
+        <Card className="border-dashed border-border bg-card/60">
           <CardContent className="flex flex-col items-center gap-3 p-8 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan-500/15">
-              {allDone ? <Trophy className="h-7 w-7 text-cyan-400" /> : <Search className="h-7 w-7 text-cyan-400" />}
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-topic-pares/40">
+              {allDone ? <Trophy className="h-7 w-7 text-topic-pares-strong" /> : <Search className="h-7 w-7 text-topic-pares-strong" />}
             </div>
             <p className="text-base font-semibold text-foreground">
               {allDone ? (wholeBank ? '¡Banco completo! 🎉' : '¡Grupo dominado! 🎉') : 'No hay preguntas con estos filtros'}
@@ -264,7 +264,7 @@ function ReviewMode({
               {sessionDone > 0 && (
                 <>
                   {' '}
-                  · <span className="font-bold text-emerald-400">{sessionDone}</span> dominada
+                  · <span className="font-bold text-success">{sessionDone}</span> dominada
                   {sessionDone === 1 ? '' : 's'} en esta sesión
                 </>
               )}
@@ -378,11 +378,11 @@ function PracticeMode({
   }
 
   const gradeMessage = (p: number) => {
-    if (p === 100) return { text: '¡Impecable! Dominaste este bloque por completo. 🌟', color: 'text-emerald-400' }
-    if (p >= 90) return { text: '¡Excelente! Solo quedan unas pocas por repasar. 💪', color: 'text-emerald-400' }
-    if (p >= 70) return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-amber-400' }
+    if (p === 100) return { text: '¡Impecable! Dominaste este bloque por completo. 🌟', color: 'text-success' }
+    if (p >= 90) return { text: '¡Excelente! Solo quedan unas pocas por repasar. 💪', color: 'text-success' }
+    if (p >= 70) return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-warning-foreground' }
     if (p >= 50) return { text: 'Vas bien, pero dale otra vuelta al banco antes de seguir. 📖', color: 'text-orange-400' }
-    return { text: 'Tranquilo: vuelve al modo Repasar y lee las explicaciones. 🧠', color: 'text-rose-400' }
+    return { text: 'Tranquilo: vuelve al modo Repasar y lee las explicaciones. 🧠', color: 'text-destructive-foreground' }
   }
 
   return (
@@ -390,10 +390,10 @@ function PracticeMode({
       {/* ─── CONFIGURACIÓN ─── */}
       {phase === 'setup' && (
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="border-border bg-card/70">
+          <Card className="border-border bg-card">
             <CardContent className="flex flex-col items-center gap-4 p-6 text-center sm:p-8">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/15">
-                <Target className="h-9 w-9 text-cyan-400" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-topic-pares/40">
+                <Target className="h-9 w-9 text-topic-pares-strong" />
               </div>
               <div>
                 <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Práctica del banco</h3>
@@ -411,8 +411,8 @@ function PracticeMode({
                       aria-pressed={random}
                       className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                         random
-                          ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200'
-                          : 'border-border bg-card/60 text-foreground/80 hover:border-cyan-400/40'
+                          ? 'border-topic-pares-strong/50 bg-topic-pares/40 text-topic-pares-strong'
+                          : 'border-border bg-card text-foreground/80 hover:border-topic-pares-strong/40'
                       }`}
                     >
                       <Shuffle className="h-3.5 w-3.5" /> En orden aleatorio
@@ -422,14 +422,14 @@ function PracticeMode({
                       aria-pressed={!random}
                       className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                         !random
-                          ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200'
-                          : 'border-border bg-card/60 text-foreground/80 hover:border-cyan-400/40'
+                          ? 'border-topic-pares-strong/50 bg-topic-pares/40 text-topic-pares-strong'
+                          : 'border-border bg-card text-foreground/80 hover:border-topic-pares-strong/40'
                       }`}
                     >
                       <ListChecks className="h-3.5 w-3.5" /> En orden del banco
                     </button>
                   </div>
-                  <Button onClick={start} size="lg" className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+                  <Button onClick={start} size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
                     <Play className="h-5 w-5" /> Empezar práctica ({pool.length})
                   </Button>
                   <p className="text-xs text-muted-foreground">
@@ -473,7 +473,7 @@ function PracticeMode({
             <Button variant="outline" size="sm" onClick={() => setPhase('setup')}>
               Salir
             </Button>
-            <Button onClick={next} disabled={chosen === null} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+            <Button onClick={next} disabled={chosen === null} className="bg-primary text-primary-foreground hover:bg-primary/90">
               {current + 1 >= queue.length ? 'Ver resultado' : 'Siguiente pregunta'}
             </Button>
           </div>
@@ -483,10 +483,10 @@ function PracticeMode({
       {/* ─── RESULTADO ─── */}
       {phase === 'resultado' && queue.length > 0 && (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-          <Card className="border-border bg-card/70">
+          <Card className="border-border bg-card">
             <CardContent className="flex flex-col items-center gap-4 p-6 text-center sm:p-8">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/15">
-                <Trophy className="h-10 w-10 text-cyan-400" />
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-topic-pares/40">
+                <Trophy className="h-10 w-10 text-topic-pares-strong" />
               </div>
               <div>
                 <p className="text-5xl font-extrabold text-foreground">
@@ -503,16 +503,16 @@ function PracticeMode({
               {failed.length > 0 && (
                 <div className="w-full max-w-xl space-y-2 text-left">
                   <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                    <XCircle className="h-4 w-4 text-rose-400" />{' '}
+                    <XCircle className="h-4 w-4 text-destructive-foreground" />{' '}
                     {failed.length} {failed.length === 1 ? 'pregunta para repasar' : 'preguntas para repasar'}
                   </p>
                   {failed.map((q) => (
                     <button
                       key={q.id}
                       onClick={() => onReviewFailed([q.id])}
-                      className="flex w-full items-start gap-3 rounded-xl border border-border bg-card/60 px-3.5 py-2.5 text-left transition-all hover:border-rose-400/50 hover:bg-rose-500/10"
+                      className="flex w-full items-start gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 text-left transition-all hover:border-rose-400/50 hover:bg-destructive-soft"
                     >
-                      <span className="mt-0.5 rounded-lg bg-rose-500/15 px-2 py-0.5 text-xs font-extrabold text-rose-300">
+                      <span className="mt-0.5 rounded-lg bg-destructive-soft px-2 py-0.5 text-xs font-extrabold text-destructive-foreground">
                         #{q.number}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -527,7 +527,7 @@ function PracticeMode({
               )}
 
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={start} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+                <Button onClick={start} className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <RotateCcw className="h-4 w-4" /> Intentar de nuevo
                 </Button>
                 {failed.length > 0 && (
@@ -672,7 +672,7 @@ export function QuestionBankView() {
             desde sm es una rejilla: texto a la izquierda y conmutador a la derecha, centrado */}
         <div className="flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4 sm:gap-y-1">
           <h2 className="order-1 flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
-            <Library className="h-6 w-6 shrink-0 text-cyan-400" />
+            <Library className="h-6 w-6 shrink-0 text-topic-pares-strong" />
             Banco de preguntas
           </h2>
 
@@ -682,8 +682,8 @@ export function QuestionBankView() {
               aria-pressed={mode === 'repasar'}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-bold transition-all sm:flex-none ${
                 mode === 'repasar'
-                  ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.25)]'
-                  : 'border-white/10 bg-white/5 text-muted-foreground hover:text-foreground'
+                  ? 'border-topic-pares-strong/50 bg-cyan-500/20 text-topic-pares-strong shadow-soft'
+                  : 'border-border bg-section text-muted-foreground hover:text-foreground'
               }`}
             >
               <BookOpen className="h-4 w-4" /> Repasar
@@ -693,8 +693,8 @@ export function QuestionBankView() {
               aria-pressed={mode === 'practicar'}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-bold transition-all sm:flex-none ${
                 mode === 'practicar'
-                  ? 'border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-200 shadow-[0_0_16px_rgba(217,70,239,0.25)]'
-                  : 'border-white/10 bg-white/5 text-muted-foreground hover:text-foreground'
+                  ? 'border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-200 shadow-soft'
+                  : 'border-border bg-section text-muted-foreground hover:text-foreground'
               }`}
             >
               <Target className="h-4 w-4" /> Practicar
@@ -713,12 +713,12 @@ export function QuestionBankView() {
               </span>
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-              <span className="rounded-full bg-cyan-500/15 px-2.5 py-1 text-cyan-300">{BANK_TOTAL_QUESTIONS} preguntas</span>
-              <span className="hidden rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-fuchsia-300 sm:inline">
+              <span className="rounded-full bg-topic-pares/40 px-2.5 py-1 text-topic-pares-strong">{BANK_TOTAL_QUESTIONS} preguntas</span>
+              <span className="hidden rounded-full bg-primary-soft px-2.5 py-1 text-primary sm:inline">
                 {BANK_TOPICS.length} temas
               </span>
-              <span className="hidden rounded-full bg-violet-500/15 px-2.5 py-1 text-violet-300 sm:inline">Con explicación</span>
-              <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-300">
+              <span className="hidden rounded-full bg-violet-500/15 px-2.5 py-1 text-lavender-foreground sm:inline">Con explicación</span>
+              <span className="rounded-full bg-success-soft px-2.5 py-1 text-success-foreground">
                 {allDone ? '¡Banco completo! 🎉' : `${mastered.size} dominadas`}
               </span>
             </div>
@@ -731,7 +731,7 @@ export function QuestionBankView() {
                   {mastered.size}/{BANK_TOTAL_QUESTIONS}
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 overflow-hidden rounded-full bg-section">
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500"
                   initial={false}
@@ -745,7 +745,7 @@ export function QuestionBankView() {
       </div>
 
       {/* buscador + filtros (aplican a ambos modos) */}
-      <div className="space-y-3 rounded-2xl border border-border bg-card/50 p-3 sm:p-4">
+      <div className="space-y-3 rounded-2xl border border-border bg-card p-3 sm:p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -754,7 +754,7 @@ export function QuestionBankView() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar palabra clave (ej.: médula)…"
               aria-label="Buscar en el banco de preguntas"
-              className="bg-white/5 pl-9 text-foreground placeholder:text-muted-foreground/70 focus-visible:border-cyan-400/60 focus-visible:ring-cyan-400/20"
+              className="bg-section pl-9 text-foreground placeholder:text-muted-foreground/70 focus-visible:border-cyan-400/60 focus-visible:ring-cyan-400/20"
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -763,8 +763,8 @@ export function QuestionBankView() {
               aria-pressed={onlyPending}
               className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all sm:py-1.5 sm:text-[13px] ${
                 onlyPending
-                  ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200'
-                  : 'border-border bg-card/60 text-foreground/80 hover:border-emerald-400/40'
+                  ? 'border-emerald-400/70 bg-success-soft text-emerald-200'
+                  : 'border-border bg-card text-foreground/80 hover:border-emerald-400/40'
               }`}
             >
               <Target className="h-3.5 w-3.5" /> Solo pendientes{pendingInScope > 0 ? ` (${pendingInScope})` : ''}
@@ -774,7 +774,7 @@ export function QuestionBankView() {
               size="sm"
               onClick={resetMastered}
               disabled={mastered.size === 0}
-              className="text-muted-foreground hover:text-rose-300"
+              className="text-muted-foreground hover:text-destructive-foreground"
             >
               <Trash2 className="h-4 w-4" /> Borrar progreso
             </Button>
@@ -793,8 +793,8 @@ export function QuestionBankView() {
             aria-pressed={topic === 'todos'}
             className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-all sm:py-1.5 sm:text-[13px] ${
               topic === 'todos'
-                ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.15)]'
-                : 'border-border bg-card/60 text-foreground/80 hover:border-cyan-400/40 hover:bg-card'
+                ? 'border-topic-pares-strong/50 bg-topic-pares/40 text-topic-pares-strong shadow-soft'
+                : 'border-border bg-card text-foreground/80 hover:border-topic-pares-strong/40 hover:bg-card'
             }`}
           >
             Todos · {BANK_TOTAL_QUESTIONS}
@@ -810,13 +810,13 @@ export function QuestionBankView() {
                 title={t.subtitle}
                 className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-all sm:py-1.5 sm:text-[13px] ${
                   active
-                    ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.15)]'
-                    : 'border-border bg-card/60 text-foreground/80 hover:border-cyan-400/40 hover:bg-card'
+                    ? 'border-topic-pares-strong/50 bg-topic-pares/40 text-topic-pares-strong shadow-soft'
+                    : 'border-border bg-card text-foreground/80 hover:border-topic-pares-strong/40 hover:bg-card'
                 }`}
               >
                 {t.title} · {t.total}
                 {t.done > 0 && (
-                  <span className={t.done === t.total ? 'text-emerald-400' : 'text-muted-foreground/70'}>
+                  <span className={t.done === t.total ? 'text-success' : 'text-muted-foreground/70'}>
                     {' '}
                     ✓ {t.done}
                   </span>
@@ -827,12 +827,12 @@ export function QuestionBankView() {
         </div>
 
         {reviewIds && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-destructive-soft px-3.5 py-2">
             <p className="text-sm font-semibold text-rose-200">
-              <XCircle className="mr-1.5 inline h-4 w-4 text-rose-400" />
+              <XCircle className="mr-1.5 inline h-4 w-4 text-destructive-foreground" />
               Mostrando solo {reviewIds.length} {reviewIds.length === 1 ? 'pregunta fallada' : 'preguntas falladas'}
             </p>
-            <Button variant="ghost" size="sm" onClick={() => setReviewIds(null)} className="text-rose-200 hover:bg-rose-500/10 hover:text-rose-100">
+            <Button variant="ghost" size="sm" onClick={() => setReviewIds(null)} className="text-rose-200 hover:bg-destructive-soft hover:text-rose-100">
               Quitar filtro
             </Button>
           </div>

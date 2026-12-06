@@ -99,12 +99,12 @@ export function QuizView() {
 
   const gradeMessage = (pct: number) => {
     if (pct >= 90)
-      return { text: '¡Impecable! Tu hipocampo está en modo leyenda. 🌟', color: 'text-emerald-400' }
+      return { text: '¡Impecable! Tu hipocampo está en modo leyenda. 🌟', color: 'text-success' }
     if (pct >= 70)
-      return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-amber-400' }
+      return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-warning-foreground' }
     if (pct >= 50)
       return { text: 'Vas bien, pero dale otra vuelta al atlas antes de seguir. 📖', color: 'text-orange-400' }
-    return { text: 'Tranquilo: vuelve al modo Explorar y toca todas las estructuras. 🧠', color: 'text-rose-400' }
+    return { text: 'Tranquilo: vuelve al modo Explorar y toca todas las estructuras. 🧠', color: 'text-destructive-foreground' }
   }
 
   return (
@@ -112,10 +112,10 @@ export function QuizView() {
       {/* ─── INICIO ─── */}
       {phase === 'inicio' && (
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="border-border bg-card/70">
+          <Card className="border-border bg-card">
             <CardContent className="flex flex-col items-center gap-4 p-6 text-center sm:p-8">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-fuchsia-500/15">
-                <Brain className="h-9 w-9 text-fuchsia-400" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft">
+                <Brain className="h-9 w-9 text-primary" />
               </div>
               <div>
                 <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador de práctica</h3>
@@ -125,7 +125,7 @@ export function QuizView() {
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={() => startQuiz('todos')} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+                <Button onClick={() => startQuiz('todos')} className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <Play className="h-4 w-4" /> Quiz completo
                 </Button>
                 <Button variant="outline" onClick={() => startQuiz('extras')}>
@@ -152,7 +152,7 @@ export function QuizView() {
                 </Button>
               </div>
               {best !== null && (
-                <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-warning-foreground">
                   <Medal className="h-4 w-4" /> Tu mejor puntaje: {best}%
                 </p>
               )}
@@ -179,7 +179,7 @@ export function QuizView() {
               exit={{ opacity: 0, x: -30 }}
               transition={{ duration: 0.22 }}
             >
-              <Card className="border-border bg-card/70">
+              <Card className="border-border bg-card">
                 <CardContent className="p-5 sm:p-6">
                   <h3 className="text-lg font-bold leading-snug text-foreground sm:text-xl">
                     {questions[current].question}
@@ -189,13 +189,13 @@ export function QuizView() {
                       const isCorrect = i === questions[current].correct
                       const isChosen = chosen === i
                       let cls =
-                        'border-border bg-card hover:border-fuchsia-400/60 hover:bg-fuchsia-500/10 text-left'
+                        'border-border bg-card hover:border-primary/50 hover:bg-primary-soft text-left'
                       if (chosen !== null) {
                         if (isCorrect)
-                          cls = 'border-emerald-500 bg-emerald-500/15 text-left'
+                          cls = 'border-success bg-success-soft text-left'
                         else if (isChosen)
-                          cls = 'border-rose-500 bg-rose-500/15 text-left'
-                        else cls = 'border-border bg-card/40 text-left opacity-60'
+                          cls = 'border-destructive bg-destructive-soft text-left'
+                        else cls = 'border-border bg-card/60 text-left opacity-60'
                       }
                       return (
                         <button
@@ -208,8 +208,8 @@ export function QuizView() {
                             {String.fromCharCode(65 + i)}
                           </span>
                           <span className="flex-1">{opt}</span>
-                          {chosen !== null && isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />}
-                          {chosen !== null && isChosen && !isCorrect && <XCircle className="h-5 w-5 shrink-0 text-rose-500" />}
+                          {chosen !== null && isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />}
+                          {chosen !== null && isChosen && !isCorrect && <XCircle className="h-5 w-5 shrink-0 text-destructive-foreground" />}
                         </button>
                       )
                     })}
@@ -219,9 +219,9 @@ export function QuizView() {
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5"
+                      className="mt-4 rounded-xl border border-warning/35 bg-warning-soft p-3.5"
                     >
-                      <p className="text-sm font-bold uppercase tracking-wide text-amber-400">
+                      <p className="text-sm font-bold uppercase tracking-wide text-warning-foreground">
                         {chosen === questions[current].correct ? '¡Correcto! 🎉' : 'Casi… la respuesta correcta es la ' + String.fromCharCode(65 + questions[current].correct)}
                       </p>
                       <p className="mt-1 text-sm leading-relaxed text-foreground/90">
@@ -238,7 +238,7 @@ export function QuizView() {
             <Button
               onClick={nextQuestion}
               disabled={chosen === null}
-              className="bg-fuchsia-600 text-white hover:bg-fuchsia-500"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {current + 1 >= questions.length ? 'Ver resultado' : 'Siguiente pregunta'}
             </Button>
@@ -249,10 +249,10 @@ export function QuizView() {
       {/* ─── RESULTADO ─── */}
       {phase === 'resultado' && (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-          <Card className="border-border bg-card/70">
+          <Card className="border-border bg-card">
             <CardContent className="flex flex-col items-center gap-4 p-6 text-center sm:p-8">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500/15">
-                <Trophy className="h-10 w-10 text-amber-400" />
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-warning-soft">
+                <Trophy className="h-10 w-10 text-warning-foreground" />
               </div>
               <div>
                 <p className="text-5xl font-extrabold text-foreground">
@@ -274,7 +274,7 @@ export function QuizView() {
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={() => startQuiz(filter)} className="bg-fuchsia-600 text-white hover:bg-fuchsia-500">
+                <Button onClick={() => startQuiz(filter)} className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <RotateCcw className="h-4 w-4" /> Intentar de nuevo
                 </Button>
                 <Button variant="outline" onClick={() => setPhase('inicio')}>
@@ -282,7 +282,7 @@ export function QuizView() {
                 </Button>
               </div>
               {best !== null && (
-                <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-400">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-warning-foreground">
                   <Medal className="h-4 w-4" /> Mejor puntaje registrado: {best}%
                 </p>
               )}

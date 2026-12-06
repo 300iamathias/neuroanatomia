@@ -3,10 +3,164 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ═══════════════════════════════════════════════════════════════
+   NeuroAtlas v7.2 · Design tokens centralizados
+   Cambia los colores de TODA la app editando solo este bloque.
+   Psicología del color: azules serenos (confianza/enfoque), verde
+   menta (avance), ámbar cálido solo en detalles pequeños
+   (motivación sin robar atención), coral suave para errores
+   (aprende, no castigo). Regla 60-30-10.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Base (60%: fondos claros neutros) ── */
+  --background: #fafbfc;            /* blanco cálido */
+  --background-section: #f1f5f9;    /* gris azulado muy claro */
+  --foreground: #1e293b;            /* texto principal (nunca negro puro) */
+  --muted-foreground: #475569;      /* texto secundario (nunca más claro) */
+
+  /* ── Tarjetas y superficies ── */
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --muted: #eef2f6;
+  --secondary: #e8eef5;
+  --secondary-foreground: #1e293b;
+  --accent: #e3edfe;                /* azul suave de interacción */
+  --accent-foreground: #2a5fd0;
+
+  /* ── 30%: azul sereno primario ── */
+  --primary: #4f8ef7;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3edfe;          /* fondo del ítem activo del sidebar */
+  --ring: #4f8ef7;
+
+  /* ── Acentos semánticos ── */
+  --success: #34c79a;               /* verde menta: progreso y aciertos */
+  --success-soft: #ddf7ee;
+  --success-foreground: #0d7a5c;
+  --warning: #ffb340;               /* ámbar cálido: SOLO detalles pequeños */
+  --warning-soft: #fff3dd;
+  --warning-foreground: #9a6b14;
+  --lavender: #a78bfa;              /* apoyo creativo: quiz y práctica */
+  --lavender-soft: #f0ecfe;
+  --lavender-foreground: #6d4bd8;
+  --destructive: #f27c7c;           /* coral suave, nunca rojo intenso */
+  --destructive-soft: #fdeaea;
+  --destructive-foreground: #b04848;
+
+  /* ── Colores por tema del atlas (pastel suave + tono fuerte para icono) ── */
+  --topic-limbico: #fdeced;         /* rosa muy suave */
+  --topic-limbico-strong: #c95c6a;
+  --topic-lobulos: #e4effe;         /* azul claro */
+  --topic-lobulos-strong: #4f8ef7;
+  --topic-surcos: #f0ecfd;          /* lavanda */
+  --topic-surcos-strong: #7c5ce0;
+  --topic-pares: #e2f6ee;           /* menta */
+  --topic-pares-strong: #1f9d74;
+  --topic-medula: #fff0e2;          /* durazno */
+  --topic-medula-strong: #d97b3f;
+
+  /* ── Bordes y sombras (suaves y difusas) ── */
+  --border: #e2e8f0;
+  --input: #dbe3ec;
+  --shadow-soft: 0 2px 10px rgba(30, 41, 59, 0.05), 0 10px 30px rgba(30, 41, 59, 0.06);
+  --shadow-lift: 0 4px 14px rgba(30, 41, 59, 0.08), 0 16px 40px rgba(30, 41, 59, 0.1);
+
+  /* ── Sidebar ── */
+  --sidebar: #f6f8fb;
+  --sidebar-foreground: #334155;
+  --sidebar-primary: #4f8ef7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3edfe;
+  --sidebar-accent-foreground: #2a5fd0;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #4f8ef7;
+
+  /* ── Gráficos ── */
+  --chart-1: #4f8ef7;
+  --chart-2: #34c79a;
+  --chart-3: #a78bfa;
+  --chart-4: #ffb340;
+  --chart-5: #f27c7c;
+
+  --radius: 1rem;                   /* 16px base; tarjetas grandes 20-24px */
+}
+
+/* ── Modo oscuro: azul grisáceo suave, NUNCA negro ──
+   Mismos roles, tonos ligeramente más brillantes. */
+.dark {
+  --background: #1b2433;
+  --background-section: #202a3c;
+  --foreground: #edf2f7;
+
+  --card: #26324a;
+  --card-foreground: #edf2f7;
+  --popover: #26324a;
+  --popover-foreground: #edf2f7;
+  --muted: #2e3b55;
+  --secondary: #33405c;
+  --secondary-foreground: #edf2f7;
+  --accent: #2c3f63;
+  --accent-foreground: #a8c8ff;
+  /* subtexto más legible en oscuro (mínimo AA sobre tarjetas) */
+  --muted-foreground: #b6c0d1;
+
+  --primary: #6ba1ff;
+  --primary-foreground: #0f1a2b;
+  --primary-soft: #2a3a5c;
+  --ring: #6ba1ff;
+
+  --success: #4ad4ac;
+  --success-soft: #1d3b4f;
+  --success-foreground: #7fe6c6;
+  --warning: #ffc46b;
+  --warning-soft: #3d3323;
+  --warning-foreground: #ffd89a;
+  --lavender: #b9a0ff;
+  --lavender-soft: #312c52;
+  --lavender-foreground: #cdbcff;
+  --destructive: #f58f8f;
+  --destructive-soft: #472d33;
+  --destructive-foreground: #ffb3b3;
+
+  --topic-limbico: #42333a;
+  --topic-limbico-strong: #ef9aa4;
+  --topic-lobulos: #2b3a55;
+  --topic-lobulos-strong: #82aeff;
+  --topic-surcos: #342f52;
+  --topic-surcos-strong: #a68dfa;
+  --topic-pares: #22453c;
+  --topic-pares-strong: #52d6a8;
+  --topic-medula: #4a382c;
+  --topic-medula-strong: #f2a56d;
+
+  --border: #35425f;
+  --input: #3b4966;
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 4px 14px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.35);
+
+  --sidebar: #202a3c;
+  --sidebar-foreground: #c4cede;
+  --sidebar-primary: #6ba1ff;
+  --sidebar-primary-foreground: #0f1a2b;
+  --sidebar-accent: #2a3a5c;
+  --sidebar-accent-foreground: #a8c8ff;
+  --sidebar-border: #35425f;
+  --sidebar-ring: #6ba1ff;
+
+  --chart-1: #6ba1ff;
+  --chart-2: #4ad4ac;
+  --chart-3: #b9a0ff;
+  --chart-4: #ffc46b;
+  --chart-5: #f58f8f;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -33,108 +187,106 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* acentos semánticos como clases de utilidad */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-lavender-foreground: var(--lavender-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-section: var(--background-section);
+  --color-topic-limbico: var(--topic-limbico);
+  --color-topic-limbico-strong: var(--topic-limbico-strong);
+  --color-topic-lobulos: var(--topic-lobulos);
+  --color-topic-lobulos-strong: var(--topic-lobulos-strong);
+  --color-topic-surcos: var(--topic-surcos);
+  --color-topic-surcos-strong: var(--topic-surcos-strong);
+  --color-topic-pares: var(--topic-pares);
+  --color-topic-pares-strong: var(--topic-pares-strong);
+  --color-topic-medula: var(--topic-medula);
+  --color-topic-medula-strong: var(--topic-medula-strong);
   --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  /* ══ Noche índiga: azul-violeta profundo (no negro) ══
-     Psicología aplicada: azules/índigos = calma y enfoque mental (ideal para estudiar);
-     el tinte cromático sube la calidez percibida sin perder el descanso visual de un tema oscuro. */
-  --background: oklch(0.21 0.055 275);
-  --foreground: oklch(0.97 0.01 280);
-  --card: oklch(0.25 0.06 278);
-  --card-foreground: oklch(0.97 0.01 280);
-  --popover: oklch(0.25 0.06 278);
-  --popover-foreground: oklch(0.97 0.01 280);
-  /* magenta vivo = energía y motivación; sustituye al gris del tema shadcn por defecto */
-  --primary: oklch(0.7 0.21 336);
-  --primary-foreground: oklch(0.15 0.03 320);
-  --secondary: oklch(0.31 0.07 280);
-  --secondary-foreground: oklch(0.97 0.01 280);
-  --muted: oklch(0.3 0.06 280);
-  --muted-foreground: oklch(0.75 0.03 285);
-  --accent: oklch(0.32 0.09 290);
-  --accent-foreground: oklch(0.97 0.01 280);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.75 0.06 290 / 18%);
-  --input: oklch(0.75 0.06 290 / 22%);
-  --ring: oklch(0.72 0.19 336);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.25 0.06 278);
-  --sidebar-foreground: oklch(0.97 0.01 280);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.97 0.01 280);
-  --sidebar-accent: oklch(0.32 0.09 290);
-  --sidebar-accent-foreground: oklch(0.97 0.01 280);
-  --sidebar-border: oklch(0.75 0.06 290 / 18%);
-  --sidebar-ring: oklch(0.72 0.19 336);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
   }
   body {
-    /* fondo índigo con brillos de "aurora" fijos detrás de todo (más vida que un color plano) */
-    @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(900px 480px at 8% -10%, oklch(0.45 0.19 330 / 34%), transparent 62%),
-      radial-gradient(1100px 560px at 96% 12%, oklch(0.55 0.15 235 / 30%), transparent 60%),
-      radial-gradient(760px 620px at 50% 112%, oklch(0.5 0.17 300 / 26%), transparent 65%);
-    background-attachment: fixed;
+    /* fondo limpio: sin aurora, sin puntos — calma y espacio en blanco */
+    @apply bg-background text-foreground antialiased;
+    font-size: 16px;
+  }
+  /* foco visible por teclado en toda la app (accesibilidad) */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
-/* Barra de scroll personalizada para paneles de contenido */
+/* ── Transiciones suaves 150-250ms, nada parpadeante ── */
+button, a, input, select, [role='button'] {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
+    box-shadow 200ms ease, transform 180ms ease;
+}
+
+/* ── Sombras suaves reutilizables ── */
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+.shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/* ── Fondo de los diagramas anatómicos (claro cálido; en oscuro, azul grisáceo) ── */
+.diagram-bg {
+  fill: url(#diagramGrad);
+}
+/* el gradiente se define por tema con CSS puro (los <defs> SVG usan var() en stop-color) */
+:root {
+  --diagram-bg-top: #fdfdfb;
+  --diagram-bg-bottom: #eef1f7;
+  /* silueta cerebral y etiquetas (anatómico cálido en claro) */
+  --diag-brain: #f3ece2;
+  --diag-brain-stroke: #d9cbb8;
+  --diag-para: #e8b48f;
+  --diag-cb: #e5ddd3;
+  --diag-label: #3a3a4a;
+  --diag-label-halo: rgba(255, 255, 255, 0.9);
+}
+.dark {
+  --diagram-bg-top: #243044;
+  --diagram-bg-bottom: #1d2739;
+  /* en oscuro: silueta azulada más profunda y etiqueta clara */
+  --diag-brain: #2e3a52;
+  --diag-brain-stroke: #46557a;
+  --diag-para: #4a4160;
+  --diag-cb: #35425f;
+  --diag-label: #dfe6f2;
+  --diag-label-halo: rgba(20, 28, 43, 0.85);
+}
+
+/* Barra de scroll discreta y amigable */
 .nice-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(217, 70, 239, 0.45) transparent;
+  scrollbar-color: rgba(79, 142, 247, 0.35) transparent;
 }
 .nice-scrollbar::-webkit-scrollbar {
   width: 8px;
@@ -143,9 +295,12 @@
   background: transparent;
 }
 .nice-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(217, 70, 239, 0.35);
+  background: rgba(79, 142, 247, 0.28);
   border-radius: 9999px;
 }
 .nice-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(217, 70, 239, 0.6);
+  background: rgba(79, 142, 247, 0.5);
+}
+.dark .nice-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(107, 161, 255, 0.35);
 }

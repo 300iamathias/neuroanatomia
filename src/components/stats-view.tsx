@@ -11,14 +11,14 @@ import {
   type TabId,
 } from '@/lib/usage-stats'
 
-// Etiquetas y colores de pestaña (coherentes con el tono del menú superior)
+// Etiquetas y colores de pestaña (paleta v7.2: cada modo con su tono pastel)
 const TAB_META: Record<TabId, { label: string; bar: string; chip: string }> = {
-  explorar: { label: 'Explorar', bar: 'bg-amber-400', chip: 'text-amber-200' },
-  tarjetas: { label: 'Tarjetas', bar: 'bg-violet-400', chip: 'text-violet-200' },
-  quiz: { label: 'Quiz', bar: 'bg-fuchsia-400', chip: 'text-fuchsia-200' },
-  banco: { label: 'Banco de preguntas', bar: 'bg-cyan-400', chip: 'text-cyan-200' },
-  practico: { label: 'Práctico', bar: 'bg-emerald-400', chip: 'text-emerald-200' },
-  estadisticas: { label: 'Estadísticas', bar: 'bg-sky-400', chip: 'text-sky-200' },
+  explorar: { label: 'Explorar', bar: 'bg-topic-medula-strong', chip: 'text-topic-medula-strong' },
+  tarjetas: { label: 'Tarjetas', bar: 'bg-topic-surcos-strong', chip: 'text-topic-surcos-strong' },
+  quiz: { label: 'Quiz', bar: 'bg-topic-limbico-strong', chip: 'text-topic-limbico-strong' },
+  banco: { label: 'Banco de preguntas', bar: 'bg-topic-lobulos-strong', chip: 'text-topic-lobulos-strong' },
+  practico: { label: 'Práctico', bar: 'bg-topic-pares-strong', chip: 'text-topic-pares-strong' },
+  estadisticas: { label: 'Estadísticas', bar: 'bg-primary', chip: 'text-primary' },
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -48,14 +48,12 @@ function StatCard({
   hint?: string
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card/50 p-4">
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-soft sm:p-5">
       <div className="flex items-center gap-2 text-muted-foreground">
         <Icon className="h-4 w-4" aria-hidden />
         <span className="text-sm font-medium">{label}</span>
       </div>
-      <p className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-        {value}
-      </p>
+      <p className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
     </div>
   )
@@ -95,9 +93,9 @@ export function StatsView() {
   return (
     <div className="space-y-5">
       {/* Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-sky-400/30 bg-gradient-to-r from-sky-500/10 via-cyan-500/10 to-violet-500/10 p-4 sm:p-5">
+      <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-r from-primary-soft via-card to-lavender-soft p-5 shadow-soft sm:p-6">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300">
+          <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <ChartColumn className="h-5 w-5" aria-hidden />
           </div>
           <div>
@@ -143,7 +141,7 @@ export function StatsView() {
       {/* Tiempo por pestaña */}
       <section
         aria-labelledby="stats-per-tab"
-        className="rounded-2xl border border-border bg-card/50 p-4 sm:p-5"
+        className="rounded-2xl border border-border bg-card p-4 sm:p-5"
       >
         <h3 id="stats-per-tab" className="text-base font-bold tracking-tight text-foreground">
           ¿Dónde pasa tu tiempo?
@@ -169,7 +167,7 @@ export function StatsView() {
                       )}
                     </span>
                   </div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-white/10" role="presentation">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-section" role="presentation">
                     <motion.div
                       className={`h-full rounded-full ${t.bar}`}
                       initial={{ width: 0 }}
@@ -187,7 +185,7 @@ export function StatsView() {
       {/* Constancia */}
       <section
         aria-labelledby="stats-days"
-        className="rounded-2xl border border-border bg-card/50 p-4 sm:p-5"
+        className="rounded-2xl border border-border bg-card p-4 sm:p-5"
       >
         <div className="flex items-center justify-between gap-3">
           <h3 id="stats-days" className="text-base font-bold tracking-tight text-foreground">
@@ -202,8 +200,8 @@ export function StatsView() {
               title={`${d.label}${d.active ? ' · día de estudio' : ''}`}
               className={`flex h-8 items-center justify-center rounded-md border text-[10px] font-bold ${
                 d.active
-                  ? 'border-emerald-400/50 bg-emerald-500/25 text-emerald-200'
-                  : 'border-white/10 bg-white/5 text-muted-foreground/60'
+                  ? 'border-success/40 bg-success-soft text-success-foreground'
+                  : 'border-border bg-section text-muted-foreground/60'
               }`}
             >
               {d.label}
@@ -216,7 +214,7 @@ export function StatsView() {
       </section>
 
       {/* Privacidad + reinicio */}
-      <section className="rounded-2xl border border-border bg-card/50 p-4 sm:p-5">
+      <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
             <Eye className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -228,7 +226,7 @@ export function StatsView() {
           </div>
           <button
             onClick={handleReset}
-            className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-all hover:border-red-400/40 hover:text-red-300"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-section px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-all hover:border-red-400/40 hover:text-red-300"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden />
             Borrar estadísticas

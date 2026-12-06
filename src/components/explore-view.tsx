@@ -165,116 +165,118 @@ export function ExploreView({
     else onStructureSelect(topic.structures[0].id)
   }
 
+  /** Tarjeta de tema del selector (la de pares agrupa I–XII con subselector) */
+  const renderTopicCard = (t: (typeof TOPICS)[number]) => {
+    const Icon = TOPIC_ICONS[t.icon] ?? Brain
+    const active = t.id === topicId
+    const isParesCard = t.id === 'pares16'
+    const pares712 = getTopic('pares712')
+    const studiedCount = t.structures.filter((s) => studiedIds.has(s.id)).length + (isParesCard ? pares712.structures.filter((s) => studiedIds.has(s.id)).length : 0)
+    const totalCount = t.structures.length + (isParesCard ? pares712.structures.length : 0)
+    const activePares = active || topicId === 'pares712'
+    // paleta por tema (clases estáticas para que Tailwind las detecte)
+    const tones =
+      t.id === 'limbico'
+        ? {
+            border: 'border-fuchsia-500/70',
+            bg: 'bg-fuchsia-500/10',
+            glow: 'shadow-[0_0_24px_rgba(217,70,239,0.16)]',
+            icon: 'bg-fuchsia-500',
+            title: 'text-fuchsia-300',
+            bar: 'from-fuchsia-500 to-rose-400',
+            hover: 'hover:border-fuchsia-500/40',
+          }
+        : t.id === 'lobulos'
+          ? {
+              border: 'border-violet-500/70',
+              bg: 'bg-violet-500/10',
+              glow: 'shadow-[0_0_24px_rgba(139,92,246,0.16)]',
+              icon: 'bg-violet-500',
+              title: 'text-violet-300',
+              bar: 'from-violet-500 to-indigo-400',
+              hover: 'hover:border-violet-500/40',
+            }
+          : {
+              border: 'border-cyan-500/70',
+              bg: 'bg-cyan-500/10',
+              glow: 'shadow-[0_0_24px_rgba(34,211,238,0.16)]',
+              icon: 'bg-cyan-500',
+              title: 'text-cyan-300',
+              bar: 'from-cyan-500 to-sky-400',
+              hover: 'hover:border-cyan-500/40',
+            }
+    const cardActive = isParesCard ? activePares : active
+    return (
+      <div key={t.id}>
+        <button
+          onClick={() => onTopicChange(t.id as TopicId)}
+          aria-pressed={cardActive}
+          className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 ${
+            cardActive ? `${tones.border} ${tones.bg} ${tones.glow}` : `border-border bg-card/60 ${tones.hover} hover:bg-card`
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <div
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                cardActive ? `${tones.icon} text-white` : 'bg-muted text-muted-foreground'
+              }`}
+            >
+              <Icon className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <p className={`truncate text-sm font-bold sm:text-base ${cardActive ? tones.title : 'text-foreground'}`}>
+                {isParesCard ? 'Pares craneales' : t.title}
+              </p>
+              <p className="truncate text-xs text-muted-foreground">{isParesCard ? 'Los 12 nervios · I–XII' : t.subtitle}</p>
+            </div>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className={`h-full rounded-full bg-gradient-to-r ${tones.bar} transition-all duration-500`}
+              style={{ width: `${(studiedCount / totalCount) * 100}%` }}
+            />
+          </div>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            {studiedCount}/{totalCount} estudiadas
+          </p>
+        </button>
+
+        {/* Subselector I–VI / VII–XII (solo en la tarjeta de pares craneales activa) */}
+        {isParesCard && activePares && (
+          <div className="mt-2 flex gap-2" role="group" aria-label="Rango de pares craneales">
+            <Button
+              size="sm"
+              variant={topicId === 'pares16' ? 'default' : 'outline'}
+              onClick={() => onTopicChange('pares16')}
+              aria-pressed={topicId === 'pares16'}
+              className={topicId === 'pares16' ? 'bg-cyan-600 text-white hover:bg-cyan-500' : ''}
+            >
+              I–VI
+            </Button>
+            <Button
+              size="sm"
+              variant={topicId === 'pares712' ? 'default' : 'outline'}
+              onClick={() => onTopicChange('pares712')}
+              aria-pressed={topicId === 'pares712'}
+              className={topicId === 'pares712' ? 'bg-cyan-600 text-white hover:bg-cyan-500' : ''}
+            >
+              VII–XII
+            </Button>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-5">
-      {/* Selector de tema: cada tema con su color (fucsia=emociones, violeta=memoria, cian=precisión) */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {SELECTOR_TOPICS.map((t) => {
-          const Icon = TOPIC_ICONS[t.icon] ?? Brain
-          const active = t.id === topicId
-          // La tarjeta única «Pares craneales» (pares16) agrupa I–VI y VII–XII
-          const isParesCard = t.id === 'pares16'
-          const pares712 = getTopic('pares712')
-          const studiedCount = t.structures.filter((s) => studiedIds.has(s.id)).length + (isParesCard ? pares712.structures.filter((s) => studiedIds.has(s.id)).length : 0)
-          const totalCount = t.structures.length + (isParesCard ? pares712.structures.length : 0)
-          const activePares = active || topicId === 'pares712'
-          // paleta por tema (clases estáticas para que Tailwind las detecte)
-          const tones =
-            t.id === 'limbico'
-              ? {
-                  border: 'border-fuchsia-500/70',
-                  bg: 'bg-fuchsia-500/10',
-                  glow: 'shadow-[0_0_24px_rgba(217,70,239,0.16)]',
-                  icon: 'bg-fuchsia-500',
-                  title: 'text-fuchsia-300',
-                  bar: 'from-fuchsia-500 to-rose-400',
-                  hover: 'hover:border-fuchsia-500/40',
-                }
-              : t.id === 'lobulos'
-                ? {
-                    border: 'border-violet-500/70',
-                    bg: 'bg-violet-500/10',
-                    glow: 'shadow-[0_0_24px_rgba(139,92,246,0.16)]',
-                    icon: 'bg-violet-500',
-                    title: 'text-violet-300',
-                    bar: 'from-violet-500 to-indigo-400',
-                    hover: 'hover:border-violet-500/40',
-                  }
-                : {
-                    border: 'border-cyan-500/70',
-                    bg: 'bg-cyan-500/10',
-                    glow: 'shadow-[0_0_24px_rgba(34,211,238,0.16)]',
-                    icon: 'bg-cyan-500',
-                    title: 'text-cyan-300',
-                    bar: 'from-cyan-500 to-sky-400',
-                    hover: 'hover:border-cyan-500/40',
-                  }
-          const cardActive = isParesCard ? activePares : active
-          return (
-            <div key={t.id} className={isParesCard ? 'sm:col-span-1' : undefined}>
-              <button
-                onClick={() => onTopicChange(t.id as TopicId)}
-                aria-pressed={cardActive}
-                className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 ${
-                  cardActive
-                    ? `${tones.border} ${tones.bg} ${tones.glow}`
-                    : `border-border bg-card/60 ${tones.hover} hover:bg-card`
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                      cardActive ? `${tones.icon} text-white` : 'bg-muted text-muted-foreground'
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className={`truncate text-sm font-bold sm:text-base ${cardActive ? tones.title : 'text-foreground'}`}>
-                      {isParesCard ? 'Pares craneales' : t.title}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {isParesCard ? 'Los 12 nervios · I–XII' : t.subtitle}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                  <div
-                    className={`h-full rounded-full bg-gradient-to-r ${tones.bar} transition-all duration-500`}
-                    style={{ width: `${(studiedCount / totalCount) * 100}%` }}
-                  />
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {studiedCount}/{totalCount} estudiadas
-                </p>
-              </button>
-
-              {/* Subselector I–VI / VII–XII (solo en la tarjeta de pares craneales activa) */}
-              {isParesCard && activePares && (
-                <div className="mt-2 flex gap-2" role="group" aria-label="Rango de pares craneales">
-                  <Button
-                    size="sm"
-                    variant={topicId === 'pares16' ? 'default' : 'outline'}
-                    onClick={() => onTopicChange('pares16')}
-                    aria-pressed={topicId === 'pares16'}
-                    className={topicId === 'pares16' ? 'bg-cyan-600 text-white hover:bg-cyan-500' : ''}
-                  >
-                    I–VI
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={topicId === 'pares712' ? 'default' : 'outline'}
-                    onClick={() => onTopicChange('pares712')}
-                    aria-pressed={topicId === 'pares712'}
-                    className={topicId === 'pares712' ? 'bg-cyan-600 text-white hover:bg-cyan-500' : ''}
-                  >
-                    VII–XII
-                  </Button>
-                </div>
-              )}
-            </div>
-          )
-        })}
+      {/* Selector de tema: 3 tarjetas arriba y las 2 de neuroanatomía nueva (pares + médula)
+          parten la fila de abajo a mitades exactas — sin huecos muertos */}
+      <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {SELECTOR_TOPICS.slice(0, 3).map((t) => renderTopicCard(t))}
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{SELECTOR_TOPICS.slice(3).map((t) => renderTopicCard(t))}</div>
       </div>
 
       {/* Descripción del tema */}
@@ -304,7 +306,7 @@ export function ExploreView({
             </Card>
           ) : (
             <Card className="border-dashed border-border bg-card/40">
-              <CardContent className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 p-6 text-center">
+              <CardContent className="flex h-full min-h-[220px] flex-col items-center justify-center gap-3 p-6 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-fuchsia-500/15">
                   <Target className="h-7 w-7 text-fuchsia-400" />
                 </div>

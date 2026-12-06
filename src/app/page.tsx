@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Brain, ChartColumn, Compass, Layers, ClipboardList, Library, PartyPopper, Share2, Stethoscope, Trophy } from 'lucide-react'
+import { Brain, Flame, Menu, Trophy, Zap } from 'lucide-react'
 import { ExploreView } from '@/components/explore-view'
 import { FlashcardsView } from '@/components/flashcards-view'
 import { QuizView } from '@/components/quiz-view'
@@ -11,51 +11,13 @@ import { UnitsView } from '@/components/units-view'
 import { StatsView } from '@/components/stats-view'
 import { NeuralBackground } from '@/components/neural-background'
 import { AchievementsDialog } from '@/components/achievements-dialog'
+import { AppSidebar, MobileTabBar, SidebarDrawer, itemAccent, type TabId } from '@/components/app-sidebar'
 import { TOTAL_STRUCTURES, type TopicId } from '@/lib/anatomy-data'
 import { EXTRA_TOTAL_STRUCTURES } from '@/lib/neuro-extra-data'
 import { buildShareText, getLevelInfo, getStreak, getUnlockedIds, getXp, recordShare, recordStudy } from '@/lib/gamification'
 import { confettiBurst, confettiParty } from '@/lib/confetti'
 import { endSession, recordHeartbeat, startSession, touchSession } from '@/lib/usage-stats'
 import { trackEvent } from '@/lib/analytics'
-
-type TabId = 'explorar' | 'tarjetas' | 'quiz' | 'banco' | 'practico' | 'estadisticas'
-
-// Acento de color por pestaña (psicología del color: cada modo con su intención)
-const TAB_TONES: Record<TabId, { active: string; idle: string }> = {
-  explorar: {
-    active: 'border-amber-400/70 bg-amber-500/15 text-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.18)]',
-    idle: 'hover:border-amber-400/40 hover:text-amber-200',
-  },
-  tarjetas: {
-    active: 'border-violet-400/70 bg-violet-500/15 text-violet-200 shadow-[0_0_16px_rgba(139,92,246,0.18)]',
-    idle: 'hover:border-violet-400/40 hover:text-violet-200',
-  },
-  quiz: {
-    active: 'border-fuchsia-400/70 bg-fuchsia-500/15 text-fuchsia-200 shadow-[0_0_16px_rgba(217,70,239,0.2)]',
-    idle: 'hover:border-fuchsia-400/40 hover:text-fuchsia-200',
-  },
-  banco: {
-    active: 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.18)]',
-    idle: 'hover:border-cyan-400/40 hover:text-cyan-200',
-  },
-  practico: {
-    active: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.18)]',
-    idle: 'hover:border-emerald-400/40 hover:text-emerald-200',
-  },
-  estadisticas: {
-    active: 'border-sky-400/70 bg-sky-500/15 text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.18)]',
-    idle: 'hover:border-sky-400/40 hover:text-sky-200',
-  },
-}
-
-const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'explorar', label: 'Explorar', icon: Compass },
-  { id: 'tarjetas', label: 'Tarjetas', icon: Layers },
-  { id: 'quiz', label: 'Quiz', icon: ClipboardList },
-  { id: 'banco', label: 'Banco de preguntas', icon: Library },
-  { id: 'practico', label: 'Práctico', icon: Stethoscope },
-  { id: 'estadisticas', label: 'Estadísticas', icon: ChartColumn },
-]
 
 const STORAGE_KEY = 'neuroatlas-studied'
 const TOTAL_ALL = TOTAL_STRUCTURES + EXTRA_TOTAL_STRUCTURES
@@ -71,6 +33,8 @@ export default function Home() {
   const [streak, setStreak] = useState(0)
   const [unlockedCount, setUnlockedCount] = useState(0)
   const [achOpen, setAchOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const studiedRef = useRef<Set<string>>(new Set())
   // pestaña activa para las estadísticas de uso (ref: los listeners no se re-suscriben)
   const tabRef = useRef<TabId>('explorar')
@@ -175,162 +139,169 @@ export default function Home() {
   const pct = Math.round((studiedIds.size / TOTAL_ALL) * 100)
   const complete = studiedIds.size >= TOTAL_ALL
   const level = getLevelInfo(xp)
+  const accent = itemAccent(tab)
 
   return (
-    // fondo transparente: se ve el índigo + aurora del body y las neuronas animadas detrás
+    // el body aporta el fondo índigo + aurora; las neuronas animadas van detrás
     <div className="relative flex min-h-screen flex-col text-foreground">
       {/* ═══ FONDO NEURONAL ANIMADO ═══ */}
       <NeuralBackground />
 
-      {/* ═══ HEADER ═══ */}
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#141833]/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-amber-400 shadow-[0_0_20px_rgba(217,70,239,0.35)]">
-              <Brain className="h-6 w-6 text-white" />
-            </div>
-            <div>
-              <h1 className="bg-gradient-to-r from-fuchsia-300 via-violet-300 to-amber-200 bg-clip-text text-lg font-extrabold tracking-tight text-transparent sm:text-xl">
+      {/* ═══ SIDEBAR DE ESCRITORIO (fija a la izquierda) ═══ */}
+      <AppSidebar
+        tab={tab}
+        onTabChange={switchTab}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        xp={xp}
+        streak={streak}
+        unlockedCount={unlockedCount}
+        studied={studiedIds.size}
+        total={TOTAL_ALL}
+        onOpenAchievements={() => setAchOpen(true)}
+        onShare={handleShare}
+      />
+
+      {/* ═══ DRAWER DE MÓVIL ═══ */}
+      <SidebarDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        tab={tab}
+        onTabChange={switchTab}
+        xp={xp}
+        streak={streak}
+        unlockedCount={unlockedCount}
+        studied={studiedIds.size}
+        total={TOTAL_ALL}
+        onOpenAchievements={() => setAchOpen(true)}
+        onShare={handleShare}
+      />
+
+      {/* ═══ COLUMNA PRINCIPAL (desplazada a la derecha de la sidebar en escritorio) ═══ */}
+      <div
+        className={`relative z-10 flex min-h-screen flex-col transition-[padding] duration-300 ${
+          sidebarCollapsed ? 'lg:pl-[76px]' : 'lg:pl-[248px]'
+        }`}
+      >
+        {/* ── Topbar compacta ── */}
+        <header className="sticky top-0 z-20 border-b border-white/15 bg-[#141833]/85 shadow-[0_1px_0_rgba(0,0,0,0.25)] backdrop-blur-md">
+          <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
+            {/* hamburguesa (solo móvil) */}
+            <button
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Abrir menú"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-fuchsia-400/50 hover:text-fuchsia-300 lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+
+            {/* logo compacto en móvil (la sidebar ya lo tiene en escritorio) */}
+            <div className="flex items-center gap-2.5 lg:hidden">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-amber-400 shadow-[0_0_16px_rgba(217,70,239,0.3)]">
+                <Brain className="h-4.5 w-4.5 text-white" />
+              </div>
+              <p className="bg-gradient-to-r from-fuchsia-300 via-violet-300 to-amber-200 bg-clip-text text-base font-extrabold tracking-tight text-transparent">
                 NeuroAtlas
-              </h1>
-              <p className="text-[11px] text-muted-foreground sm:text-xs">
-                Sistema límbico · Lóbulos · Surcos y giros · Práctico
               </p>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2" aria-label={`Progreso: ${pct}% estudiado`}>
-            {complete && (
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="hidden items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-400 sm:flex"
+            {/* título de la vista actual (escritorio) */}
+            <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ backgroundColor: `${accent}22`, color: accent }}>
+                <Zap className="h-4 w-4" />
+              </span>
+              <h1 className="truncate text-lg font-extrabold tracking-tight text-white">{VIEW_TITLES[tab]}</h1>
+              <span className="h-1 w-1 rounded-full bg-white/25" aria-hidden />
+              <p className="hidden truncate text-xs text-muted-foreground xl:inline">{VIEW_SUBTITLES[tab]}</p>
+            </div>
+
+            {/* en escritorio el estado vive en el sidebar; en móvil, chips compactos */}
+            <div className="ml-auto flex items-center gap-2 lg:hidden" aria-label={`Progreso: ${pct}% estudiado`}>
+              <span
+                title={streak > 0 ? `Racha de estudio: ${streak} ${streak === 1 ? 'día' : 'días'} seguidos 🔥` : 'Estudia hoy para empezar tu racha 🔥'}
+                className="flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300"
               >
-                <PartyPopper className="h-3.5 w-3.5" /> ¡Cerebro completo!
-              </motion.span>
-            )}
-
-            {/* Racha diaria */}
-            <span
-              title={streak > 0 ? `Racha de estudio: ${streak} ${streak === 1 ? 'día' : 'días'} seguidos 🔥` : 'Estudia hoy para empezar tu racha 🔥'}
-              className="flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300"
-            >
-              🔥 {streak}
-            </span>
-
-            {/* Nivel */}
-            <span
-              title={level.next ? `${level.current.name} · ${level.toNext} XP para ${level.next.name}` : `${level.current.name} · ¡nivel máximo!`}
-              className="flex items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 text-xs font-bold text-violet-300"
-            >
-              ⚡ Lv {level.index + 1}
-              <span className="hidden sm:inline">· {level.current.name}</span>
-            </span>
-
-            {/* Logros */}
-            <button
-              onClick={() => setAchOpen(true)}
-              aria-label={`Ver logros: ${unlockedCount} desbloqueados`}
-              title="Ver logros 🏆"
-              className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-amber-300 transition-all hover:border-amber-400/50 hover:bg-amber-500/10"
-            >
-              <Trophy className="h-4 w-4" />
-              {unlockedCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-black">
-                  {unlockedCount}
-                </span>
-              )}
-            </button>
-
-            {/* Compartir */}
-            <button
-              onClick={handleShare}
-              aria-label="Compartir mi progreso"
-              title="Comparte tu progreso 📤 (+10 XP)"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-fuchsia-300 transition-all hover:border-fuchsia-400/50 hover:bg-fuchsia-500/10"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
-
-            {/* Barra de estructuras */}
-            <div className="w-36 sm:w-48">
-              <div className="mb-1 flex justify-between text-[11px] font-medium text-muted-foreground">
-                <span>Tu progreso</span>
-                <span>
-                  {studiedIds.size}/{TOTAL_ALL}
-                </span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400"
-                  animate={{ width: hydrated ? `${pct}%` : '0%' }}
-                  transition={{ duration: 0.6 }}
-                />
-              </div>
+                <Flame className="h-3.5 w-3.5" />
+                {streak}
+              </span>
+              <span
+                title={level.next ? `${level.current.name} · ${level.toNext} XP para ${level.next.name}` : `${level.current.name} · ¡nivel máximo!`}
+                className="flex items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 text-xs font-bold text-violet-300"
+              >
+                <Zap className="h-3.5 w-3.5" /> Lv {level.index + 1}
+              </span>
+              <button
+                onClick={() => setAchOpen(true)}
+                aria-label={`Ver logros: ${unlockedCount} desbloqueados`}
+                title="Ver logros 🏆"
+                className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-amber-300 transition-all hover:border-amber-400/50 hover:bg-amber-500/10"
+              >
+                <Trophy className="h-4 w-4" />
+                {unlockedCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-black">
+                    {unlockedCount}
+                  </span>
+                )}
+              </button>
             </div>
           </div>
-        </div>
+        </header>
 
-        {/* Tabs */}
-        <nav className="mx-auto max-w-6xl px-4 pb-3 sm:px-6" aria-label="Modos de estudio">
-          <div className="nice-scrollbar flex gap-2 overflow-x-auto pb-1">
-            {TABS.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                onClick={() => switchTab(id)}
-                aria-current={tab === id ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-all sm:px-4 ${
-                  tab === id
-                    ? TAB_TONES[id].active
-                    : `border-white/10 bg-white/5 text-muted-foreground ${TAB_TONES[id].idle}`
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </button>
-            ))}
+        {/* ═══ CONTENIDO ═══ */}
+        <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 sm:pb-10 sm:pt-7">
+          {tab === 'explorar' && (
+            <ExploreView
+              topicId={topicId}
+              onTopicChange={(t) => {
+                setTopicId(t)
+                setSelectedId(null)
+              }}
+              selectedId={selectedId}
+              onStructureSelect={handleStructureSelect}
+              studiedIds={studiedIds}
+            />
+          )}
+          {tab === 'tarjetas' && <FlashcardsView onStudied={markStudied} />}
+          {tab === 'quiz' && <QuizView />}
+          {tab === 'banco' && <QuestionBankView />}
+          {tab === 'practico' && <UnitsView studiedIds={studiedIds} onStudied={markStudied} />}
+          {tab === 'estadisticas' && <StatsView />}
+        </main>
+
+        {/* ═══ FOOTER ═══ */}
+        <footer className="relative z-10 mt-auto hidden border-t border-white/10 bg-[#141833]/60 lg:block">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <p className="text-sm text-muted-foreground">
+              🧠 Estudia un poco cada día: tu hipocampo consolida los recuerdos mientras duermes.
+            </p>
+            <p className="text-sm font-semibold text-fuchsia-300/80">NeuroAtlas v7.1.0 · Tu laboratorio de neuroanatomía</p>
           </div>
-        </nav>
-      </header>
+        </footer>
+      </div>
 
-      {/* ═══ CONTENIDO ═══ */}
-      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6 sm:py-7">
-        {tab === 'explorar' && (
-          <ExploreView
-            topicId={topicId}
-            onTopicChange={(t) => {
-              setTopicId(t)
-              setSelectedId(null)
-            }}
-            selectedId={selectedId}
-            onStructureSelect={handleStructureSelect}
-            studiedIds={studiedIds}
-          />
-        )}
-        {tab === 'tarjetas' && <FlashcardsView onStudied={markStudied} />}
-        {tab === 'quiz' && <QuizView />}
-        {tab === 'banco' && <QuestionBankView />}
-        {tab === 'practico' && <UnitsView studiedIds={studiedIds} onStudied={markStudied} />}
-        {tab === 'estadisticas' && <StatsView />}
-      </main>
-
-      {/* ═══ FOOTER (pegado abajo) ═══ */}
-      <footer className="relative z-10 mt-auto border-t border-white/10 bg-[#141833]/60">
-        <div
-          className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left"
-          style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-        >
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            🧠 Estudia un poco cada día: tu hipocampo consolida los recuerdos mientras duermes.
-          </p>
-          <p className="text-xs font-semibold text-fuchsia-300/80">
-            NeuroAtlas v7.0.0 · Tu laboratorio de neuroanatomía
-          </p>
-        </div>
-      </footer>
+      {/* ═══ NAV INFERIOR MÓVIL (estilo app nativa) ═══ */}
+      <MobileTabBar tab={tab} onTabChange={switchTab} />
 
       {/* ═══ DIÁLOGO DE LOGROS ═══ */}
       <AchievementsDialog open={achOpen} onOpenChange={setAchOpen} />
     </div>
   )
+}
+
+const VIEW_TITLES: Record<TabId, string> = {
+  explorar: 'Explorar',
+  tarjetas: 'Tarjetas',
+  quiz: 'Quiz',
+  banco: 'Banco de preguntas',
+  practico: 'Práctico',
+  estadisticas: 'Estadísticas',
+}
+
+const VIEW_SUBTITLES: Record<TabId, string> = {
+  explorar: 'Toca cada estructura del diagrama para estudiarla',
+  tarjetas: 'Memoriza con tarjetas que se voltean',
+  quiz: 'Simulador de práctica con explicación inmediata',
+  banco: 'Las preguntas de estudio, una por una',
+  practico: 'Los temas de la parte práctica (Unidades 1 y 2)',
+  estadisticas: 'Tu tiempo de estudio y tu evolución',
 }

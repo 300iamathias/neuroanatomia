@@ -245,7 +245,7 @@ export function LimbicDiagram({ selectedId, onSelect }: DiagramProps) {
           stroke={is('cuerpo-calloso') ? '#ffffff' : '#f3e9d8'}
         />
       </Region>
-      <PlainText text="cuerpo calloso" x={600} y={228} size={10.5} fill="#5b4a3a" weight={600} />
+      <PlainText text="cuerpo calloso" x={600} y={228} size={10.5} fill="#ffffff" weight={700} />
 
       {/* Fórnix */}
       <Region id="fornix" name="Fórnix" active={is('fornix')} onSelect={onSelect}>

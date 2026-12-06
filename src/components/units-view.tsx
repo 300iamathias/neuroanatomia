@@ -439,7 +439,7 @@ function PracticalMode() {
   const gradeMessage = (score: number) => {
     if (score >= 14) return { text: '¡Nivel 3 puro! Dominas el tema por completo. 🌟', color: 'text-success' }
     if (score >= 11) return { text: '¡Muy bien! Solo pule límites y relaciones de algunas estructuras. 💪', color: 'text-warning-foreground' }
-    if (score >= 7) return { text: 'Vas por buen camino: repasa las que te fallaron en el modo Estudiar. 📖', color: 'text-orange-400' }
+    if (score >= 7) return { text: 'Vas por buen camino: repasa las que te fallaron en el modo Estudiar. 📖', color: 'text-warning-foreground' }
     return { text: 'Tranquilo/a: el simulador es para aprender. Dale otra vuelta al diagrama y reintenta. 🧠', color: 'text-destructive-foreground' }
   }
 
@@ -454,8 +454,8 @@ function PracticalMode() {
                 <Stethoscope className="h-9 w-9 text-warning-foreground" />
               </div>
               <div>
-                <h3 className="text-xl font-extrabold text-foreground sm:text-2xl">Simulador de práctica</h3>
-                <p className="mt-1.5 max-w-xl text-sm text-muted-foreground">
+                <h3 className="text-[28px] font-extrabold leading-tight tracking-tight text-foreground">Práctica</h3>
+                <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
                   Practica a tu ritmo: se proyecta una imagen con <strong>5 estructuras numeradas</strong>, tienes{' '}
                   <strong>15 minutos</strong> y después comparas tu respuesta con la del atlas para ver qué tan bien la
                   tienes.
@@ -476,7 +476,7 @@ function PracticalMode() {
                           : r.pts === 2
                             ? 'bg-warning/20 text-warning-foreground'
                             : r.pts === 1
-                              ? 'bg-orange-500/20 text-orange-400'
+                              ? 'bg-orange-500/20 text-warning-foreground'
                               : 'bg-rose-500/20 text-destructive-foreground'
                       }`}
                     >
@@ -498,7 +498,7 @@ function PracticalMode() {
                     aria-pressed={choice === 'mezcla'}
                     className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                       choice === 'mezcla'
-                        ? 'border-amber-400/70 bg-warning-soft text-amber-200'
+                        ? 'border-amber-400/70 bg-warning-soft text-warning-foreground'
                         : 'border-border bg-card text-foreground/80 hover:border-warning/50'
                     }`}
                   >
@@ -511,7 +511,7 @@ function PracticalMode() {
                       aria-pressed={choice === t.id}
                       className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                         choice === t.id
-                          ? 'border-amber-400/70 bg-warning-soft text-amber-200'
+                          ? 'border-amber-400/70 bg-warning-soft text-warning-foreground'
                           : 'border-border bg-card text-foreground/80 hover:border-warning/50'
                       }`}
                     >
@@ -698,7 +698,7 @@ function PracticalMode() {
                                       : r.pts === 2
                                         ? 'border-amber-500/50 bg-warning-soft text-warning-foreground hover:bg-warning/20'
                                         : r.pts === 1
-                                          ? 'border-orange-500/50 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20'
+                                          ? 'border-orange-500/50 bg-orange-500/10 text-warning-foreground hover:bg-orange-500/20'
                                           : 'border-rose-500/50 bg-destructive-soft text-destructive-foreground hover:bg-rose-500/20'
                                   }`}
                                 >
@@ -792,17 +792,15 @@ export function UnitsView({
         <div>
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
             <Stethoscope className="h-6 w-6 text-warning-foreground" />
-            Práctica de neuroanatomía · Unidades 1 y 2
+            Práctica
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            El <strong className="text-fuchsia-200">Simulador de práctica</strong> te espera aquí mismo: una imagen con
-            5 estructuras numeradas, 15 minutos y hasta 15 puntos. Abajo tienes los 6 temas clásicos —división del
-            sistema nervioso, meninges, planos, áreas funcionales, ventrículos y tallo cerebral— con sus diagramas,
-            notas clínicas y el vocabulario preciso para describirlos.
+          <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+            Una imagen con 5 estructuras numeradas, 15 minutos y hasta 15 puntos. Abajo tienes los 6 temas clásicos
+            con sus diagramas, notas clínicas y el vocabulario preciso para describirlos.
           </p>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+          <div className="mt-2 flex flex-wrap gap-1.5 text-[13px] font-semibold">
             <span className="rounded-full bg-warning-soft px-2.5 py-1 text-warning-foreground">Hasta 15 puntos</span>
-            <span className="rounded-full bg-primary-soft px-2.5 py-1 text-primary">5 estructuras por imagen</span>
+            <span className="rounded-full bg-primary-soft px-2.5 py-1 text-accent-foreground">5 estructuras por imagen</span>
             <span className="rounded-full bg-violet-500/15 px-2.5 py-1 text-lavender-foreground">15 minutos</span>
             <span className="rounded-full bg-success-soft px-2.5 py-1 text-success-foreground">Nombre + límites + funciones</span>
           </div>

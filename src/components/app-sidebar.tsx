@@ -41,7 +41,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     title: 'Práctica',
     items: [
       { id: 'quiz', label: 'Quiz', icon: ClipboardList, accent: 'text-topic-limbico-strong' },
-      { id: 'practico', label: 'Práctico', icon: Stethoscope, accent: 'text-topic-pares-strong' },
+      { id: 'practico', label: 'Práctica', icon: Stethoscope, accent: 'text-topic-pares-strong' },
     ],
   },
   {
@@ -396,7 +396,7 @@ const MOBILE_ITEMS: NavItem[] = [
   { id: 'explorar', label: 'Explorar', icon: Compass, accent: 'text-topic-medula-strong' },
   { id: 'tarjetas', label: 'Tarjetas', icon: Layers, accent: 'text-topic-surcos-strong' },
   { id: 'quiz', label: 'Quiz', icon: ClipboardList, accent: 'text-topic-limbico-strong' },
-  { id: 'practico', label: 'Práctico', icon: Stethoscope, accent: 'text-topic-pares-strong' },
+  { id: 'practico', label: 'Práctica', icon: Stethoscope, accent: 'text-topic-pares-strong' },
   { id: 'estadisticas', label: 'Más', icon: ChartColumn, accent: 'text-topic-lobulos-strong' },
 ]
 

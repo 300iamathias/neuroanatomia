@@ -30,7 +30,7 @@ const VIEW_TITLES: Record<TabId, string> = {
   tarjetas: 'Tarjetas',
   quiz: 'Quiz',
   banco: 'Banco de preguntas',
-  practico: 'Práctico',
+  practico: 'Práctica',
   estadisticas: 'Estadísticas',
 }
 
@@ -39,7 +39,7 @@ const VIEW_SUBTITLES: Record<TabId, string> = {
   tarjetas: 'Memoriza con tarjetas que se voltean',
   quiz: 'Simulador de práctica con explicación inmediata',
   banco: 'Las preguntas de estudio, una por una',
-  practico: 'Los temas de la parte práctica (Unidades 1 y 2)',
+  practico: '',
   estadisticas: 'Tu tiempo de estudio y tu evolución',
 }
 
@@ -286,8 +286,12 @@ export default function Home() {
             {/* título de la vista actual (escritorio) */}
             <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
               <h1 className="truncate text-lg font-extrabold tracking-tight text-foreground">{VIEW_TITLES[tab]}</h1>
-              <span className="h-1 w-1 rounded-full bg-border" aria-hidden />
-              <p className="hidden truncate text-sm text-muted-foreground xl:inline">{VIEW_SUBTITLES[tab]}</p>
+              {VIEW_SUBTITLES[tab] && (
+                <>
+                  <span className="h-1 w-1 rounded-full bg-border" aria-hidden />
+                  <p className="hidden truncate text-sm text-muted-foreground xl:inline">{VIEW_SUBTITLES[tab]}</p>
+                </>
+              )}
             </div>
 
             {/* derecha: chips solo en móvil + interruptor de tema */}
@@ -418,7 +422,7 @@ export default function Home() {
         <footer className="relative z-10 mt-auto hidden border-t border-border bg-section/60 lg:block">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <p className="text-sm text-muted-foreground">🧠 Estudia un poco cada día: tu hipocampo consolida los recuerdos mientras duermes.</p>
-            <p className="text-sm font-semibold text-primary">NeuroAtlas v7.2.0 · Tu laboratorio de neuroanatomía</p>
+            <p className="text-sm font-semibold text-primary">NeuroAtlas v7.3.0 · Tu laboratorio de neuroanatomía</p>
           </div>
         </footer>
       </div>

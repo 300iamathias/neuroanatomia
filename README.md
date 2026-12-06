@@ -1,15 +1,15 @@
 # 🧠 NeuroAtlas
 
-**Versión 7.2.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en v7: rediseño profesional de los diagramas de pares craneales (base del encéfalo) y médula espinal — ilustración con gradientes, cordones nerviosos reales y cerebelo con folias — los dos temas de pares craneales se unen en UNA sola tarjeta con subselector I–VI / VII–XII (también en Quiz y Tarjetas: un solo botón I–XII), y **v7.1: menú lateral fija tipo dashboard profesional** (grupos Estudio/Práctica/Análisis, colapsable, mini-perfil de nivel; en móvil, menú deslizable + barra inferior estilo app nativa, perfecto para la PWA instalada).
+**Versión 7.3.0** · listo para subir a GitHub y desplegar en Vercel (incluye `.gitignore`, `package-lock.json` y `.nvmrc`) · **nuevo en v7: rediseño profesional de los diagramas de pares craneales (base del encéfalo) y médula espinal — ilustración con gradientes, cordones nerviosos reales y cerebelo con folias — los dos temas de pares craneales se unen en UNA sola tarjeta con subselector I–VI / VII–XII (también en Quiz y Tarjetas: un solo botón I–XII), y **v7.1: menú lateral fija tipo dashboard profesional** (grupos Estudio/Práctica/Análisis, colapsable, mini-perfil de nivel; en móvil, menú deslizable + barra inferior estilo app nativa, perfecto para la PWA instalada), **v7.2: identidad visual «Calma»** (tema claro por defecto + design tokens centralizados) y **v7.3: textos y legibilidad de la sección Práctica** (título «Práctica», sin etiquetas de unidades, mejor contraste y tamaños mínimos de texto).
 
-Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas de la parte práctica (Unidades 1 y 2)** con un simulador para practicar, un **banco de preguntas para estudio** y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
+Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, lóbulos cerebrales, surcos y giros, **los 6 temas de la parte práctica** con un simulador para practicar, un **banco de preguntas para estudio** y un sistema completo de **gamificación** (XP, niveles, racha diaria y logros). Diseñada como herramienta de repaso para la práctica experimental de anatomía (ubicación e identificación + límites/relaciones + características y funciones).
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![React](https://img.shields.io/badge/React-19-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Tailwind](https://img.shields.io/badge/Tailwind-4-teal)
 
 ## 🧭 Navegación (v7.1)
 
-- **Escritorio**: sidebar fija a la izquierda con los modos agrupados en **Estudio** (Explorar, Tarjetas, Banco de preguntas), **Práctica** (Quiz, Práctico) y **Análisis** (Estadísticas). El ítem activo lleva su color de acento y barra lateral; abajo vive el mini-perfil con nivel, XP, racha, logros y progreso del atlas. Se colapsa a un rail de iconos con el botón del header.
-- **Móvil / PWA**: topbar compacta con hamburguesa que abre un drawer con todo el menú + barra inferior de 5 pestañas estilo app nativa (Explorar, Tarjetas, Quiz, Práctico, Más), con safe-areas respetadas para la PWA instalada.
+- **Escritorio**: sidebar fija a la izquierda con los modos agrupados en **Estudio** (Explorar, Tarjetas, Banco de preguntas), **Práctica** (Quiz, Práctica) y **Análisis** (Estadísticas). El ítem activo lleva su color de acento y barra lateral; abajo vive el mini-perfil con nivel, XP, racha, logros y progreso del atlas. Se colapsa a un rail de iconos con el botón del header.
+- **Móvil / PWA**: topbar compacta con hamburguesa que abre un drawer con todo el menú + barra inferior de 5 pestañas estilo app nativa (Explorar, Tarjetas, Quiz, Práctica, Más), con safe-areas respetadas para la PWA instalada.
 
 ## 🎨 Identidad visual v7.2 «Calma»
 
@@ -30,7 +30,7 @@ Aplicación web interactiva para estudiar **neuroanatomía**: sistema límbico, 
   - **Médula espinal** (morfología + corte transversal, rediseñado en v7): médula blanco-rosada con intumescencias, cono medular, filum terminal y abanico de cauda equina dentro del saco dural; banda segmentaria C-T-L-S-Co, raíces con ganglios, plexos, y un corte transversal grande con mariposa de sustancia gris con volumen, vías verde/azul con flechas y chips de síndromes (transección, Brown-Séquard, central).
 - Clic en cualquier estructura para ver su **función, características, dato clave para repasar y mnemotecnia**.
 
-### 🩺 Modo Práctico (nuevo · Unidades 1 y 2)
+### 🩺 Modo Práctica (nuevo · pestaña «Práctica»)
 Los **6 temas clásicos de la parte práctica**, con una sección exclusiva de **Límites y relaciones anatómicas**:
 - **División del Sistema Nervioso**: árbol SNC → SNP → somático/autónomo → simpático/parasimpático.
 - **Meninges y LCR**: duramadre, aracnoides, piamadre, espacio subaracnoideo y granulaciones (corte interactivo con seno sagital).
@@ -46,7 +46,7 @@ Practica a tu ritmo, como si estuvieras en la práctica:
 - Escribes el nombre y se revela la respuesta correcta con **límites/relaciones + funciones**.
 - **Autocorrección guiada por niveles de dominio**: 3.0 Dominada / 2.0 Casi / 1.0 En proceso / 0.0 Por repasar (puntaje hasta **15 puntos**).
 - Temas individuales o **mezcla aleatoria**; revisión final estructura por estructura y mejor puntaje guardado.
-- **Visible al entrar en la pestaña Práctico** (no hace falta navegar a ningún otro modo): el simulador está arriba y los 6 temas de estudio debajo, en la misma pantalla.
+- **Visible al entrar en la pestaña Práctica** (no hace falta navegar a ningún otro modo): el simulador está arriba y los 6 temas de estudio debajo, en la misma pantalla.
 
 ### 🃏 Modo Tarjetas (Flashcards)
 - Tarjetas con volteo 3D: la cara frontal muestra el nombre, la trasera la función.
@@ -70,7 +70,7 @@ Banco completo para estudio: **79 preguntas de opción múltiple**, cada una con
 - **12 logros desbloqueables** con notificaciones animadas: desde *Primer destello* hasta *Práctica legendaria* (15/15 en la práctica simulada).
 - **🎉 Confetti** al desbloquear logros, sacar 10/10 o 15/15.
 - **Fondo neuronal animado**: neuronas y sinapsis vivas que reaccionan a tu cursor (respeta `prefers-reduced-motion`).
-- **🎨 Tema "noche índiga"**: fondo azul-violeta profundo con brillos de aurora (fucsia, cian, violeta) y acento de color propio por pestaña (Explorar ámbar, Tarjetas violeta, Quiz fucsia, Banco cian, Práctico esmeralda), pensado con psicología del color para estudiar con calma y enfoque.
+- **🎨 Tema "noche índiga"**: fondo azul-violeta profundo con brillos de aurora (fucsia, cian, violeta) y acento de color propio por pestaña (Explorar ámbar, Tarjetas violeta, Quiz fucsia, Banco cian, Práctica esmeralda), pensado con psicología del color para estudiar con calma y enfoque.
 - **Botón compartir 📤**: comparte tu progreso en WhatsApp en un clic (+10 XP).
 - **Instalable como app (PWA)**: manifest + íconos (incluye ícono *maskable* para Android) + service worker con soporte offline básico. En el celular: menú del navegador → **"Añadir a pantalla de inicio"** / **"Instalar app"**; en ordenador: icono de instalación en la barra de direcciones.
 - Todo persiste en el navegador (localStorage), sin cuenta ni base de datos.
@@ -81,7 +81,7 @@ Dos capas de métricas, pensadas para no comprometer la privacidad de nadie:
 **1. Tu panel personal (pestaña "Estadísticas")** — funciona siempre, sin configurar nada:
 - **Visitas**: cuántas veces has entrado (sesión nueva si pasan 30 min sin actividad).
 - **Tiempo total y tiempo de hoy** que dedicas a la app.
-- **¿Dónde pasa tu tiempo?**: barras con el tiempo acumulado por pestaña (Explorar, Tarjetas, Quiz, Banco, Práctico).
+- **¿Dónde pasa tu tiempo?**: barras con el tiempo acumulado por pestaña (Explorar, Tarjetas, Quiz, Banco, Práctica).
 - **Tus últimos 14 días**: calendario de constancia con los días que estudiaste.
 - Todo se guarda **solo en tu navegador** (localStorage) y puedes borrarlo con un clic; no afecta a tu XP, logros ni progreso.
 
@@ -94,7 +94,7 @@ Dos capas de métricas, pensadas para no comprometer la privacidad de nadie:
 5. En tu panel de GA4 verás (informes):
    - **Usuarios activos y sesiones** (cuánta gente entra) — Informes → Tiempo real / Adquisición.
    - **Duración media de la sesión** (cuánto se quedan) — Informes → Interacción → Descripción general.
-   - **Qué pestañas usan** — Informes → Interacción → Eventos: el evento **`tab_view`** se dispara cada vez que alguien abre una pestaña (Explorar, Tarjetas, Quiz, Banco, Práctico, Estadísticas).
+   - **Qué pestañas usan** — Informes → Interacción → Eventos: el evento **`tab_view`** se dispara cada vez que alguien abre una pestaña (Explorar, Tarjetas, Quiz, Banco, Práctica, Estadísticas).
    - Consejo: en **Admin → Definiciones personalizadas** puedes marcar `tab` como dimensión para verlo desglosado como si fuera una página.
 6. (Opcional) Para que las imágenes al compartir la web salgan con tu dominio real, añade también `NEXT_PUBLIC_SITE_URL = https://tu-dominio.vercel.app`.
 
@@ -173,7 +173,7 @@ src/
     ├── analytics.ts          # Google Analytics 4 opcional (NEXT_PUBLIC_GA_ID)
     ├── confetti.ts           # Presets de confetti (burst / party)
     ├── gamification.ts       # Motor: XP, niveles, racha, logros
-    ├── neuro-extra-data.ts   # Contenido: 37 estructuras de unidades 1-2 + 16 preguntas
+    ├── neuro-extra-data.ts   # Contenido: 37 estructuras de los 6 temas de la parte práctica + 16 preguntas
     ├── question-bank-data.ts # Banco de estudio: 79 preguntas con explicación, por tema
     └── usage-stats.ts        # Estadísticas de uso locales (sesiones, tiempo, pestañas)
 ```

@@ -103,7 +103,7 @@ export function QuizView() {
     if (pct >= 70)
       return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-warning-foreground' }
     if (pct >= 50)
-      return { text: 'Vas bien, pero dale otra vuelta al atlas antes de seguir. 📖', color: 'text-orange-400' }
+      return { text: 'Vas bien, pero dale otra vuelta al atlas antes de seguir. 📖', color: 'text-warning-foreground' }
     return { text: 'Tranquilo: vuelve al modo Explorar y toca todas las estructuras. 🧠', color: 'text-destructive-foreground' }
   }
 

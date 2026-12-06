@@ -34,9 +34,9 @@ import {
 
 // Colores por tema (clases estáticas para que Tailwind las detecte)
 const TONES: Record<BankTopicId, string> = {
-  general: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
+  general: 'border-sky-500/40 bg-sky-500/15 text-sky-700 dark:text-sky-300',
   medula: 'border-success/40 bg-success-soft text-success-foreground',
-  vias: 'border-orange-500/40 bg-orange-500/15 text-orange-300',
+  vias: 'border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-300',
   tronco: 'border-lavender/40 bg-lavender-soft text-lavender-foreground',
   meninges: 'border-topic-pares-strong/40 bg-topic-pares/40 text-topic-pares-strong',
   corteza: 'border-topic-limbico-strong/40 bg-topic-limbico/50 text-topic-limbico-strong',
@@ -381,7 +381,7 @@ function PracticeMode({
     if (p === 100) return { text: '¡Impecable! Dominaste este bloque por completo. 🌟', color: 'text-success' }
     if (p >= 90) return { text: '¡Excelente! Solo quedan unas pocas por repasar. 💪', color: 'text-success' }
     if (p >= 70) return { text: '¡Muy bien! Repasa las que fallaste y quedas listo. 💪', color: 'text-warning-foreground' }
-    if (p >= 50) return { text: 'Vas bien, pero dale otra vuelta al banco antes de seguir. 📖', color: 'text-orange-400' }
+    if (p >= 50) return { text: 'Vas bien, pero dale otra vuelta al banco antes de seguir. 📖', color: 'text-warning-foreground' }
     return { text: 'Tranquilo: vuelve al modo Repasar y lee las explicaciones. 🧠', color: 'text-destructive-foreground' }
   }
 
@@ -693,7 +693,7 @@ export function QuestionBankView() {
               aria-pressed={mode === 'practicar'}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-bold transition-all sm:flex-none ${
                 mode === 'practicar'
-                  ? 'border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-200 shadow-soft'
+                  ? 'border-fuchsia-400/70 bg-fuchsia-500/20 text-accent-foreground shadow-soft'
                   : 'border-border bg-section text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -828,11 +828,11 @@ export function QuestionBankView() {
 
         {reviewIds && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-destructive-soft px-3.5 py-2">
-            <p className="text-sm font-semibold text-rose-200">
+            <p className="text-sm font-semibold text-destructive-foreground">
               <XCircle className="mr-1.5 inline h-4 w-4 text-destructive-foreground" />
               Mostrando solo {reviewIds.length} {reviewIds.length === 1 ? 'pregunta fallada' : 'preguntas falladas'}
             </p>
-            <Button variant="ghost" size="sm" onClick={() => setReviewIds(null)} className="text-rose-200 hover:bg-destructive-soft hover:text-rose-100">
+            <Button variant="ghost" size="sm" onClick={() => setReviewIds(null)} className="text-destructive-foreground hover:bg-destructive-soft hover:text-destructive-foreground">
               Quitar filtro
             </Button>
           </div>

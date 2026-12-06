@@ -174,7 +174,7 @@ export function ExploreView({
     const studiedCount = t.structures.filter((s) => studiedIds.has(s.id)).length + (isParesCard ? pares712.structures.filter((s) => studiedIds.has(s.id)).length : 0)
     const totalCount = t.structures.length + (isParesCard ? pares712.structures.length : 0)
     const activePares = active || topicId === 'pares712'
-    // paleta pastel por tema (v7.2: fondo pastel + icono en tono fuerte del mismo color)
+    // paleta pastel por tema (v7.3: fondo pastel + icono en tono fuerte del mismo color)
     const tones =
       t.id === 'limbico'
         ? {

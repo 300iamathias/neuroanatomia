@@ -11,13 +11,13 @@ import {
   type TabId,
 } from '@/lib/usage-stats'
 
-// Etiquetas y colores de pestaña (paleta v7.2: cada modo con su tono pastel)
+// Etiquetas y colores de pestaña (paleta v7.3: cada modo con su tono pastel)
 const TAB_META: Record<TabId, { label: string; bar: string; chip: string }> = {
   explorar: { label: 'Explorar', bar: 'bg-topic-medula-strong', chip: 'text-topic-medula-strong' },
   tarjetas: { label: 'Tarjetas', bar: 'bg-topic-surcos-strong', chip: 'text-topic-surcos-strong' },
   quiz: { label: 'Quiz', bar: 'bg-topic-limbico-strong', chip: 'text-topic-limbico-strong' },
   banco: { label: 'Banco de preguntas', bar: 'bg-topic-lobulos-strong', chip: 'text-topic-lobulos-strong' },
-  practico: { label: 'Práctico', bar: 'bg-topic-pares-strong', chip: 'text-topic-pares-strong' },
+  practico: { label: 'Práctica', bar: 'bg-topic-pares-strong', chip: 'text-topic-pares-strong' },
   estadisticas: { label: 'Estadísticas', bar: 'bg-primary', chip: 'text-primary' },
 }
 

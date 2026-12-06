@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-//  NeuroAtlas · Temas de la parte práctica (Unidades 1 y 2)
+//  NeuroAtlas · Temas de la parte práctica
 //  División del SN · Meninges · Planos · Áreas funcionales
 //  Ventrículos y LCR · Tallo cerebral
-//  Fuente: guía de estudio de la parte práctica (neuroanatomía general)
+//  Fuente: guía de estudio de la parte práctica
 // ─────────────────────────────────────────────────────────────
 
 export type ExtraTopicId =
